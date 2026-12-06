@@ -1427,6 +1427,19 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 .cgrid>.cc>.upw>.aura{width:100%;height:100%}
 .tgrid .tcell .tpimg,.gpbox .gps .tpimg{object-position:50% 100%}
 </style>
+<style id="v107">
+/* v10.7 [1] 방 패널 안내는 한 줄로 */
+.tray.pick .tray-tip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,calc(3.2*var(--vh,1vh)),15px)!important}
+/* v10.7 [2] 간식 가게: 칸 안을 꽉 채우고 글자·그림 크게 */
+.app>.ssplit>.sr{min-height:0}
+.app>.ssplit>.sr .snacks{gap:8px!important}
+.ssplit .snack{justify-content:center!important;gap:2px!important;padding:4px 2px!important;min-height:0;overflow:hidden}
+.ssplit .snack .snimg{width:auto!important;height:54%!important;max-width:90%!important;max-height:none!important;flex:0 1 auto;min-height:0}
+.ssplit .snack b{font-size:clamp(14px,calc(5.2*var(--vh,1vh)),26px)!important;line-height:1.1}
+.ssplit .snack .cost{font-size:clamp(14px,calc(5*var(--vh,1vh)),25px)!important;line-height:1.1;display:flex;align-items:center;gap:4px}
+.ssplit .snack .cost .cic{height:1.1em!important;width:auto!important}
+.ssplit .restn{margin:4px 0 0!important;font-size:clamp(15px,calc(4.6*var(--vh,1vh)),26px)!important;flex:0 0 auto}
+</style>
 <style id="v106c">
 /* v10.6 [5-1] 별 가구 미리 보기 */
 .tray.pick .titem.pv{animation:pvglow .8s ease-in-out infinite;border-color:#F2B705!important;background:#FFF4C2!important}
@@ -1628,7 +1641,7 @@ ko:{name:{g:'하나',b:'두리'},logo:'하나두리 숫자놀이',pick:'누구�
  giftFurn:n=>`🎁 새 가구 <b>${n}</b>! 방에 놓아 보자`,giftProp:n=>`🎁 새 선물 <b>${n}</b>! 장식장에 들어갔어`,shiny:'✨',coupon1:'🎫 쿠폰 1장!',couponMax:'🎫 오늘 받을 쿠폰은 다 받았어',
  nextIs:n=>`다음은 「${n}」야! 눌러 봐!`,walkGo:'다음 정류장으로 출발~',
  hungry:'꼬르륵~ 배고파. 간식 먹을까?',goShop:'🏪 간식 먹으러 가기',rest:'간식 먹고 잠깐 쉬자!',
- shopHi:'뭐 먹을까? 쿠폰으로 살 수 있어',yum:'냠냠! 맛있다!',couponMath:(a,c)=>`쿠폰 ${a}장에서 ${c}장 쓰면 ${a-c}장!`,needC:n=>`쿠폰이 ${n}장 더 필요해!`,
+ shopHi:'뭐 먹을까? 쿠폰으로 살 수 있어',yum:'냠냠! 맛있다!',couponMath:(a,c)=>`쿠폰을 ${c}장 썼네!`,needC:n=>`쿠폰이 ${n}장 더 필요해!`,
  parkHi:'어떤 놀이 할까? 쿠폰 1장으로 놀 수 있어',soon:'곧 나와요',lockV:v=>`「${VN.ko[v]}」을 끝내면 열려요`,gameEnd:'놀이 끝! 정말 잘했어!',
  cab:n=>`${n} 장식장`,cabTip:'장식장에서 고르면 들고 다녀요',propLock:i=>`${i+1}단계를 처음 통과하면 생겨요`,hold:n=>`${n} 들었다!`,putBack:'장식장에 넣었어',prem:'부모님 확인',
  tabF:'가구 인테리어',tabP:'장난감·소품',tabC:'인증서',furnNote:'어느 단계든 통과할 때마다 가구를 2개씩 받아요. 하나 색, 두리 색 중에 골라서 놓아요.',propNote:'단계를 처음 통과하면 장난감을 받아요. 별 3개를 받으면 반짝이로 바뀌어요.',
@@ -1643,7 +1656,7 @@ ko:{name:{g:'하나',b:'두리'},logo:'하나두리 숫자놀이',pick:'누구�
  bday:'생일 축하해!',bdaySong:'생일 축하합니다~ 생일 축하합니다~',bdayGift:'🎁 생일 선물: 쿠폰 5장 + 대왕 보석 + 케이크!',eatCake:'🎂 케이크 먹기',
  otherApps:'다른 하나두리 앱',apps:['하나두리 한글','하나두리 영어'],openAll:'맛보기용: 놀이 모두 열기',reIntro:'처음 화면 다시 보기',
  W:['영','일','이','삼','사','오','육','칠','팔','구'],back:'뒤로',koOn:'가 한글 해석 켜짐',koOff:'가 한글 해석 꺼짐',
- againGo:'다시 풀어 보고 장난감 받으러 가자!',againPlain:'다시 해 볼까?',againFurn:'다시 풀면 가구 2개 더!',furnLeft:n=>`통과하면 가구 2개! (${n}/14)`,nextToyTip:(i,n)=>`${i+1}단계를 처음 통과하면 장난감 「${n}」!`,certHang:'🖼️ 방에 걸기',certLater:'나중에',certHung:'인증서를 걸었어!',vilDoneT:n=>`${n} 완성!`,certPick:'어떤 인증서를 걸까?',hangThis:'🖼️ 이걸 걸기',hangingNow:'✅ 지금 걸려 있어요',pickFurn:n=>`${n} 바꾸기`,freeT:'무료',buyAsk:p=>`⭐${p}로 바꿀까? 한 번 더 눌러 봐!`,tierN:['','동메달','은메달','금메달','왕관 트로피'],tierMsg:(t,up)=>up?['','','메달이 반짝! 은메달이 됐어!','메달이 반짝! 금메달이 됐어!','우와! 왕관 트로피가 됐어!'][t]:`인증서를 걸었어! ${t===4?'왕관 트로피야!':['','동메달','은메달','금메달'][t]+'이야!'}`,certBook:'내 인증서 모음',certBookTip:'눌러서 크게 볼 수 있어요',frameNow:'지금 액자',tapPick:'마음에 드는 걸 눌러 봐! (끌어다 놓아도 돼)',needStar:'별을 더 모으면 받을 수 있어!',morePend:n=>`놓을 가구가 ${n}개 더 있어!`,tapFurn:'👆 가구를 누르면 바꿀 수 있어요 (벽지는 빈 벽을 눌러요)',toyHint:n=>`이 단계를 <b>${n}번 더</b> 통과하면 장난감 선물!`,cabPick:'뭘 가지고 놀지 골라 봐!',propLock2:i=>`${i+1}단계를 처음 통과하면 생겨요`,arrivedGo:'도착! 시작하자!',note:'맛보기 v9 · 모든 정류장을 자유롭게 눌러 볼 수 있어요 · 기록은 이 기기에만 저장돼요',plate:'더 많은 쪽 접시를 눌러 봐!',
+ againGo:'다시 풀어 보고 장난감 받으러 가자!',againPlain:'다시 해 볼까?',againFurn:'다시 풀면 가구 2개 더!',furnLeft:n=>`통과하면 가구 2개! (${n}/14)`,nextToyTip:(i,n)=>`${i+1}단계를 처음 통과하면 장난감 「${n}」!`,certHang:'🖼️ 방에 걸기',certLater:'나중에',certHung:'인증서를 걸었어!',vilDoneT:n=>`${n} 완성!`,certPick:'어떤 인증서를 걸까?',hangThis:'🖼️ 이걸 걸기',hangingNow:'✅ 지금 걸려 있어요',pickFurn:n=>`${n} 바꾸기`,freeT:'무료',buyAsk:p=>`⭐${p}로 바꿀까? 한 번 더 눌러 봐!`,tierN:['','동메달','은메달','금메달','왕관 트로피'],tierMsg:(t,up)=>up?['','','메달이 반짝! 은메달이 됐어!','메달이 반짝! 금메달이 됐어!','우와! 왕관 트로피가 됐어!'][t]:`인증서를 걸었어! ${t===4?'왕관 트로피야!':['','동메달','은메달','금메달'][t]+'이야!'}`,certBook:'내 인증서 모음',certBookTip:'눌러서 크게 볼 수 있어요',frameNow:'지금 액자',tapPick:'눌러 봐! 끌어다 놓아도 돼',needStar:'별을 더 모으면 받을 수 있어!',morePend:n=>`놓을 가구가 ${n}개 더 있어!`,tapFurn:'👆 가구를 누르면 바꿀 수 있어요 (벽지는 빈 벽을 눌러요)',toyHint:n=>`이 단계를 <b>${n}번 더</b> 통과하면 장난감 선물!`,cabPick:'뭘 가지고 놀지 골라 봐!',propLock2:i=>`${i+1}단계를 처음 통과하면 생겨요`,arrivedGo:'도착! 시작하자!',note:'맛보기 v9 · 모든 정류장을 자유롭게 눌러 볼 수 있어요 · 기록은 이 기기에만 저장돼요',plate:'더 많은 쪽 접시를 눌러 봐!',
  memSay:'같은 수끼리 짝을 찾아 봐!',carSay:n=>`숫자 ${n} 쪽으로 가자!`,carNo:'다시 찾아볼까?',balSay:n=>`1부터 ${n}까지 차례대로 터뜨려!`,findB:n=>`${n}번 풍선은 어디 있을까?`,construct:'다음 마을 공사 중'},
 en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to play with?',gd:'A careful, sweet little girl poodle',bd:'A brave, playful little boy poodle',pickNote:'Your other friend will cheer you on',
  pleaseG:'Pick me!',pleaseB:'Play with me!',yay:"Yay! Let's play!",sad:'Next time with me~',
@@ -1655,7 +1668,7 @@ en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to pl
  giftFurn:n=>`🎁 New furniture: <b>${n}</b>! Put it in your room`,giftProp:n=>`🎁 New toy: <b>${n}</b>! It's in your cabinet`,shiny:'✨',coupon1:'🎫 1 coupon!',couponMax:"🎫 That's all coupons for today",
  nextIs:n=>`Next is "${n}"! Tap it!`,walkGo:"Let's go to the next stop~",
  hungry:"Rumble~ I'm hungry. Snack time?",goShop:'🏪 Go get a snack',rest:"Let's eat and take a little rest!",
- shopHi:'What shall we eat? Use your coupons',yum:'Yum yum! Delicious!',couponMath:(a,c)=>`${a} coupons take away ${c} is ${a-c}!`,needC:n=>`${n} more coupons needed!`,
+ shopHi:'What shall we eat? Use your coupons',yum:'Yum! So tasty!',couponMath:(a,c)=>`You used ${c} coupon${c>1?'s':''}!`,needC:n=>`${n} more coupons needed!`,
  parkHi:'Which game? 1 coupon to play',soon:'Coming soon',lockV:v=>`Finish "${VN.en[v]}" to open`,gameEnd:'All done! Great job!',
  cab:n=>`${n}'s cabinet`,cabTip:'Pick from the cabinet to carry it',propLock:i=>`Pass stage ${i+1} to get it`,hold:n=>`Got the ${n}!`,putBack:'Back in the cabinet',prem:'Parents only',
  tabF:'Furniture & decor',tabP:'Toys',tabC:'Certificates',furnNote:'Every time you pass a stage, you get 2 pieces of furniture. Pick Hana or Duri color.',propNote:'Pass a stage the first time to get its toy. 3 stars makes it shiny.',
@@ -1670,7 +1683,7 @@ en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to pl
  bday:'Happy birthday!',bdaySong:'Happy birthday to you~',bdayGift:'🎁 Birthday gift: 5 coupons + giant gem + cake!',eatCake:'🎂 Eat the cake',
  otherApps:'More HanaDuri apps',apps:['HanaDuri Hangul','HanaDuri English'],openAll:'Sample: open all games',reIntro:'Show first screen again',
  W:['zero','one','two','three','four','five','six','seven','eight','nine'],back:'Back',koOn:'가 Korean help ON',koOff:'가 Korean help OFF',
- againGo:"Let's play again and get a toy!",againPlain:'Try it again?',againFurn:'Play again for 2 more furniture!',furnLeft:n=>`Pass any stage: 2 furniture! (${n}/14)`,nextToyTip:(i,n)=>`Pass stage ${i+1} the first time to get the ${n}!`,certHang:'🖼️ Hang in my room',certLater:'Later',certHung:'I hung up the certificate!',vilDoneT:n=>`${n} complete!`,certPick:'Which certificate should we hang?',hangThis:'🖼️ Hang this one',hangingNow:'✅ Hanging now',pickFurn:n=>`Change the ${n}`,freeT:'Free',buyAsk:p=>`Use ⭐${p}? Tap it again!`,tierN:['','Bronze medal','Silver medal','Gold medal','Crown trophy'],tierMsg:(t,up)=>up?['','',"Sparkle! It's a silver medal now!","Sparkle! It's a gold medal now!","Wow! It's a crown trophy now!"][t]:`Certificate hung! It's a ${['','bronze medal','silver medal','gold medal','crown trophy'][t]}!`,certBook:'My certificates',certBookTip:'Tap one to see it big',frameNow:'Frame now',tapPick:'Tap one you like! (or drag it)',needStar:'Collect more stars to get it!',morePend:n=>`${n} more to put in your room!`,tapFurn:'👆 Tap furniture to change it (tap an empty wall for wallpaper)',toyHint:n=>`Pass this stage <b>${n} more time${n>1?'s':''}</b> to get a toy!`,cabPick:'Pick something to play with!',propLock2:i=>`Pass stage ${i+1} to get it`,arrivedGo:"We're here! Let's start!",note:'Sample v7 · tap any stop on the map · progress stays on this device',plate:'Tap the plate with more!',
+ againGo:"Let's play again and get a toy!",againPlain:'Try it again?',againFurn:'Play again for 2 more furniture!',furnLeft:n=>`Pass any stage: 2 furniture! (${n}/14)`,nextToyTip:(i,n)=>`Pass stage ${i+1} the first time to get the ${n}!`,certHang:'🖼️ Hang in my room',certLater:'Later',certHung:'I hung up the certificate!',vilDoneT:n=>`${n} complete!`,certPick:'Which certificate should we hang?',hangThis:'🖼️ Hang this one',hangingNow:'✅ Hanging now',pickFurn:n=>`Change the ${n}`,freeT:'Free',buyAsk:p=>`Use ⭐${p}? Tap it again!`,tierN:['','Bronze medal','Silver medal','Gold medal','Crown trophy'],tierMsg:(t,up)=>up?['','',"Sparkle! It's a silver medal now!","Sparkle! It's a gold medal now!","Wow! It's a crown trophy now!"][t]:`Certificate hung! It's a ${['','bronze medal','silver medal','gold medal','crown trophy'][t]}!`,certBook:'My certificates',certBookTip:'Tap one to see it big',frameNow:'Frame now',tapPick:'Tap or drag one!',needStar:'Collect more stars to get it!',morePend:n=>`${n} more to put in your room!`,tapFurn:'👆 Tap furniture to change it (tap an empty wall for wallpaper)',toyHint:n=>`Pass this stage <b>${n} more time${n>1?'s':''}</b> to get a toy!`,cabPick:'Pick something to play with!',propLock2:i=>`Pass stage ${i+1} to get it`,arrivedGo:"We're here! Let's start!",note:'Sample v7 · tap any stop on the map · progress stays on this device',plate:'Tap the plate with more!',
  memSay:'Find pairs with the same number!',carSay:n=>`Drive to number ${n}!`,carNo:"Let's look again!",balSay:n=>`Pop 1 to ${n} in order!`,findB:n=>`Where is balloon ${n}?`,construct:'Next town coming soon'}
 };
 let st={who:'',stars:0,spent:0,sound:true,music:true,cleared:{},toys:{},passN:{},props:{b:{},g:{}},shiny:{b:{},g:{}},hold:{},coupons:3,cday:'',cgot:0,since:0,snackAt:0,rooms:{},rv:{},lang:'ko',intro:false,pos:0,bday:null,bdayDone:0,allOpen:false};
@@ -1739,7 +1752,18 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function josa(w,a,b){const c=w.charCodeAt(w.length-1)-0xAC00;return (c>=0&&c%28)?a:b;}
 const CNT=['영','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'];
-const cnt=(n,u)=>n<=10?`${CNT[n]} ${u}`:`${n}${u}`;
+/* v10.7 우리말 수: 화면 글자는 숫자 그대로, 읽는 말(say)만 "세 개"처럼 */
+const KN1=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'],KN10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
+const korNum=n=>(n>=1&&n<=99&&n%1===0)?(n===20?'스무':KN10[Math.floor(n/10)]+KN1[n%10]):null;
+const korCount=(n,u)=>{const w=korNum(n);return w?`${w} ${u}`:`${n}${u}`;};
+const KCU=['시간','개','장','명','마리','칸','번','살','시','송이','자루','권','그루','켤레','대','문제','가지','조각','판','줄','잔','사람','바퀴','군데','묶음','봉지'];
+const KNUM_NO=/^\s?(물고기|풍선|문제|정류장|카드|자리|자동차|버스|기차|그릇|접시|상자|집|방)/;
+function korSpeak(t){if(!t||typeof t!=='string')return t;
+  t=t.replace(/(\d+)\s?번째/g,(m,d)=>+d===1?'첫 번째':korNum(+d)?korNum(+d)+' 번째':m);
+  return t.replace(/(^|[^\d.,:+\-×÷=\/])(\d+)\s?(시간|개|장|명|마리|칸|번|살|시|송이|자루|권|그루|켤레|대|문제|가지|조각|판|줄|잔|사람|바퀴|군데|묶음|봉지)/g,(m,pre,d,u,off,all)=>{
+    if(u==='번'&&KNUM_NO.test(all.slice(off+m.length)))return m;
+    const w=korNum(+d);return w?`${pre}${w} ${u}`:m;});}
+const cnt=(n,u)=>korCount(n,u);
 const THINGS=[{img:'q_apple',n:'사과',u:'개',food:1,en:['apple','apples']},{img:'q_star',n:'별',u:'개',en:['star','stars']},{img:'q_ball',n:'공',u:'개',en:['ball','balls']},{img:'q_ring',n:'고리 탑',u:'개',en:['ring tower','ring towers']},{img:'q_pencil',n:'연필',u:'자루',en:['pencil','pencils']},
  {img:'q_straw',n:'딸기',u:'개',food:1,en:['strawberry','strawberries']},{img:'q_chick',n:'병아리',u:'마리',en:['chick','chicks']},{img:'q_banana',n:'바나나',u:'개',food:1,en:['banana','bananas']},{img:'q_fish',n:'물고기',u:'마리',en:['fish','fish']},{img:'q_donut',n:'도넛',u:'개',food:1,en:['donut','donuts']},{img:'q_flower',n:'꽃',u:'송이',en:['flower','flowers']}];
 
@@ -1839,7 +1863,7 @@ function pickVoices(){try{const vs=speechSynthesis.getVoices()||[];if(!vs.length
 try{speechSynthesis.onvoiceschanged=()=>{VO=null;};}catch(e){}
 function say(t,cb){let fired=false;const done=cb?()=>{if(fired)return;fired=true;cb();}:null;
   if(!st.sound||!t){if(done)setTimeout(done,700);return;}
-  try{if(!VO)pickVoices();const lg=EN()?'en':'ko',boy=st.who==='b',u=new SpeechSynthesisUtterance(t);u.lang=EN()?'en-US':'ko-KR';
+  try{if(!VO)pickVoices();if(!EN())t=korSpeak(t);const lg=EN()?'en':'ko',boy=st.who==='b',u=new SpeechSynthesisUtterance(t);u.lang=EN()?'en-US':'ko-KR';
     const mv=boy&&VO&&VO[lg]?VO[lg].b:null;
     if(!boy){u.pitch=1.55;u.rate=0.9;}else if(mv){u.voice=mv;u.pitch=1.45;u.rate=1.02;}else{u.pitch=1.2;u.rate=1.05;}
     if(done){u.onend=done;u.onerror=done;setTimeout(done,Math.min(9000,1800+t.length*170));}
@@ -2187,7 +2211,7 @@ function room(who){
     decorated=true;
     if(st.hold[who]===i){st.hold[who]=null;save();tone([523,392]);say(T().putBack);return room(who);}
     st.hold[who]=i;save();prog('hold');tone([523,659,784]);say(T().hold(propName(who,i)));room(who);setTimeout(()=>{const k2=$('#kid');if(k2){k2.classList.add('bounce');}},50);});
-  wireTray(who);
+  wireTray(who);fitRoom();setTimeout(fitRoom,150);
   app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.sc,v=+b.dataset.sv,p=RC[c].v[v][2];
     if(ownsV(c,v)){R[RC[c].id]=v;decorated=true;justPlaced=RC[c].id;save();tone([523,784]);say(rname(c,v));return room(who);}
     if(p==='P') return gate(premMsg);
@@ -2213,7 +2237,12 @@ function trayHTML(who){const R=roomOf(who),pend=pendingOf(who).filter(i=>i!==CF&
     <div class="tray-h">${head}${more?` <small>${sub(T().morePend(more),L.ko.morePend(more))}</small>`:''}</div>
     <div class="tray-items four">${items}</div>
     <div class="tray-tip">👆 ${B('tapPick')}</div>${nx?`<div class="tray-next">${nx}</div>`:''}</div>`;}
-function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;rr.innerHTML=trayHTML(who);wireTray(who);}
+function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;rr.innerHTML=trayHTML(who);wireTray(who);fitRoom();}
+/* v10.7 방: 오른쪽 패널이 길어도 아래 버튼(선물함·방 가기)이 화면 안에 들어오게 패널을 줄인다 */
+function fitRoom(){const rr=$('.rsplit .rr'),bt=$('.rsplit .rbtns');if(!rr||!bt)return;rr.style.zoom='';let z=1,g=0;
+  const over=()=>{const b=TFR(bt),t=TFR(rr);return Math.max(b.bottom,t.bottom)>VH()-4;};
+  while(over()&&z>0.6&&g++<10){z-=0.04;rr.style.zoom=z;}}
+addEventListener('resize',()=>{if($('.rsplit'))fitRoom();});
 function wireTray(who){
   app.querySelectorAll('.titem.pk').forEach(el=>dragIt(el,who));
   app.querySelectorAll('.pchips .chip').forEach(b=>b.onclick=()=>{pickCat=+b.dataset.k;tone([440]);trayRefresh(who);});
@@ -2372,7 +2401,7 @@ function parentPage(){
   <div class="sec">${T().otherApps}</div>
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
-  <p class="verx">v10.6</p>`;
+  <p class="verx">v10.7</p>`;
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
   on('bdc',()=>{st.bday=null;save();$('#bdm').value='';$('#bdd').value='';$('#bdmsg').textContent=T().bdayNote;});
