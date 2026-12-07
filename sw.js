@@ -7,6 +7,8 @@ const isAudio=r=>new URL(r.url).pathname.indexOf('/audio/')>=0;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==AUC).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
-if(isAudio(e.request)){e.respondWith(caches.match(e.request,{cacheName:AUC}).then(r=>r||fetch(e.request)));return;}
+// v10.9b: 음성 묶음(.bin)은 캐시 먼저, 목록(.json)은 서버 먼저(옛 목록이 남지 않게)
+if(isAudio(e.request)){const js=/\.json$/.test(new URL(e.request.url).pathname);
+e.respondWith(js?fetch(e.request).catch(()=>caches.match(e.request,{cacheName:AUC})):caches.match(e.request,{cacheName:AUC}).then(r=>r||fetch(e.request)));return;}
 const doc=isDoc(e.request);
 e.respondWith(fetch(doc?e.request.url:e.request,doc?{cache:'no-cache',credentials:'same-origin'}:undefined).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))));});

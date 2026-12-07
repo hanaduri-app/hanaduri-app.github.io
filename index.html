@@ -1870,7 +1870,7 @@ async function auJSON(u){let j=null;
   try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.clone().json();if(window.caches)await (await caches.open(AUC)).put(u,r);}}catch(e){}
   if(!j){const r=await auCacheGet(u);if(r)try{j=await r.json();}catch(e){}}return j;}
 function auMap(lg){const m0=AU.maps[lg];if(m0)return m0 instanceof Promise?m0:Promise.resolve(m0);
-  const p=auJSON('audio/map_'+lg+'.json').then(m=>{AU.maps[lg]=m&&m.v===2?m:null;if(AU.maps[lg])auClean();return AU.maps[lg];});AU.maps[lg]=p;return p;}
+  const p=auJSON('audio/map_'+lg+'.json?v=2').then(m=>{AU.maps[lg]=m&&m.v===2?m:null;if(AU.maps[lg])auClean();return AU.maps[lg];});AU.maps[lg]=p;return p;}
 let auReady=null;
 function auInit(){if(auReady)return auReady;auReady=(async()=>{if(!window.caches)return;try{const c=await caches.open(AUC);(await c.keys()).forEach(r=>{const p=new URL(r.url).pathname,k=p.indexOf('/audio/');if(k>=0)AU.ok.add(p.slice(k+1));});}catch(e){}})();return auReady;}
 async function auClean(){try{await auInit();const c=await caches.open(AUC);const live=new Set();['ko','en'].forEach(l=>{const m=AU.maps[l];if(m&&!(m instanceof Promise))Object.values(m.bun).forEach(b=>live.add(b[0]));});
@@ -1932,7 +1932,7 @@ function hush(){auStop();}
 const auSid=i=>{const m=AU.maps[LG()];return m&&!(m instanceof Promise)?m.set[auW()].s[i]:null;};
 function bankNow(i){const lg=LG(),b=AU.bank[i];return b&&auHas(lg,auSid(i))?b:null;}
 function bankLoad(i){const lg=LG();return auMap(lg).then(async m=>{if(!m)return null;const sid=m.set[auW()].s[i];if(!sid)return null;
-  const [b,ok]=await Promise.all([AU.bank[i]?Promise.resolve(AU.bank[i]):auJSON('audio/bank/s'+String(i+1).padStart(2,'0')+'.json'),auGetB(lg,sid)]);
+  const [b,ok]=await Promise.all([AU.bank[i]?Promise.resolve(AU.bank[i]):auJSON('audio/bank/s'+String(i+1).padStart(2,'0')+'.json?v=2'),auGetB(lg,sid)]);
   if(b)AU.bank[i]=b;return b&&ok?b:null;}).catch(()=>null);}
 let QP=null;
 function bankQ(){const g=G,w=st.who==='b'?'d':'h',en=EN(),k=en?3:1;
@@ -2549,18 +2549,18 @@ function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;
   bankLoad(i).then(b=>go(b));setTimeout(()=>go(null),3000);}
 
 const LN={
- praise:{g:{ko:['와, 정말 잘했어!','맞아, 꼼꼼하게 잘했네!','딩동댕! 정답이야!','우와, 너무 잘한다!','우와, 정말 대단해!','맞았어! 차근차근 잘 셌네!','최고야! 정말 똑똑하다!','정답이야! 눈이 정말 반짝반짝하네!','맞아 맞아! 정말 잘 찾았어!','정답! 천천히 잘 생각했구나!','와, 똑똑하다!','대단해! 하나가 깜짝 놀랐어!','맞았어! 오늘 정말 잘하는걸!','와, 이번엔 더 빨리 맞혔네!','잘했어! 다음 문제도 같이 해 볼까?'],
+ praise:{g:{ko:['와, 정말 잘했어!','맞아, 꼼꼼하게 잘했네!','딩동댕! 정답이야!','우와, 너무 잘했어!','우와, 정말 대단해!','맞았어! 차근차근 잘 셌네!','최고야! 정말 똑똑한데!','정답이야! 눈이 정말 반짝반짝하네!','맞아 맞아! 정말 잘 찾았어!','정답! 천천히 잘 생각했구나!','와, 정말 똑똑해!','대단해! 하나가 깜짝 놀랐어!','맞았어! 오늘 정말 잘하는걸!','와, 이번엔 더 빨리 맞혔네!','잘했어! 다음 문제도 같이 해 볼까?'],
               en:['Wow, great job!','Yes! So careful and smart!','Ding dong! Correct!',"You're doing so well!",'Wow, amazing!','Right! You counted so carefully!','The best! So smart!','Correct! Your eyes are so sharp!','Yes, yes! You found it!','Correct! You thought it through so well!',"Wow, you're so smart!",'Amazing! You really surprised me!',"You got it! You're doing great today!",'Wow, you got it even faster this time!','Great job! Shall we do the next one together?']},
-         b:{ko:['우와, 최고야!','딩동댕! 대단한걸!','맞았어! 멋지다!','야호, 정답이야!','와! 완전 멋지다!','정답! 역시 최고야!','우와, 척척박사네!','대박! 진짜 잘한다!','맞았어! 하이파이브!','와, 번개처럼 빨랐어!','짱이다! 진짜 잘한다!','오, 맞혔어! 대단하다!','역시 최고! 다음엔 더 잘하겠는데?','우와, 숫자 박사다!','하이파이브! 정답이야!','좋았어! 이 기세로 계속 가 보자!'],
+         b:{ko:['우와, 최고야!','딩동댕! 대단한걸!','맞았어! 너무 멋진걸!','야호, 정답이야!','와! 완전 멋쟁이야!','정답! 역시 최고야!','우와, 척척박사네!','대박! 진짜 잘했어!','맞았어! 하이파이브!','와, 번개처럼 빨랐어!','짱이야! 너무 잘하는데!','오, 맞혔어! 대단한데!','역시 최고! 다음엔 더 잘하겠는데?','우와, 숫자 박사구나!','하이파이브! 정답이야!','좋았어! 이 기세로 계속 가 보자!'],
             en:["Wow, you're the best!",'Ding dong! Awesome!','You got it! So cool!','Yay, correct!','Wow! So cool!','Correct! You rock!','Wow, you know it all!',"Awesome! You're so good!",'You got it! High five!','Wow, fast as lightning!',"Super! You're really good at this!","Oh, you got it! That's awesome!","The best, as always! You'll do even better next time!","Wow, you're a number genius!","High five! That's right!","Nice! Let's keep it going!"]}},
  sp:{g:{streak3:{ko:'세 번 연속 정답이야! 정말 대단해!',en:"Three in a row! You're amazing!"},retryok:{ko:'포기 안 하고 다시 해서 맞혔네! 멋져!',en:"You didn't give up and got it! Awesome!"}},
-     b:{streak3:{ko:'세 번 연속! 완전 최고야!',en:"Three in a row! You're the best!"},retryok:{ko:'다시 도전해서 맞혔다! 진짜 멋지다!',en:'You tried again and got it! So cool!'}}},
+     b:{streak3:{ko:'세 번 연속! 완전 최고야!',en:"Three in a row! You're the best!"},retryok:{ko:'다시 도전해서 맞혔네! 진짜 멋져!',en:'You tried again and got it! So cool!'}}},
  allright:{ko:'와, 하나도 안 틀렸네!',en:"Wow, you didn't miss a thing!"},
  retry:{g:{ko:['괜찮아, 다시 한번 해 볼래?','천천히 다시 살펴보자.','괜찮아, 다시 생각해 볼래?','괜찮아, 같이 다시 세어 보자.','음, 한 번 더 살펴볼까?','틀려도 괜찮아. 다시 해 보자!','천천히 하나씩 세어 볼래?','괜찮아, 거의 맞았어!','다시 보면 찾을 수 있을 거야.'],
         en:["That's okay, want to try again?","Let's look again slowly.","It's okay, let's think again.","It's okay, let's count again together.",'Hmm, shall we look once more?',"Mistakes are okay. Let's try again!",'Can you count them one by one?',"It's okay, you were so close!","Look again and you'll find it."]},
         b:{ko:['아깝다! 다시 해 보자!','괜찮아, 한 번 더!','거의 다 왔어! 다시 해 보자!','어? 다시 한번 도전!','괜찮아! 다시 세어 보자!','아이코, 한 번 더 해 보자!','괜찮아, 다시 하면 돼!','아깝다! 이번엔 꼭 맞힐 거야!','힘내! 같이 다시 보자!'],
            en:['So close! Try again!',"It's okay, one more time!","Almost! Let's try again!",'Oops? One more try!',"It's okay! Let's count again!","Whoops, let's try once more!","It's okay, just try again!","So close! You'll get it this time!","Cheer up! Let's look together!"]}},
- up:{g:{ko:'정말 잘한다! 이번엔 조금 어렵게 해 볼래?',en:"You're so good! Want to try a harder one?"},b:{ko:'잘하는데? 이번엔 조금 더 어렵게 가 보자!',en:"Nice! Let's go a little harder!"}}};
+ up:{g:{ko:'정말 잘하는데! 이번엔 조금 어렵게 해 볼래?',en:"You're so good! Want to try a harder one?"},b:{ko:'잘하는데? 이번엔 조금 더 어렵게 가 보자!',en:"Nice! Let's go a little harder!"}}};
 const LAST={};
 const PBAG={};
 function bagPick(key,n){let b=PBAG[key];if(!b||b.n!==n||!b.q.length){const last=b?b.last:[];const q=shuffle([...Array(n).keys()]);
