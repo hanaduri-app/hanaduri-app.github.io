@@ -726,6 +726,12 @@ body{-webkit-text-stroke:.25px currentColor}
 .rsplit .rr,.ssplit .sr,.endw .er,.bsplit .br{padding-right:0}
 .pair{position:relative;display:flex;align-items:flex-end;gap:2px}
 .buddy2{position:relative}
+.readyw{position:relative;z-index:2;height:calc(100*var(--vh,1vh) - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.readyduo{display:flex;align-items:flex-end;gap:14px}.readyduo .rdy{animation:rdyhop .8s ease-in-out infinite}.readyduo .rdy2{animation-delay:.4s}
+@keyframes rdyhop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.readyt{font-family:var(--display);font-size:clamp(20px,calc(5*var(--vh,1vh)),30px);background:#FFFDF2;border:3px solid var(--ink);border-radius:18px;padding:6px 18px}
+.readyd{display:flex;gap:8px}.readyd i{width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);animation:rdyd 1s infinite}.readyd i:nth-child(2){animation-delay:.2s}.readyd i:nth-child(3){animation-delay:.4s}
+@keyframes rdyd{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.1);opacity:1}}
 .buddy2 .say.fp{font-size:clamp(15px,calc(3.6*var(--vh,1vh)*0.83),21px);line-height:1.25;padding:5px 11px;transform:translateX(-72%);border-width:3px;border-radius:14px;white-space:normal;width:max-content;max-width:min(230px,calc(26*var(--vw,1vw)));text-align:center;z-index:6;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .buddy2 .say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-family:var(--display);font-size:13px;background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:1px 6px;white-space:nowrap}
 .stagename.v0{background:#FFE3E0}.stagename.v1{background:#E6F5DC}.stagename.v2{background:#E0EFFD}.stagename.v3{background:#FFEFD9}
@@ -1779,55 +1785,55 @@ function choices(ans,lo,hi,spread){spread=spread||2;const s=new Set([ans]);let g
 const pick=()=>{if(!BAG.length)BAG=shuffle(THINGS.filter(t=>IMG3[t.img]));return BAG.pop();};
 
 /* ---------- questions ---------- */
-function qCount(M){const t=pick(),J=t.n+josa(t.n,'이','가'),n=rnd(1,M);const ko=`${J} 몇 ${t.u}일까?`,en=`How many ${t.en[1]}?`;
+function qCount(M){const P=QP,t=P?P.t:pick(),J=t.n+josa(t.n,'이','가'),n=P?P.n:rnd(1,M);const ko=`${J} 몇 ${t.u}일까?`,en=`How many ${t.en[1]}?`;
   return{u:t.u,ans:n,opts:choices(n,1,M),text:EN()?en:ko,ko,speak:EN()?en:ko,html:`<div class="items">${its(t,n)}</div>`};}
-function qMore(M,lv){lv=lv||0;const t=pick(),J=t.n+josa(t.n,'이','가');const[dl,dh]=[[2,M-1],[2,3],[1,2]][lv];const d=rnd(dl,Math.min(dh,M-1));let a=rnd(1,M-d),b=a+d;if(Math.random()<0.5)[a,b]=[b,a];const ko=`어느 접시에 ${J} 더 많아?`,en=`Which plate has more ${t.en[1]}?`;
+function qMore(M,lv){lv=lv||0;const P=QP,t=P?P.t:pick(),J=t.n+josa(t.n,'이','가');const[dl,dh]=[[2,M-1],[2,3],[1,2]][lv];const d=rnd(dl,Math.min(dh,M-1));let a=rnd(1,M-d),b=a+d;if(Math.random()<0.5)[a,b]=[b,a];if(P){a=P.a;b=P.b;}const ko=`어느 접시에 ${J} 더 많아?`,en=`Which plate has more ${t.en[1]}?`;
   return{plate:true,ans:a>b?0:1,ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="plates"><button class="plate" data-i="0" aria-label="left">${its(t,a)}</button><button class="plate" data-i="1" aria-label="right">${its(t,b,0.1)}</button></div>`};}
-function qTen(){const t=pick(),n=rnd(2,9),make=Math.random()<0.5;const cells=Array.from({length:10},(_,i)=>`<span class="tcell2">${i<n?`<img src="${IMG3[t.img]}" alt="">`:''}</span>`).join('');
+function qTen(){const P=QP,t=P?P.t:pick(),n=P?P.n:rnd(2,9),make=P?P.make:Math.random()<0.5;const cells=Array.from({length:10},(_,i)=>`<span class="tcell2">${i<n?`<img src="${IMG3[t.img]}" alt="">`:''}</span>`).join('');
   const ko=make?`10칸을 다 채우려면 몇 ${t.u}${josa(t.u,'이','가')} 더 필요할까?`:`10칸에 ${t.n}${josa(t.n,'이','가')} 몇 ${t.u} 있을까?`,en=make?`How many more to fill all 10?`:`How many ${t.en[1]} in the ten frame?`;const ans=make?10-n:n;
   return{u:t.u,ans,opts:choices(ans,1,9),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="tenf">${cells}</div>`};}
-function qAdd(M){const t=pick(),s=rnd(2,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이랑','랑')} ${b}${t.u}${josa(t.u,'을','를')} 모으면?`,en=`${a} ${nm(t,a)} and ${b} more. How many in all?`;
+function qAdd(M){const P=QP,t=P?P.t:pick(),s=P?P.a+P.b:rnd(2,M),a=P?P.a:rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이랑','랑')} ${b}${t.u}${josa(t.u,'을','를')} 모으면?`,en=`${a} ${nm(t,a)} and ${b} more. How many in all?`;
   return{u:t.u,ans:s,opts:choices(s,2,M),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum"><div class="group">${its(t,a)}</div><span class="op">+</span><div class="group">${its(t,b,a*0.05+0.1)}</div><span class="op">=</span><span class="op" style="color:var(--sky-d)">?</span></div>`};}
-function qSub(M){const t=pick(),a=rnd(2,M),b=rnd(1,a-1),r=a-b;const jg=josa(t.u,'이','가'),jr=josa(t.u,'을','를');const verb=t.v==='fly'?jg+' 날아갔어':t.v==='melt'?jg+' 녹았어':t.u==='마리'?jg+' 집에 갔어':t.food?jr+' 먹었어':jr+' 친구에게 줬어';
+function qSub(M){const P=QP,t=P?P.t:pick(),a=P?P.a:rnd(2,M),b=P?P.b:rnd(1,a-1),r=a-b;const jg=josa(t.u,'이','가'),jr=josa(t.u,'을','를');const verb=t.v==='fly'?jg+' 날아갔어':t.v==='melt'?jg+' 녹았어':t.u==='마리'?jg+' 집에 갔어':t.food?jr+' 먹었어':jr+' 친구에게 줬어';
   const ev=t.v==='fly'?'flew away':t.v==='melt'?'melted':t.u==='마리'?'went home':t.food?'got eaten':'';const en=ev?`${a} ${nm(t,a)}. ${b} ${ev}. How many are left?`:`${a} ${nm(t,a)}. I gave ${b} to a friend. How many are left?`,ko=`${t.n} ${a}${t.u} 중에 ${b}${t.u}${verb}. 몇 ${t.u} 남았을까?`;
   return{u:t.u,ans:r,opts:choices(r,0,M),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="items">${its(t,a,0,a-b)}</div><div class="eq">${a} − ${b} = ?</div>`};}
-function qMul(maxT,maxG){const t=pick(),a=rnd(2,maxT),b=rnd(2,maxG),s=a*b;const en=`${b} groups of ${a} ${t.en[1]}. How many in all?`,ko=`${t.n} ${a}${t.u}씩 ${b}묶음이면 모두 몇 ${t.u}?`;
+function qMul(maxT,maxG){const P=QP,t=P?P.t:pick(),a=P?P.a:rnd(2,maxT),b=P?P.b:rnd(2,maxG),s=a*b;const en=`${b} groups of ${a} ${t.en[1]}. How many in all?`,ko=`${t.n} ${a}${t.u}씩 ${b}묶음이면 모두 몇 ${t.u}?`;
   return{u:t.u,ans:s,opts:choices(s,2,s+a*2,a),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum">${Array.from({length:b},(_,i)=>`<div class="group">${its(t,a,i*0.15)}</div>`).join('')}</div><div class="eq">${a} × ${b} = ?</div>`};}
-function qDiv(maxE,maxF){const t=pick(),f=rnd(2,maxF),e=rnd(1,maxE),tot=f*e;const en=`Share ${tot} ${t.en[1]} with ${f} friends. How many each?`,ko=`${t.n} ${tot}${t.u}${josa(t.u,'을','를')} 친구 ${f}명이 똑같이 나누면 한 명이 몇 ${t.u}씩?`;
+function qDiv(maxE,maxF){const P=QP,t=P?P.t:pick(),f=P?P.f:rnd(2,maxF),e=P?P.tot/P.f:rnd(1,maxE),tot=f*e;const en=`Share ${tot} ${t.en[1]} with ${f} friends. How many each?`,ko=`${t.n} ${tot}${t.u}${josa(t.u,'을','를')} 친구 ${f}명이 똑같이 나누면 한 명이 몇 ${t.u}씩?`;
   const fr=shuffle(FRIENDS.slice()).slice(0,f).map(x=>`<div class="friend"><img src="${IMG3[x]}" alt=""></div>`).join('');
   return{u:t.u,ans:e,opts:choices(e,1,Math.max(e+3,6)),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="items">${its(t,tot)}</div><div class="friends">${fr}</div><div class="eq">${tot} ÷ ${f} = ?</div>`};}
-function qClock(){const h=rnd(1,12);const o=new Set([h]);while(o.size<3){o.add(rnd(1,12));}
+function qClock(){const h=QP?QP.h:rnd(1,12);const o=new Set([h]);while(o.size<3){o.add(rnd(1,12));}
   const ko='몇 시일까?',en="What time is it?";
   return{ans:h,opts:shuffle([...o]),lab:x=>EN()?`${x} o'clock`:`${x}시`,ko,text:EN()?en:ko,speak:EN()?en:ko,say:x=>EN()?`${x} o'clock`:`${x}시`,
     html:`<div class="clockq">${img('clockface','cf')}<img class="hand hl" src="${IMG3.hand_long}" alt=""><img class="hand hs" src="${IMG3.hand_short}" alt="" style="transform:translate(-50%,-88%) rotate(${h*30}deg)"></div>`};}
-function qMoney(){const a=rnd(0,2),b=rnd(1,5),tot=a*100+b*10;const s=new Set([tot]);[10,-10,100,-100,20].forEach(d=>{if(s.size<3&&tot+d>0)s.add(tot+d)});
+function qMoney(){const a=QP?QP.c100:rnd(0,2),b=QP?QP.c10:rnd(1,5),tot=a*100+b*10;const s=new Set([tot]);[10,-10,100,-100,20].forEach(d=>{if(s.size<3&&tot+d>0)s.add(tot+d)});
   const coin=(v,k)=>`<span class="coin" style="animation-delay:${k*0.06}s">${img(v===100?'coin100':'coin10')}<b>${v}</b></span>`;
   const ko='모두 얼마일까?',en='How much money in all?';
   return{ans:tot,opts:shuffle([...s]),lab:x=>EN()?`${x} won`:`${x}원`,ko,text:EN()?en:ko,speak:EN()?en:ko,say:x=>EN()?`${x} won`:`${x}원`,
     html:`<div class="coins">${Array.from({length:a},(_,k)=>coin(100,k)).join('')}${Array.from({length:b},(_,k)=>coin(10,a+k)).join('')}</div>`};}
-function qTwo(){const t=rnd(1,3),o=rnd(1,9),tot=t*10+o;const s=new Set([tot]);[1,-1,10,-10].forEach(d=>{if(s.size<3&&tot+d>9)s.add(tot+d)});
+function qTwo(){const t=QP?QP.tens:rnd(1,3),o=QP?QP.ones:rnd(1,9),tot=t*10+o;const s=new Set([tot]);[1,-1,10,-10].forEach(d=>{if(s.size<3&&tot+d>9)s.add(tot+d)});
   const bar=`<span class="tenbar">${'<i></i>'.repeat(10)}</span>`;const ko='블록이 모두 몇 개일까?',en='How many blocks in all?';
   return{u:'개',ans:tot,opts:shuffle([...s]),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="twod">${bar.repeat(t)}<span class="ones">${'<i></i>'.repeat(o)}</span></div><div class="eq">${EN()?`${t} tens and ${o} ones`:`10개 묶음 ${t}개, 낱개 ${o}개`}</div>`};}
-function qStory(){const me=st.who||'g',fr=other(me),t=pick(),plus=Math.random()<0.55;
-  const a=rnd(2,6),b=plus?rnd(1,9-a):rnd(1,a-1),ans=plus?a+b:a-b;const n1=L.ko.name[me],n2=L.ko.name[fr];
+function qStory(){const me=st.who||'g',fr=other(me),P=QP,t=P?P.t:pick(),plus=P?P.plus:Math.random()<0.55;
+  const a=P?P.a:rnd(2,6),b=P?P.b:plus?rnd(1,9-a):rnd(1,a-1),ans=plus?a+b:a-b;const n1=L.ko.name[me],n2=L.ko.name[fr];
   const jr=josa(t.u,'을','를');const ko=plus?`나는 ${t.n} ${a}${t.u}${jr} 가지고 있었어. ${n2}${josa(n2,'이','가')} ${b}${t.u}${jr} 더 줬어. 모두 몇 ${t.u}일까?`:`나는 ${t.n} ${a}${t.u}${jr} 가지고 있었어. ${n2}에게 ${b}${t.u}${jr} 줬어. 몇 ${t.u} 남았을까?`;
   const en=plus?`I had ${a} ${nm(t,a)}. ${NAME(fr)} gave me ${b} more. How many now?`:`I had ${a} ${nm(t,a)} and gave ${b} to ${NAME(fr)}. How many are left?`;
   return{u:t.u,ans,opts:choices(ans,0,10),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="story">${avatar(me,'basic',60,'',1)}<div class="items">${its(t,a,0,plus?99:a-b)}${plus?`<span class="op">+</span>${its(t,b,0.3)}`:''}</div>${avatar(fr,'basic',60,'',1)}</div>`};}
 /* picture pick: find the group with N */
-function qPic(M){const t=pick(),n=rnd(2,M);const s=new Set([n]);while(s.size<3){const d=rnd(1,M);s.add(d);}const g=shuffle([...s]);
+function qPic(M){const P=QP,t=P?P.t:pick(),n=P?P.n:rnd(2,M);const s=new Set([n]);while(s.size<3){const d=rnd(1,M);s.add(d);}const g=shuffle([...s]);
   const ko=`${t.n} ${n}${t.u}${josa(t.u,'은','는')} 어디 있을까?`,en=`Where are ${n} ${nm(t,n)}?`;
   return{plate:true,note:EN()?`Tap the plate with ${n}!`:`${n}${t.u}인 접시를 눌러 봐!`,ans:g.indexOf(n),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="plates p3">${g.map((c,k)=>`<button class="plate" data-i="${k}">${its(t,c,k*0.1)}</button>`).join('')}</div>`};}
 /* fill the blank: a + ? = s / a − ? = r */
-function qAddB(M){const t=pick(),s=rnd(3,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}에 몇 ${t.u}${josa(t.u,'을','를')} 더하면 ${s}${t.u}${josa(t.u,'이','가')} 될까?`,en=`${a} ${nm(t,a)} and how many more make ${s}?`;
+function qAddB(M){const P=QP,t=P?P.t:pick(),s=P?P.s:rnd(3,M),a=P?P.a:rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}에 몇 ${t.u}${josa(t.u,'을','를')} 더하면 ${s}${t.u}${josa(t.u,'이','가')} 될까?`,en=`${a} ${nm(t,a)} and how many more make ${s}?`;
   return{u:t.u,blank:1,ans:b,opts:choices(b,1,M-1),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum"><div class="group">${its(t,a)}</div><span class="op">+</span><span class="qbox">?</span></div><div class="eq">${a} + <span class="blank">?</span> = ${s}</div>`};}
-function qSubB(M){const t=pick(),a=rnd(3,M),b=rnd(1,a-1),r=a-b;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이','가')} 있었는데 ${r}${t.u}만 남았어. 몇 ${t.u}${josa(t.u,'이','가')} 없어졌을까?`,en=`There were ${a} ${nm(t,a)}. Now ${r} are left. How many are gone?`;
+function qSubB(M){const P=QP,t=P?P.t:pick(),a=P?P.a:rnd(3,M),r0=P?P.r:null,b=P?a-r0:rnd(1,a-1),r=a-b;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이','가')} 있었는데 ${r}${t.u}만 남았어. 몇 ${t.u}${josa(t.u,'이','가')} 없어졌을까?`,en=`There were ${a} ${nm(t,a)}. Now ${r} are left. How many are gone?`;
   return{u:t.u,blank:1,ans:b,opts:choices(b,1,M-1),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="items">${its(t,a,0,r)}</div><div class="eq">${a} − <span class="blank">?</span> = ${r}</div>`};}
-const mix=(p,a,b)=>()=>Math.random()<p?b():a();
+const mix=(p,a,b)=>()=>(QP?QP.alt:Math.random()<p)?b():a();
 /* each stage: lv 0 easy · 1 normal · 2 challenge */
 const STAGES=[lv=>mix(lv*0.2,()=>qCount([3,5,5][lv]),()=>qPic(5))(),lv=>mix(lv*0.2,()=>qCount([6,8,10][lv]),()=>qPic(10))(),lv=>qMore([5,8,10][lv],lv),()=>qTen(),
  lv=>mix(lv*0.25,()=>qAdd([4,5,5][lv]),()=>qAddB(5))(),lv=>mix(lv*0.25,()=>qAdd([7,10,10][lv]),()=>qAddB(10))(),lv=>mix(lv*0.25,()=>qSub([4,5,5][lv]),()=>qSubB(5))(),lv=>mix(lv*0.25,()=>qSub([7,10,10][lv]),()=>qSubB(10))(),
@@ -1854,42 +1860,55 @@ function pickVoices(){try{const vs=speechSynthesis.getVoices()||[];if(!vs.length
   const isM=v=>/(^|[^e])male|남성|남자|injoon|minjun|hyunsu|bongjin|gookmin|ko-kr-x-ko[cd]|guy|david|mark|daniel|fred|en-us-x-io[lm]|en-us-x-tp[df]/i.test(v.name+' '+(v.voiceURI||''));
   VO={ko:{b:by('ko').find(isM)},en:{b:by('en-us').find(isM)||by('en').find(isM)}};}catch(e){}}
 try{speechSynthesis.onvoiceschanged=()=>{VO=null;};}catch(e){}
-/* v10.9 음성 파일(타입캐스트): 받아 둔 파일이 있으면 사람 목소리, 없으면 기계 음성 */
+/* v10.9 음성 파일(타입캐스트): 묶음(.bin = mp3 이어 붙임) 단위로 받아 캐시. 받아 둔 문장은 사람 목소리, 없으면 기계 음성 */
 const AUC='hanaduri-audio-v1';
-const AU={maps:{},ok:new Set(),el:null,tok:0,url:null,pend:null,miss:new Set(),log:[]};
+const AU={maps:{},ok:new Set(),blobs:{},busy:{},bank:{},el:null,tok:0,url:null,pend:null,miss:new Set(),log:[],dl:[]};
 const auNorm=t=>String(t).toLowerCase().replace(/<[^>]*>/g,'').replace(/[^가-힣a-z0-9]/g,'');
 const auW=w=>(w||st.who)==='b'?'duri':'hana';
+async function auCacheGet(u){if(!window.caches)return null;try{const r=await caches.match(u,{cacheName:AUC});return r||null;}catch(e){return null;}}
+async function auJSON(u){let j=null;
+  try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.clone().json();if(window.caches)await (await caches.open(AUC)).put(u,r);}}catch(e){}
+  if(!j){const r=await auCacheGet(u);if(r)try{j=await r.json();}catch(e){}}return j;}
 function auMap(lg){const m0=AU.maps[lg];if(m0)return m0 instanceof Promise?m0:Promise.resolve(m0);
-  const u='audio/map_'+lg+'.json';
-  const p=(async()=>{let m=null;
-    try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){m=await r.clone().json();if(window.caches)await (await caches.open(AUC)).put(u,r);}}catch(e){}
-    if(!m&&window.caches){try{const r=await caches.match(u,{cacheName:AUC});if(r)m=await r.json();}catch(e){}}
-    AU.maps[lg]=m;return m;})();
-  AU.maps[lg]=p;return p;}
+  const p=auJSON('audio/map_'+lg+'.json').then(m=>{AU.maps[lg]=m&&m.v===2?m:null;if(AU.maps[lg])auClean();return AU.maps[lg];});AU.maps[lg]=p;return p;}
 let auReady=null;
 function auInit(){if(auReady)return auReady;auReady=(async()=>{if(!window.caches)return;try{const c=await caches.open(AUC);(await c.keys()).forEach(r=>{const p=new URL(r.url).pathname,k=p.indexOf('/audio/');if(k>=0)AU.ok.add(p.slice(k+1));});}catch(e){}})();return auReady;}
-async function auGet(list,onp){if(!window.caches)return 0;await auInit();const c=await caches.open(AUC);
-  const todo=list.filter(x=>!AU.ok.has(x[0]));let i=0,n=0;
-  const work=async()=>{while(i<todo.length){const f=todo[i++][0];try{const r=await fetch(f);if(r.ok){await c.put(f,r);AU.ok.add(f);}}catch(e){}n++;if(onp)onp(n,todo.length);}};
-  await Promise.all([work(),work(),work(),work()]);return todo.length;}
-const auBytes=list=>list.reduce((a,x)=>a+(AU.ok.has(x[0])?x[1]:0),0);
+async function auClean(){try{await auInit();const c=await caches.open(AUC);const live=new Set();['ko','en'].forEach(l=>{const m=AU.maps[l];if(m&&!(m instanceof Promise))Object.values(m.bun).forEach(b=>live.add(b[0]));});
+  for(const r of await c.keys()){const p=new URL(r.url).pathname,k=p.indexOf('/audio/');if(k<0)continue;const u=p.slice(k+1);
+    const lgOf=(u.match(/^audio\/pk\/(ko|en)_/)||[])[1];
+    if(/^audio\/(ko|en)\//.test(u)||(lgOf&&AU.maps[lgOf]&&!(AU.maps[lgOf] instanceof Promise)&&!live.has(u))){await c.delete(r);AU.ok.delete(u);}}}catch(e){}}
+// 묶음 하나 받기: 크기가 맞을 때만 저장, 실패하면 두 번 더
+function auGetB(lg,bid){const m=AU.maps[lg];if(!m||m instanceof Promise||!bid||!m.bun[bid])return Promise.resolve(false);const [u,n]=m.bun[bid];
+  if(AU.ok.has(u))return Promise.resolve(true);if(AU.busy[u])return AU.busy[u];
+  const p=(async()=>{await auInit();if(AU.ok.has(u))return true;if(!window.caches)return false;
+    for(let k=0;k<3;k++){try{const t0=Date.now();const r=await fetch(u);if(r.ok){const b=await r.blob();if(b.size===n){await (await caches.open(AUC)).put(u,new Response(b,{headers:{'content-type':'application/octet-stream'}}));AU.ok.add(u);AU.blobs[u]=b;AU.dl.push([u,n,Date.now()-t0]);return true;}}}catch(e){}
+      await new Promise(r=>setTimeout(r,600));}
+    return false;})().finally(()=>{delete AU.busy[u];});
+  AU.busy[u]=p;return p;}
+const auHas=(lg,bid)=>{const m=AU.maps[lg];return !!(m&&!(m instanceof Promise)&&bid&&m.bun[bid]&&AU.ok.has(m.bun[bid][0]));};
+function auLoc(f){const m=AU.maps[LG()];if(!m||m instanceof Promise||!f)return null;const L=m.loc[f];if(!L)return null;
+  for(const [bid,off,len] of L){const u=m.bun[bid][0];if(AU.ok.has(u))return{u,off,len,f};}return null;}
+async function auBlob(u){if(AU.blobs[u])return AU.blobs[u];const r=await auCacheGet(u);if(!r)return null;const b=await r.blob();AU.blobs[u]=b;return b;}
 let auPk='';
+const auWifi=()=>{const c=navigator.connection;if(!c)return true;if(c.saveData)return false;return !c.type||c.type==='wifi'||c.type==='ethernet'||c.type==='unknown';};
 function auEnsure(){const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
-  auMap(lg).then(m=>{if(!m){auPk='';return;}return auGet(m.pack[w].concat(m.friend[fw]));}).catch(()=>{auPk='';});}
+  auMap(lg).then(async m=>{if(!m){auPk='';return;}const S=m.set[w];
+    if(!await auGetB(lg,S.fixed)){auPk='';return;}await auGetB(lg,m.set[fw].pr);
+    if(auWifi())for(let i=0;i<3;i++){if(auPk!==k)return;await auGetB(lg,S.s[i]);}}).catch(()=>{auPk='';});}
 const auEng=n=>{const o=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   const h=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');return n>=100?o[Math.floor(n/100)]+' hundred'+(n%100?' '+h(n%100):''):h(n);};
 const auSino=n=>{if(!n)return '영';const d=['','일','이','삼','사','오','육','칠','팔','구'],u=['','십','백','천','만'],a=String(n).split('').reverse();let r='';for(let i=a.length-1;i>=0;i--){const x=+a[i];if(x)r+=(x===1&&i>0?'':d[x])+u[i];}return r;};
 function auFile(t,who){const m=AU.maps[LG()];if(!m||m instanceof Promise)return null;
   const sp=EN()?t:korSpeak(t),M=m[auW(who)];let f=M[auNorm(sp)];if(!f&&/\d/.test(sp))f=M[auNorm(sp.replace(/\d+/g,x=>EN()?auEng(+x):auSino(+x)))];
   if(!f){AU.miss.add(LG()+'|'+auW(who)+'|'+t);return null;}
-  return AU.ok.has(f)?f:null;}
+  return auLoc(f);}
 function auStop(){AU.tok++;const a=AU.el;if(a){try{a.onended=a.onerror=null;a.pause();}catch(e){}}
   if(AU.url){try{URL.revokeObjectURL(AU.url)}catch(e){}AU.url=null;}try{speechSynthesis.cancel()}catch(e){}
   const p=AU.pend;AU.pend=null;if(p)setTimeout(p,0);}
-function auPlay(f,tok,ok,fail){caches.match(f,{cacheName:AUC}).then(r=>r?r.blob():null).then(b=>{if(tok!==AU.tok)return;if(!b)return fail();
-  const a=AU.el||(AU.el=new Audio());if(AU.url)URL.revokeObjectURL(AU.url);AU.url=URL.createObjectURL(b);
+function auPlay(L,tok,ok,fail){auBlob(L.u).then(b=>{if(tok!==AU.tok)return;if(!b)return fail();
+  const a=AU.el||(AU.el=new Audio());if(AU.url)URL.revokeObjectURL(AU.url);AU.url=URL.createObjectURL(b.slice(L.off,L.off+L.len,'audio/mpeg'));
   let fin=false;const fn=g=>()=>{if(fin)return;fin=true;clearTimeout(to);if(tok===AU.tok)g();};
-  const to=setTimeout(fn(ok),20000);a.onended=fn(ok);a.onerror=fn(()=>{AU.log.push('err:'+f);fail();});a.src=AU.url;AU.log.push(f);
+  const to=setTimeout(fn(ok),20000);a.onended=fn(ok);a.onerror=fn(()=>{AU.log.push('err:'+L.f);fail();});a.src=AU.url;AU.log.push(L.f);
   const pp=a.play();if(pp&&pp.catch)pp.catch(fn(ok));}).catch(()=>{if(tok===AU.tok)fail();});}
 function ttsSay(t,done0,who){let once=false;const done=done0?()=>{if(once)return;once=true;done0();}:null;
   try{if(!VO)pickVoices();if(!EN())t=korSpeak(t);const lg=EN()?'en':'ko',boy=(who||st.who)==='b',u=new SpeechSynthesisUtterance(t);u.lang=EN()?'en-US':'ko-KR';
@@ -1897,18 +1916,36 @@ function ttsSay(t,done0,who){let once=false;const done=done0?()=>{if(once)return
     if(!boy){u.pitch=1.55;u.rate=0.9;}else if(mv){u.voice=mv;u.pitch=1.45;u.rate=1.02;}else{u.pitch=1.2;u.rate=1.05;}
     if(done){u.onend=done;u.onerror=done;setTimeout(done,Math.min(9000,1800+t.length*170));}
     speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){if(done)setTimeout(done,900);}}
-function say(t,cb,who){sayParts([[t,who]],cb);}
+function say(t,cb,who,f){sayParts([[t,who,f]],cb);}
 function sayParts(parts,cb){auStop();const tok=AU.tok;let fired=false;
   const done=cb?()=>{if(fired)return;fired=true;if(AU.pend===done)AU.pend=null;cb();}:null;AU.pend=done;
   parts=(parts||[]).filter(p=>p&&p[0]);
   if(!st.sound||!parts.length){AU.pend=null;if(done)setTimeout(done,700);return;}
-  auEnsure();const fs=parts.map(p=>auFile(p[0],p[1]));let i=0;
+  auEnsure();const fs=parts.map(p=>p[2]?auLoc(p[2]):auFile(p[0],p[1]));let i=0;
   const step=()=>{if(tok!==AU.tok)return;if(i>=parts.length){if(done)done();return;}
     const k=i++,t=parts[k][0],w=parts[k][1],f=fs[k];
     const nx=()=>{if(tok!==AU.tok)return;if(i<parts.length)setTimeout(step,250);else step();};
     if(f)auPlay(f,tok,nx,()=>ttsSay(t,nx,w));else{AU.log.push('tts:'+t);ttsSay(t,nx,w);}};
   step();}
 function hush(){auStop();}
+/* v10.9b 문제 은행: 그 단계 음성 묶음 + 은행을 받아 두면 은행 문제 + 사람 목소리 */
+const auSid=i=>{const m=AU.maps[LG()];return m&&!(m instanceof Promise)?m.set[auW()].s[i]:null;};
+function bankNow(i){const lg=LG(),b=AU.bank[i];return b&&auHas(lg,auSid(i))?b:null;}
+function bankLoad(i){const lg=LG();return auMap(lg).then(async m=>{if(!m)return null;const sid=m.set[auW()].s[i];if(!sid)return null;
+  const [b,ok]=await Promise.all([AU.bank[i]?Promise.resolve(AU.bank[i]):auJSON('audio/bank/s'+String(i+1).padStart(2,'0')+'.json'),auGetB(lg,sid)]);
+  if(b)AU.bank[i]=b;return b&&ok?b:null;}).catch(()=>null);}
+let QP=null;
+function bankQ(){const g=G,w=st.who==='b'?'d':'h',en=EN(),k=en?3:1;
+  const pool=g.bank.filter(e=>(e.l===g.lv||e.l<0)&&e[w][k]&&auLoc(e[w][k]));if(!pool.length)return null;
+  const e=pool[bagPick('bk'+g.si+'_'+g.lv+(en?'e':'k')+w,pool.length)];
+  const t=e.g?THINGS.find(x=>x.img===e.g):null;if(e.g&&!t)return null;
+  QP=Object.assign({t,alt:/^(pic|addb|subb)$/.test(e.s),make:e.s==='tenmake',plus:e.s==='storyp'},e.x);
+  let q;try{q=STAGES[g.si](g.lv);}catch(er){q=null;}QP=null;if(!q)return null;
+  const L=e[w];q.ko=L[0];q.text=en?L[2]:L[0];q.speak=q.text;q.af=L[k];q.bid=e.i;return q;}
+function readyScreen(){const me=st.who||'g',fr=other(me);
+  app.innerHTML=`${topbar(true)}<div class="playbg" style="background-image:url(${IMG3['map'+VIL(G.si)]})"></div>
+  <div class="readyw"><div class="readyduo">${avatar(me,'walk',120,'rdy',1)}${avatar(fr,'walk',96,'rdy rdy2',1)}</div>
+  <div class="readyt">${EN()?'Getting ready! Just a moment~':'준비하고 있어! 잠깐만~'}</div><div class="readyd"><i></i><i></i><i></i></div></div>`;wireTop();}
 /* music: tiny looping tunes made in code (real app: licensed tracks) */
 const SONGS={
  map:{bpm:112,vol:0.05,n:[[72,1],[76,1],[79,1],[76,1],[77,1],[74,1],[71,2],[72,1],[74,1],[76,1],[72,1],[74,2],[67,2],[69,1],[72,1],[76,1],[74,1],[72,1],[71,1],[69,2],[67,1],[71,1],[74,1],[71,1],[72,4]]},
@@ -2416,10 +2453,11 @@ function premMsg(){const m=document.createElement('div');m.className='modal';
 function auPanel(){const b=$('#audb'),m=$('#audm');if(!b||!m)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g'));
   const show=x=>{if($('#audm')===m)m.textContent=x;};const mb=n=>(n/1048576).toFixed(1)+'MB';
   if(!window.caches){show(EN()?'This browser cannot save voices. The phone voice will be used.':'이 브라우저는 음성을 저장할 수 없어요. 폰 기계 음성으로 읽어요.');b.disabled=true;return;}
-  const list=m0=>m0.pack[w].concat(m0.friend[fw]);
-  const info=m0=>{const L=list(m0),tot=L.reduce((a,x)=>a+x[1],0),got=auBytes(L);return (EN()?`Saved voices: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, English)`:`받은 음성: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, 한국어)`);};
+  const ids=m0=>[m0.set[w].fixed,m0.set[fw].pr,...m0.set[w].s].filter(Boolean);
+  const info=m0=>{const L=ids(m0).map(k=>m0.bun[k]),tot=L.reduce((a,x)=>a+x[1],0),got=L.reduce((a,x)=>a+(AU.ok.has(x[0])?x[1]:0),0);return (EN()?`Saved voices: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, English)`:`받은 음성: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, 한국어)`);};
   auInit().then(()=>auMap(lg)).then(m0=>{if(!m0){show(EN()?'Cannot reach the voice list now. Try again on Wi-Fi.':'지금은 음성 목록을 받을 수 없어요. 와이파이에서 다시 눌러 주세요.');return;}show(info(m0));
-    b.onclick=()=>{b.disabled=true;auGet(list(m0),(n,t)=>show((EN()?'Downloading… ':'받는 중… ')+Math.floor(n*100/t)+'%')).then(()=>{show(info(m0));b.disabled=false;});};});}
+    b.onclick=async()=>{b.disabled=true;const L=ids(m0);let n=0,bad=0;for(const k of L){show((EN()?'Downloading… ':'받는 중… ')+Math.floor(n*100/L.length)+'%');if(!await auGetB(lg,k))bad++;n++;}
+      show(info(m0)+(bad?(EN()?' · Some failed. Tap again on Wi-Fi.':' · 일부를 못 받았어요. 와이파이에서 다시 눌러 주세요.'):''));b.disabled=false;};});}
 function parentPage(){
   hush();enter(parentPage);musicStop();
   const bm=st.bday?st.bday.m:'',bd=st.bday?st.bday.d:'';
@@ -2503,7 +2541,12 @@ function park(){
 }
 
 /* ---------- learning stage ---------- */
-function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;st.pos=i;save();G={si:i,q:0,correct:0,tries:0,lv:1,streak:0};next();}
+function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;st.pos=i;save();const g={si:i,q:0,correct:0,tries:0,lv:1,streak:0,bank:null};G=g;
+  const go=b=>{if(G!==g||g.started)return;g.started=1;g.bank=b;clearTimeout(g.rt);next();};
+  if(!st.sound||!window.caches)return go(null);
+  const b0=bankNow(i);if(b0)return go(b0);
+  g.rt=setTimeout(()=>{if(G===g&&!g.started)readyScreen();},150);
+  bankLoad(i).then(b=>go(b));setTimeout(()=>go(null),3000);}
 
 const LN={
  praise:{g:{ko:['와, 정말 잘했어!','맞아, 꼼꼼하게 잘했네!','딩동댕! 정답이야!','우와, 너무 잘한다!','우와, 정말 대단해!','맞았어! 차근차근 잘 셌네!','최고야! 정말 똑똑하다!','정답이야! 눈이 정말 반짝반짝하네!','맞아 맞아! 정말 잘 찾았어!','정답! 천천히 잘 생각했구나!','와, 똑똑하다!','대단해! 하나가 깜짝 놀랐어!','맞았어! 오늘 정말 잘하는걸!','와, 이번엔 더 빨리 맞혔네!','잘했어! 다음 문제도 같이 해 볼까?'],
@@ -2569,7 +2612,7 @@ function scene(pose,bpose,text,bsay){
   if(text!=null)$('#bub').innerHTML=text;}
 function next(){
   if(G.q>=ROUND) return end();
-  const q=soften(STAGES[G.si](G.lv));G.cur=q;G.tries=0;const me=st.who,fr=other(me);
+  const q=(G.bank&&bankQ())||soften(STAGES[G.si](G.lv));G.cur=q;G.tries=0;const me=st.who,fr=other(me);
   const fmt=!q.plate&&!q.lab&&!q.blank&&q.opts&&G.q>0&&Math.random()<0.3+G.lv*0.1?'drag':'pick';
   const dots=Array.from({length:ROUND},(_,i)=>`<span class="dot ${i<G.q?'done':i===G.q?'now':''}"></span>`).join('');
   app.innerHTML=`${topbar(true)}
@@ -2582,7 +2625,7 @@ function next(){
     <div class="stagebox">${q.html}</div>
     ${q.plate?`<p class="note">${q.note||T().plate}</p>`:fmt==='drag'?`<div class="answers drag"><div class="dz" id="dz">?</div>${q.opts.map(o=>`<button class="ans dt" data-v="${o}">${o}</button>`).join('')}</div>`:`<div class="answers">${q.opts.map(o=>`<button class="ans ${q.lab?'lab':''}" data-v="${o}">${q.lab?q.lab(o):o}</button>`).join('')}</div>`}
   </div></div>`;
-  wireTop();say(q.speak);fitQ();setTimeout(fitQ,120);
+  wireTop();say(q.speak,null,null,q.af);fitQ();setTimeout(fitQ,120);
   if(fmt==='drag'){const sb=$('.stagebox');if(sb){const n=document.createElement('p');n.className='note dn';n.textContent=EN()?'👆 Tap or drag a number into the ? box!':'👆 숫자를 누르거나 끌어서 ? 칸에 넣어 봐!';sb.appendChild(n);}wireDrag();}else app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>answer(b,+b.dataset.v));
   app.querySelectorAll('.plate').forEach(b=>b.onclick=()=>answer(b,+b.dataset.i));}
 function answer(el,val){
