@@ -1548,17 +1548,6 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 .fx.hang{animation:cfhang 1s cubic-bezier(.3,1.5,.5,1),cfglow 1.4s ease-in-out 1s 3}
 @keyframes cfhang{0%{transform:scale(.1) rotate(-14deg);opacity:0}60%{transform:scale(1.18) rotate(3deg);opacity:1}100%{transform:none}}
 @keyframes cfglow{50%{filter:drop-shadow(0 0 10px #FFE27A) drop-shadow(0 0 4px #fff)}}
-/* v10.5 받은 가구 바꾸기 창 */
-.fpbox{width:min(560px,calc(94*var(--vw,1vw)))!important}
-.fpg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0}
-.fpi{flex:0 0 calc(25% - 8px);min-width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#FFF3D6;border:3px solid #6B4A2B;border-radius:14px;padding:6px 4px;font-family:var(--display);color:#6B4A2B;cursor:pointer;box-shadow:0 3px 0 #6B4A2B}
-.fpi.use{background:#FFD34A}
-.fpi.buy{background:#F4ECFF}
-.fpi .tprev{width:clamp(44px,calc(15*var(--vh,1vh)),76px)!important;height:clamp(38px,calc(13*var(--vh,1vh)),64px)!important;display:flex;align-items:flex-end;justify-content:center}
-.fpi .tprev img{max-width:100%;max-height:100%;object-fit:contain}
-.fpi b{font-size:clamp(11px,calc(3.2*var(--vh,1vh)),15px);font-weight:400;text-align:center;line-height:1.15}
-.fpi small{font-size:clamp(10px,calc(2.9*var(--vh,1vh)),13px)}
-.fpst{text-align:center;font-family:var(--display);margin-top:4px}
 /* v10.5 인증서 고르기 창 */
 .cpbox{width:min(480px,calc(94*var(--vw,1vw)))!important}
 .cprow{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 10px}
@@ -1635,56 +1624,56 @@ ko:{name:{g:'하나',b:'두리'},logo:'하나두리 숫자놀이',pick:'누구�
  pleaseG:'나 골라 줘!',pleaseB:'나랑 놀자!',yay:'야호! 같이 놀자!',sad:'다음엔 나랑 놀자~',
  his:['오늘도 숫자 놀이 하자!','반짝이는 곳을 눌러 봐!','같이 하면 더 재밌어!','오늘은 몇 개 맞힐까?','별을 모아서 방을 꾸미자!'],
  hiSay:n=>`안녕! 나는 ${n}야!`,best:n=>`${n} 최고!`,fight:n=>`${n} 화이팅!`,
- praise:['딩동댕! 정답이야!','우와, 최고야!','맞았어! 잘했어!','대단해!'],retry:'음… 다시 해 볼까?',retrySay:'괜찮아, 다시 해 볼까?',
+ praise:['딩동댕! 정답이야!','우와, 최고야!','맞았어! 잘했어!','대단해!'],
  perfect:'완벽해! 다 맞혔어!',pass:'통과! 정말 잘했어!',almost:'조금만 더 하면 통과야!',next:'다음 단계로!',again:'한 번 더',tryagain:'다시 도전!',toMap:'지도로',
- room:n=>`${n} 방`,shop:'간식 가게',park:'놀이공원',gift:'선물함',parent:'부모님',other:'English',
+ room:n=>`${n} 방`,shop:'간식 가게',park:'놀이공원',gift:'선물함',other:'English',
  giftFurn:n=>`🎁 새 가구 <b>${n}</b>! 방에 놓아 보자`,giftProp:n=>`🎁 새 선물 <b>${n}</b>! 장식장에 들어갔어`,shiny:'✨',coupon1:'🎫 쿠폰 1장!',couponMax:'🎫 오늘 받을 쿠폰은 다 받았어',
  nextIs:n=>`다음은 「${n}」야! 눌러 봐!`,walkGo:'다음 정류장으로 출발~',
  hungry:'꼬르륵~ 배고파. 간식 먹을까?',goShop:'🏪 간식 먹으러 가기',rest:'간식 먹고 잠깐 쉬자!',
  shopHi:'뭐 먹을까? 쿠폰으로 살 수 있어',yum:'냠냠! 맛있다!',couponMath:(a,c)=>`쿠폰을 ${c}장 썼네!`,needC:n=>`쿠폰이 ${n}장 더 필요해!`,
- parkHi:'어떤 놀이 할까? 쿠폰 1장으로 놀 수 있어',soon:'곧 나와요',lockV:v=>`「${VN.ko[v]}」을 끝내면 열려요`,gameEnd:'놀이 끝! 정말 잘했어!',
- cab:n=>`${n} 장식장`,cabTip:'장식장에서 고르면 들고 다녀요',propLock:i=>`${i+1}단계를 처음 통과하면 생겨요`,hold:n=>`${n} 들었다!`,putBack:'장식장에 넣었어',prem:'부모님 확인',
+ parkHi:'어떤 놀이 할까? 쿠폰 1장으로 놀 수 있어',soon:'곧 나와!',lockV:v=>`「${VN.ko[v]}」${josa(VN.ko[v],'을','를')} 끝내면 열려!`,gameEnd:'놀이 끝! 정말 잘했어!',
+ cabTip:'장식장에서 고르면 들고 다녀요',propLock:i=>`${i+1}단계를 처음 통과하면 받을 수 있어!`,hold:n=>`${n} 들었다!`,putBack:'장식장에 넣었어',prem:'부모님 확인',
  tabF:'가구 인테리어',tabP:'장난감·소품',tabC:'인증서',furnNote:'어느 단계든 통과할 때마다 가구를 2개씩 받아요. 하나 색, 두리 색 중에 골라서 놓아요.',propNote:'단계를 처음 통과하면 장난감을 받아요. 별 3개를 받으면 반짝이로 바뀌어요.',
  certN:['숫자 마을 박사','더하기 숲 박사','곱하기 바닷가 박사','생활 수학 농장 박사','숫자 박사 졸업장'],certC:i=>i<4?`「${VN.ko[i]}」 4단계 모두 통과`:'16단계 모두 통과',view:'보기',certTop:'참 잘했어요',certBody:(n,c)=>`${n}랑 함께 <b>${c}</b>를 받았어요!`,close:'닫기',
  grad:'졸업 축하해! 숫자 박사가 됐어!',
  roomTalk:['내 방 예쁘지?','같이 놀자!','오늘도 숫자 놀이 할까?','장식장 구경할래?'],swapRoom:n=>`${n} 방 가기`,
- dragTip:'마음에 드는 걸 손가락으로 방에 옮겨 봐!',dropTip:'방으로 끌어다 놓아 봐!',placed:n=>`${n} 놓았다!`,giftH:(i,n)=>`새 가구: ${n}`,nextGift:'다음 선물',nextGiftTip:(i,n)=>`${i+1}단계 「${n}」를 통과하면 받아요!`,
- roomDone:'방 완성! 더 예쁘게 꾸며 볼까?',inRoom:'사용 중',useIt:'바꾸기',bought:n=>`${n} 샀다!`,short:n=>`별이 ${n}개 더 필요해!`,nextGo:n=>`▶ 다음 단계: ${n}`,
+ placed:n=>`${n} 놓았다!`,giftH:(i,n)=>`새 가구: ${n}`,nextGift:'다음 선물',
+ inRoom:'사용 중',useIt:'바꾸기',bought:n=>`${n} 샀다!`,short:n=>`별이 ${n}개 더 필요해!`,nextGo:n=>`▶ 다음 단계: ${n}`,
  introT:'부모님께',introP:'하나두리 숫자놀이는 광고 없이, 아이가 숫자 놀이로 수학을 배우도록 만들었습니다. 열심히 풀면 방을 꾸밀 가구와 장난감을 받고, 간단한 놀이도 즐길 수 있습니다. 아이 생일에는 깜짝 선물과 축하도 해 드립니다. 수학을 "공부"가 아닌 "재미"로 느끼며 스스로 공부하는 습관을 기르는 것이 하나두리 숫자놀이의 목표입니다.<br><span class="ipr">광고 없이 운영되는 만큼, 부모님께서 주변에 많이 소개해 주시고 리뷰를 남겨 주시면 앱을 운영하는 데 더 큰 힘이 됩니다. 💛</span>',introL:['광고 없이 언제든 놀이가 가능합니다.','아이 정보를 모으지 않습니다. 기록은 이 기기에만 저장됩니다.','모든 게임과 문제 풀이는 언제나 무료입니다.','틀려도 다시 하도록 응원해 줍니다.'],start:'시작하기',langT:'언어를 골라요',
  gate:'부모님 확인',gateTx:'아래 숫자를 차례대로 눌러 주세요',premT:'프리미엄 장난감 안내',premP:['🎁 프리미엄은 꼭 구매하지 않아도 됩니다. 모든 단계의 게임과 문제 풀이는 언제나 무료입니다. 문제를 풀 때마다 방 꾸미기 가구와 장난감 선물도 무료로 받을 수 있습니다.','💎 프리미엄은 특별 진열장에 들어가는 특별한 장난감으로, 앱 제작과 운영을 위해 소정의 이용료를 받고 있습니다. 한 번 결제하면 지금 있는 프리미엄 장난감을 추가 결제 없이 모두 이용할 수 있습니다.'],
  bdayT:'아이 생일 (선택)',bdayNote:'월·일만 저장해요. 태어난 해는 받지 않고, 이 기기 밖으로 보내지 않아요.',bdaySave:'저장',bdayClear:'지우기',bdayPrev:'생일 화면 미리 보기',bdaySaved:'저장했어요',
  bday:'생일 축하해!',bdaySong:'생일 축하합니다~ 생일 축하합니다~',bdayGift:'🎁 생일 선물: 쿠폰 5장 + 대왕 보석 + 케이크!',eatCake:'🎂 케이크 먹기',
  otherApps:'다른 하나두리 앱',apps:['하나두리 한글','하나두리 영어'],openAll:'맛보기용: 놀이 모두 열기',reIntro:'처음 화면 다시 보기',
- W:['영','일','이','삼','사','오','육','칠','팔','구'],back:'뒤로',koOn:'가 한글 해석 켜짐',koOff:'가 한글 해석 꺼짐',
- againGo:'다시 풀어 보고 장난감 받으러 가자!',againPlain:'다시 해 볼까?',againFurn:'다시 풀면 가구 2개 더!',furnLeft:n=>`통과하면 가구 2개! (${n}/14)`,nextToyTip:(i,n)=>`${i+1}단계를 처음 통과하면 장난감 「${n}」!`,certHang:'🖼️ 방에 걸기',certLater:'나중에',certHung:'인증서를 걸었어!',vilDoneT:n=>`${n} 완성!`,certPick:'어떤 인증서를 걸까?',hangThis:'🖼️ 이걸 걸기',hangingNow:'✅ 지금 걸려 있어요',pickFurn:n=>`${n} 바꾸기`,freeT:'무료',buyAsk:p=>`⭐${p}로 바꿀까? 한 번 더 눌러 봐!`,tierN:['','동메달','은메달','금메달','왕관 트로피'],tierMsg:(t,up)=>up?['','','메달이 반짝! 은메달이 됐어!','메달이 반짝! 금메달이 됐어!','우와! 왕관 트로피가 됐어!'][t]:`인증서를 걸었어! ${t===4?'왕관 트로피야!':['','동메달','은메달','금메달'][t]+'이야!'}`,certBook:'내 인증서 모음',certBookTip:'눌러서 크게 볼 수 있어요',frameNow:'지금 액자',tapPick:'눌러 봐! 끌어다 놓아도 돼',needStar:'별을 더 모으면 받을 수 있어!',morePend:n=>`놓을 가구가 ${n}개 더 있어!`,tapFurn:'👆 가구를 누르면 바꿀 수 있어요 (벽지는 빈 벽을 눌러요)',toyHint:n=>`이 단계를 <b>${n}번 더</b> 통과하면 장난감 선물!`,cabPick:'뭘 가지고 놀지 골라 봐!',propLock2:i=>`${i+1}단계를 처음 통과하면 생겨요`,arrivedGo:'도착! 시작하자!',note:'맛보기 v9 · 모든 정류장을 자유롭게 눌러 볼 수 있어요 · 기록은 이 기기에만 저장돼요',plate:'더 많은 쪽 접시를 눌러 봐!',
- memSay:'같은 수끼리 짝을 찾아 봐!',carSay:n=>`숫자 ${n} 쪽으로 가자!`,carNo:'다시 찾아볼까?',balSay:n=>`1부터 ${n}까지 차례대로 터뜨려!`,findB:n=>`${n}번 풍선은 어디 있을까?`,construct:'다음 마을 공사 중'},
+ W:['영','일','이','삼','사','오','육','칠','팔','구'],back:'뒤로',
+ againGo:'다시 풀어 보고 장난감 받으러 가자!',againPlain:'다시 해 볼까?',againFurn:'다시 풀면 가구 2개 더!',furnLeft:n=>`통과하면 가구 2개! (${n}/14)`,nextToyTip:(i,n)=>`${i+1}단계를 처음 통과하면 장난감 「${n}」!`,certHang:'🖼️ 방에 걸기',certLater:'나중에',vilDoneT:n=>`${n} 완성!`,pickFurn:n=>`${n} 바꾸기`,freeT:'무료',buyAsk:p=>`⭐${p}로 바꿀까? 한 번 더 눌러 봐!`,tierN:['','동메달','은메달','금메달','왕관 트로피'],tierMsg:(t,up)=>up?['','','메달이 반짝! 은메달이 됐어!','메달이 반짝! 금메달이 됐어!','우와! 왕관 트로피가 됐어!'][t]:`인증서를 걸었어! ${t===4?'왕관 트로피야!':['','동메달','은메달','금메달'][t]+'이야!'}`,certBook:'내 인증서 모음',certBookTip:'눌러서 크게 볼 수 있어요',frameNow:'지금 액자',tapPick:'눌러 봐! 끌어다 놓아도 돼',needStar:'별을 더 모으면 받을 수 있어!',morePend:n=>`놓을 가구가 ${n}개 더 있어!`,cabPick:'뭘 가지고 놀지 골라 봐!',propLock2:i=>`${i+1}단계를 처음 통과하면 받을 수 있어!`,arrivedGo:'도착! 시작하자!',plate:'더 많은 쪽 접시를 눌러 봐!',
+ memSay:'같은 수끼리 짝을 찾아 봐!',carSay:n=>`${n}${numJ(n,'이','가')} 있는 길로 가자!`,carNo:'다시 찾아볼까?',balSay:n=>`1부터 ${n}까지 차례대로 터뜨려!`,findB:n=>`${n}번 풍선은 어디 있을까?`},
 en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to play with?',gd:'A careful, sweet little girl poodle',bd:'A brave, playful little boy poodle',pickNote:'Your other friend will cheer you on',
  pleaseG:'Pick me!',pleaseB:'Play with me!',yay:"Yay! Let's play!",sad:'Next time with me~',
  his:["Let's play numbers today!",'Tap the shiny spot!','Playing together is more fun!','How many will we get right?',"Let's collect stars for our room!"],
  hiSay:n=>`Hi! I'm ${n}!`,best:n=>`Go ${n}!`,fight:n=>`You can do it, ${n}!`,
- praise:['Ding dong! Correct!','Wow, awesome!','You got it!','Amazing!'],retry:'Hmm… try again?',retrySay:"That's okay, let's try again!",
+ praise:['Ding dong! Correct!','Wow, awesome!','You got it!','Amazing!'],
  perfect:'Perfect! All correct!',pass:'You passed! Great job!',almost:'Almost there!',next:'Next stage!',again:'Play again',tryagain:'Try again!',toMap:'Map',
- room:n=>`${n}'s room`,shop:'Snack shop',park:'Play park',gift:'Gifts',parent:'Parents',other:'한국어',
+ room:n=>`${n}'s room`,shop:'Snack shop',park:'Play park',gift:'Gifts',other:'한국어',
  giftFurn:n=>`🎁 New furniture: <b>${n}</b>! Put it in your room`,giftProp:n=>`🎁 New toy: <b>${n}</b>! It's in your cabinet`,shiny:'✨',coupon1:'🎫 1 coupon!',couponMax:"🎫 That's all coupons for today",
  nextIs:n=>`Next is "${n}"! Tap it!`,walkGo:"Let's go to the next stop~",
  hungry:"Rumble~ I'm hungry. Snack time?",goShop:'🏪 Go get a snack',rest:"Let's eat and take a little rest!",
  shopHi:'What shall we eat? Use your coupons',yum:'Yum! So tasty!',couponMath:(a,c)=>`You used ${c} coupon${c>1?'s':''}!`,needC:n=>`${n} more coupons needed!`,
  parkHi:'Which game? 1 coupon to play',soon:'Coming soon',lockV:v=>`Finish "${VN.en[v]}" to open`,gameEnd:'All done! Great job!',
- cab:n=>`${n}'s cabinet`,cabTip:'Pick from the cabinet to carry it',propLock:i=>`Pass stage ${i+1} to get it`,hold:n=>`Got the ${n}!`,putBack:'Back in the cabinet',prem:'Parents only',
+ cabTip:'Pick from the cabinet to carry it',propLock:i=>`Pass stage ${i+1} to get it`,hold:n=>`Got the ${n}!`,putBack:'Back in the cabinet',prem:'Parents only',
  tabF:'Furniture & decor',tabP:'Toys',tabC:'Certificates',furnNote:'Every time you pass a stage, you get 2 pieces of furniture. Pick Hana or Duri color.',propNote:'Pass a stage the first time to get its toy. 3 stars makes it shiny.',
  certN:['Number Village Champ','Plus Forest Champ','Times Beach Champ','Math Farm Champ','Number Master Diploma'],certC:i=>i<4?`Pass all 4 stages of "${VN.en[i]}"`:'Pass all 16 stages',view:'View',certTop:'Great job!',certBody:(n,c)=>`You got the <b>${c}</b> with ${n}!`,close:'Close',
  grad:'Congratulations! You are a Number Master!',
  roomTalk:["Isn't my room pretty?","Let's play!",'Numbers again today?','Want to see my cabinet?'],swapRoom:n=>`Go to ${n}'s room`,
- dragTip:'Drag one into the room!',dropTip:'Drag it into the room!',placed:n=>`${n}! Nice!`,giftH:(i,n)=>`New furniture: ${n}`,nextGift:'Next gift',nextGiftTip:(i,n)=>`Pass stage ${i+1} "${n}" to get it!`,
- roomDone:'Room complete! Make it even prettier',inRoom:'In room',useIt:'Use',bought:n=>'Bought it!',short:n=>`${n} more stars needed!`,nextGo:n=>`▶ Next: ${n}`,
+ placed:n=>`${n}! Nice!`,giftH:(i,n)=>`New furniture: ${n}`,nextGift:'Next gift',
+ inRoom:'In room',useIt:'Use',bought:n=>'Bought it!',short:n=>`${n} more stars needed!`,nextGo:n=>`▶ Next: ${n}`,
  introT:'For parents',introP:'HanaDuri Numbers was made, with no ads, to help children learn math through number play. Solving problems earns furniture and toys for their room, plus simple games to enjoy. On your child\'s birthday, we celebrate with a surprise gift. Our goal is for children to feel math as fun, not homework, and build a habit of learning on their own.<br><span class="ipr">Since we run with no ads, telling other parents about us and leaving a review helps us keep the app going. 💛</span>',introL:['Play anytime, with no ads.','We collect no child data. Progress stays on this device.','Every game and problem is always free.','Mistakes are met with cheering to try again.'],start:'Start',langT:'Choose language',
  gate:'Parents only',gateTx:'Tap these numbers in order',premT:'About premium toys',premP:['🎁 Premium is never required. Every game and problem in every stage is always free, and furniture and toy gifts for the room are earned free by solving problems.','💎 Premium is a set of special toys for the premium display. A small fee supports making and running the app. One purchase unlocks all current premium toys with no extra payment.'],
  bdayT:"Child's birthday (optional)",bdayNote:'Only month and day are saved on this device. No birth year, nothing is sent anywhere.',bdaySave:'Save',bdayClear:'Clear',bdayPrev:'Preview birthday screen',bdaySaved:'Saved',
  bday:'Happy birthday!',bdaySong:'Happy birthday to you~',bdayGift:'🎁 Birthday gift: 5 coupons + giant gem + cake!',eatCake:'🎂 Eat the cake',
  otherApps:'More HanaDuri apps',apps:['HanaDuri Hangul','HanaDuri English'],openAll:'Sample: open all games',reIntro:'Show first screen again',
- W:['zero','one','two','three','four','five','six','seven','eight','nine'],back:'Back',koOn:'가 Korean help ON',koOff:'가 Korean help OFF',
- againGo:"Let's play again and get a toy!",againPlain:'Try it again?',againFurn:'Play again for 2 more furniture!',furnLeft:n=>`Pass any stage: 2 furniture! (${n}/14)`,nextToyTip:(i,n)=>`Pass stage ${i+1} the first time to get the ${n}!`,certHang:'🖼️ Hang in my room',certLater:'Later',certHung:'I hung up the certificate!',vilDoneT:n=>`${n} complete!`,certPick:'Which certificate should we hang?',hangThis:'🖼️ Hang this one',hangingNow:'✅ Hanging now',pickFurn:n=>`Change the ${n}`,freeT:'Free',buyAsk:p=>`Use ⭐${p}? Tap it again!`,tierN:['','Bronze medal','Silver medal','Gold medal','Crown trophy'],tierMsg:(t,up)=>up?['','',"Sparkle! It's a silver medal now!","Sparkle! It's a gold medal now!","Wow! It's a crown trophy now!"][t]:`Certificate hung! It's a ${['','bronze medal','silver medal','gold medal','crown trophy'][t]}!`,certBook:'My certificates',certBookTip:'Tap one to see it big',frameNow:'Frame now',tapPick:'Tap or drag one!',needStar:'Collect more stars to get it!',morePend:n=>`${n} more to put in your room!`,tapFurn:'👆 Tap furniture to change it (tap an empty wall for wallpaper)',toyHint:n=>`Pass this stage <b>${n} more time${n>1?'s':''}</b> to get a toy!`,cabPick:'Pick something to play with!',propLock2:i=>`Pass stage ${i+1} to get it`,arrivedGo:"We're here! Let's start!",note:'Sample v7 · tap any stop on the map · progress stays on this device',plate:'Tap the plate with more!',
- memSay:'Find pairs with the same number!',carSay:n=>`Drive to number ${n}!`,carNo:"Let's look again!",balSay:n=>`Pop 1 to ${n} in order!`,findB:n=>`Where is balloon ${n}?`,construct:'Next town coming soon'}
+ W:['zero','one','two','three','four','five','six','seven','eight','nine'],back:'Back',
+ againGo:"Let's play again and get a toy!",againPlain:'Try it again?',againFurn:'Play again for 2 more furniture!',furnLeft:n=>`Pass any stage: 2 furniture! (${n}/14)`,nextToyTip:(i,n)=>`Pass stage ${i+1} the first time to get the ${n}!`,certHang:'🖼️ Hang in my room',certLater:'Later',vilDoneT:n=>`${n} complete!`,pickFurn:n=>`Change the ${n}`,freeT:'Free',buyAsk:p=>`Use ⭐${p}? Tap it again!`,tierN:['','Bronze medal','Silver medal','Gold medal','Crown trophy'],tierMsg:(t,up)=>up?['','',"Sparkle! It's a silver medal now!","Sparkle! It's a gold medal now!","Wow! It's a crown trophy now!"][t]:`Certificate hung! It's a ${['','bronze medal','silver medal','gold medal','crown trophy'][t]}!`,certBook:'My certificates',certBookTip:'Tap one to see it big',frameNow:'Frame now',tapPick:'Tap or drag one!',needStar:'Collect more stars to get it!',morePend:n=>`${n} more to put in your room!`,cabPick:'Pick something to play with!',propLock2:i=>`Pass stage ${i+1} to get it`,arrivedGo:"We're here! Let's start!",plate:'Tap the plate with more!',
+ memSay:'Find pairs with the same number!',carSay:n=>`Drive to number ${n}!`,carNo:"Let's look again!",balSay:n=>`Pop 1 to ${n} in order!`,findB:n=>`Where is balloon ${n}?`}
 };
 let st={who:'',stars:0,spent:0,sound:true,music:true,cleared:{},toys:{},passN:{},props:{b:{},g:{}},shiny:{b:{},g:{}},hold:{},coupons:3,cday:'',cgot:0,since:0,snackAt:0,rooms:{},rv:{},lang:'ko',intro:false,pos:0,bday:null,bdayDone:0,allOpen:false};
 try{const o=JSON.parse(localStorage.getItem('hanaduri7')||'null'); if(o) st=Object.assign(st,o);}catch(e){}
@@ -1752,6 +1741,9 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function josa(w,a,b){const c=w.charCodeAt(w.length-1)-0xAC00;return (c>=0&&c%28)?a:b;}
 const CNT=['영','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'];
+const NUM1=['영','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
+const numSay=n=>(!EN()&&n>=1&&n<=10)?NUM1[n]:String(n);
+const numJ=(n,a,b)=>[0,1,3,6,7,8].includes(Math.abs(n)%10)?a:b;
 /* v10.7 우리말 수: 화면 글자는 숫자 그대로, 읽는 말(say)만 "세 개"처럼 */
 const KN1=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'],KN10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
 const korNum=n=>(n>=1&&n<=99&&n%1===0)?(n===20?'스무':KN10[Math.floor(n/10)]+KN1[n%10]):null;
@@ -1791,20 +1783,20 @@ function qCount(M){const t=pick(),J=t.n+josa(t.n,'이','가'),n=rnd(1,M);const k
 function qMore(M,lv){lv=lv||0;const t=pick(),J=t.n+josa(t.n,'이','가');const[dl,dh]=[[2,M-1],[2,3],[1,2]][lv];const d=rnd(dl,Math.min(dh,M-1));let a=rnd(1,M-d),b=a+d;if(Math.random()<0.5)[a,b]=[b,a];const ko=`어느 접시에 ${J} 더 많아?`,en=`Which plate has more ${t.en[1]}?`;
   return{plate:true,ans:a>b?0:1,ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="plates"><button class="plate" data-i="0" aria-label="left">${its(t,a)}</button><button class="plate" data-i="1" aria-label="right">${its(t,b,0.1)}</button></div>`};}
 function qTen(){const t=pick(),n=rnd(2,9),make=Math.random()<0.5;const cells=Array.from({length:10},(_,i)=>`<span class="tcell2">${i<n?`<img src="${IMG3[t.img]}" alt="">`:''}</span>`).join('');
-  const ko=make?`10칸을 다 채우려면 몇 ${t.u} 더 필요할까?`:`10칸에 ${t.n} 몇 ${t.u}일까?`,en=make?`How many more to fill all 10?`:`How many ${t.en[1]} in the ten frame?`;const ans=make?10-n:n;
+  const ko=make?`10칸을 다 채우려면 몇 ${t.u}${josa(t.u,'이','가')} 더 필요할까?`:`10칸에 ${t.n}${josa(t.n,'이','가')} 몇 ${t.u} 있을까?`,en=make?`How many more to fill all 10?`:`How many ${t.en[1]} in the ten frame?`;const ans=make?10-n:n;
   return{u:t.u,ans,opts:choices(ans,1,9),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="tenf">${cells}</div>`};}
-function qAdd(M){const t=pick(),s=rnd(2,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}랑 ${b}${t.u}를 모으면?`,en=`${a} ${nm(t,a)} and ${b} more. How many in all?`;
-  return{u:t.u,ans:s,opts:choices(s,2,M),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${cnt(a,t.u)}, 그리고 ${cnt(b,t.u)}. 모으면 모두 몇 ${t.u}일까?`,
+function qAdd(M){const t=pick(),s=rnd(2,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이랑','랑')} ${b}${t.u}${josa(t.u,'을','를')} 모으면?`,en=`${a} ${nm(t,a)} and ${b} more. How many in all?`;
+  return{u:t.u,ans:s,opts:choices(s,2,M),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum"><div class="group">${its(t,a)}</div><span class="op">+</span><div class="group">${its(t,b,a*0.05+0.1)}</div><span class="op">=</span><span class="op" style="color:var(--sky-d)">?</span></div>`};}
-function qSub(M){const t=pick(),a=rnd(2,M),b=rnd(1,a-1),r=a-b;const verb=t.v==='fly'?'가 날아갔어':t.v==='melt'?'가 녹았어':t.u==='마리'?'가 집에 갔어':t.food?'를 먹었어':'를 친구가 가져갔어';
-  const ev=t.v==='fly'?'flew away':t.v==='melt'?'melted':t.u==='마리'?'went home':t.food?(b===1?'was eaten':'were eaten'):(b===1?'was taken':'were taken');const en=`${a} ${nm(t,a)}. ${b} ${ev}. How many are left?`,ko=`${t.n} ${a}${t.u} 중에 ${b}${t.u}${verb}. 몇 ${t.u} 남았지?`;
-  return{u:t.u,ans:r,opts:choices(r,0,M),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${cnt(a,t.u)} 중에 ${cnt(b,t.u)}${verb}. 몇 ${t.u} 남았을까?`,html:`<div class="items">${its(t,a,0,a-b)}</div><div class="eq">${a} − ${b} = ?</div>`};}
+function qSub(M){const t=pick(),a=rnd(2,M),b=rnd(1,a-1),r=a-b;const jg=josa(t.u,'이','가'),jr=josa(t.u,'을','를');const verb=t.v==='fly'?jg+' 날아갔어':t.v==='melt'?jg+' 녹았어':t.u==='마리'?jg+' 집에 갔어':t.food?jr+' 먹었어':jr+' 친구에게 줬어';
+  const ev=t.v==='fly'?'flew away':t.v==='melt'?'melted':t.u==='마리'?'went home':t.food?'got eaten':'';const en=ev?`${a} ${nm(t,a)}. ${b} ${ev}. How many are left?`:`${a} ${nm(t,a)}. I gave ${b} to a friend. How many are left?`,ko=`${t.n} ${a}${t.u} 중에 ${b}${t.u}${verb}. 몇 ${t.u} 남았을까?`;
+  return{u:t.u,ans:r,opts:choices(r,0,M),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="items">${its(t,a,0,a-b)}</div><div class="eq">${a} − ${b} = ?</div>`};}
 function qMul(maxT,maxG){const t=pick(),a=rnd(2,maxT),b=rnd(2,maxG),s=a*b;const en=`${b} groups of ${a} ${t.en[1]}. How many in all?`,ko=`${t.n} ${a}${t.u}씩 ${b}묶음이면 모두 몇 ${t.u}?`;
-  return{u:t.u,ans:s,opts:choices(s,2,s+a*2,a),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${cnt(a,t.u)}씩, ${CNT[b]} 묶음이면 모두 몇 ${t.u}일까?`,
+  return{u:t.u,ans:s,opts:choices(s,2,s+a*2,a),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum">${Array.from({length:b},(_,i)=>`<div class="group">${its(t,a,i*0.15)}</div>`).join('')}</div><div class="eq">${a} × ${b} = ?</div>`};}
-function qDiv(maxE,maxF){const t=pick(),f=rnd(2,maxF),e=rnd(1,maxE),tot=f*e;const en=`Share ${tot} ${t.en[1]} with ${f} friends. How many each?`,ko=`${t.n} ${tot}${t.u}를 친구 ${f}명이 똑같이 나누면 한 명에 몇 ${t.u}?`;
+function qDiv(maxE,maxF){const t=pick(),f=rnd(2,maxF),e=rnd(1,maxE),tot=f*e;const en=`Share ${tot} ${t.en[1]} with ${f} friends. How many each?`,ko=`${t.n} ${tot}${t.u}${josa(t.u,'을','를')} 친구 ${f}명이 똑같이 나누면 한 명이 몇 ${t.u}씩?`;
   const fr=shuffle(FRIENDS.slice()).slice(0,f).map(x=>`<div class="friend"><img src="${IMG3[x]}" alt=""></div>`).join('');
-  return{u:t.u,ans:e,opts:choices(e,1,Math.max(e+3,6)),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${tot}${t.u}를 친구 ${f}명이 똑같이 나누면, 한 명에 몇 ${t.u}일까?`,
+  return{u:t.u,ans:e,opts:choices(e,1,Math.max(e+3,6)),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="items">${its(t,tot)}</div><div class="friends">${fr}</div><div class="eq">${tot} ÷ ${f} = ?</div>`};}
 function qClock(){const h=rnd(1,12);const o=new Set([h]);while(o.size<3){o.add(rnd(1,12));}
   const ko='몇 시일까?',en="What time is it?";
@@ -1821,18 +1813,18 @@ function qTwo(){const t=rnd(1,3),o=rnd(1,9),tot=t*10+o;const s=new Set([tot]);[1
     html:`<div class="twod">${bar.repeat(t)}<span class="ones">${'<i></i>'.repeat(o)}</span></div><div class="eq">${EN()?`${t} tens and ${o} ones`:`10개 묶음 ${t}개, 낱개 ${o}개`}</div>`};}
 function qStory(){const me=st.who||'g',fr=other(me),t=pick(),plus=Math.random()<0.55;
   const a=rnd(2,6),b=plus?rnd(1,9-a):rnd(1,a-1),ans=plus?a+b:a-b;const n1=L.ko.name[me],n2=L.ko.name[fr];
-  const ko=plus?`${n1}는 ${t.n} ${a}${t.u}를 가지고 있었어. ${n2}가 ${b}${t.u}를 더 줬어. 모두 몇 ${t.u}일까?`:`${n1}는 ${t.n} ${a}${t.u}를 가지고 있었어. ${n2}에게 ${b}${t.u}를 줬어. 몇 ${t.u} 남았을까?`;
-  const en=plus?`${NAME(me)} had ${a} ${nm(t,a)}. ${NAME(fr)} gave ${b} more. How many now?`:`${NAME(me)} had ${a} ${nm(t,a)} and gave ${b} to ${NAME(fr)}. How many are left?`;
+  const jr=josa(t.u,'을','를');const ko=plus?`나는 ${t.n} ${a}${t.u}${jr} 가지고 있었어. ${n2}${josa(n2,'이','가')} ${b}${t.u}${jr} 더 줬어. 모두 몇 ${t.u}일까?`:`나는 ${t.n} ${a}${t.u}${jr} 가지고 있었어. ${n2}에게 ${b}${t.u}${jr} 줬어. 몇 ${t.u} 남았을까?`;
+  const en=plus?`I had ${a} ${nm(t,a)}. ${NAME(fr)} gave me ${b} more. How many now?`:`I had ${a} ${nm(t,a)} and gave ${b} to ${NAME(fr)}. How many are left?`;
   return{u:t.u,ans,opts:choices(ans,0,10),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="story">${avatar(me,'basic',60,'',1)}<div class="items">${its(t,a,0,plus?99:a-b)}${plus?`<span class="op">+</span>${its(t,b,0.3)}`:''}</div>${avatar(fr,'basic',60,'',1)}</div>`};}
 /* picture pick: find the group with N */
 function qPic(M){const t=pick(),n=rnd(2,M);const s=new Set([n]);while(s.size<3){const d=rnd(1,M);s.add(d);}const g=shuffle([...s]);
-  const ko=`${t.n} ${n}${t.u}는 어디 있을까?`,en=`Where are ${n} ${nm(t,n)}?`;
-  return{plate:true,note:EN()?`Tap the plate with ${n}!`:`${n}${t.u}인 접시를 눌러 봐!`,ans:g.indexOf(n),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${cnt(n,t.u)}는 어디 있을까?`,html:`<div class="plates p3">${g.map((c,k)=>`<button class="plate" data-i="${k}">${its(t,c,k*0.1)}</button>`).join('')}</div>`};}
+  const ko=`${t.n} ${n}${t.u}${josa(t.u,'은','는')} 어디 있을까?`,en=`Where are ${n} ${nm(t,n)}?`;
+  return{plate:true,note:EN()?`Tap the plate with ${n}!`:`${n}${t.u}인 접시를 눌러 봐!`,ans:g.indexOf(n),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="plates p3">${g.map((c,k)=>`<button class="plate" data-i="${k}">${its(t,c,k*0.1)}</button>`).join('')}</div>`};}
 /* fill the blank: a + ? = s / a − ? = r */
-function qAddB(M){const t=pick(),s=rnd(3,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}에 몇 ${t.u}를 더하면 ${s}${t.u}가 될까?`,en=`${a} ${nm(t,a)} and how many more make ${s}?`;
-  return{u:t.u,blank:1,ans:b,opts:choices(b,1,M-1),ko,text:EN()?en:ko,speak:EN()?en:`${t.n} ${cnt(a,t.u)}에 몇 ${t.u}를 더하면 ${cnt(s,t.u)}가 될까?`,
+function qAddB(M){const t=pick(),s=rnd(3,M),a=rnd(1,s-1),b=s-a;const ko=`${t.n} ${a}${t.u}에 몇 ${t.u}${josa(t.u,'을','를')} 더하면 ${s}${t.u}${josa(t.u,'이','가')} 될까?`,en=`${a} ${nm(t,a)} and how many more make ${s}?`;
+  return{u:t.u,blank:1,ans:b,opts:choices(b,1,M-1),ko,text:EN()?en:ko,speak:EN()?en:ko,
     html:`<div class="sum"><div class="group">${its(t,a)}</div><span class="op">+</span><span class="qbox">?</span></div><div class="eq">${a} + <span class="blank">?</span> = ${s}</div>`};}
-function qSubB(M){const t=pick(),a=rnd(3,M),b=rnd(1,a-1),r=a-b;const ko=`${t.n} ${a}${t.u}가 있었는데 ${r}${t.u}만 남았어. 몇 ${t.u}가 없어졌을까?`,en=`There were ${a} ${nm(t,a)}. Now ${r} are left. How many are gone?`;
+function qSubB(M){const t=pick(),a=rnd(3,M),b=rnd(1,a-1),r=a-b;const ko=`${t.n} ${a}${t.u}${josa(t.u,'이','가')} 있었는데 ${r}${t.u}만 남았어. 몇 ${t.u}${josa(t.u,'이','가')} 없어졌을까?`,en=`There were ${a} ${nm(t,a)}. Now ${r} are left. How many are gone?`;
   return{u:t.u,blank:1,ans:b,opts:choices(b,1,M-1),ko,text:EN()?en:ko,speak:EN()?en:ko,html:`<div class="items">${its(t,a,0,r)}</div><div class="eq">${a} − <span class="blank">?</span> = ${r}</div>`};}
 const mix=(p,a,b)=>()=>Math.random()<p?b():a();
 /* each stage: lv 0 easy · 1 normal · 2 challenge */
@@ -1959,7 +1951,7 @@ function home(opt){
     stations+=`<button class="stn v${VIL(i)} ${i===nextIdx?'next':''} ${c?'done':''}" data-i="${i}" style="left:${x*100}%;top:${y*100}%" aria-label="${stn(i)}"><span class="oval"><b>${i+1}</b></span><span class="sst">${c?'★'.repeat(c)+`<em>${'★'.repeat(3-c)}</em>`:st.cleared[i]===0?'<em>★★★</em>':''}</span></button>`;}
   const signs=[0,1,2,3].map(m=>`<div class="vsign" style="left:${MX(m,0.5)*100}%">${img('sign')}<span>${VN[LG()][m]}</span>${vilDone(m)?'<i class="vmed">🏅</i>':''}</div>`).join('');
   const [px,py]=stPos(pos);
-  const bubble=hungry()?B('hungry'):isBday()?sub(EN()?"It's my birthday today! Yay~":'오늘은 내 생일이야! 신난다~','오늘은 내 생일이야! 신난다~'):(()=>{const k=rnd(0,4);return sub(T().his[k],L.ko.his[k]);})();
+  const bubble=hungry()?B('hungry'):isBday()?sub(EN()?'Happy birthday! Today is a special day!':'생일 축하해! 오늘은 특별한 날이야!','생일 축하해! 오늘은 특별한 날이야!'):(()=>{const k=rnd(0,4);return sub(T().his[k],L.ko.his[k]);})();
   app.innerHTML=`${topbar(false)}
   <div class="mapwrap" id="mw"><div class="strip" id="strip">${[0,1,2,3].map(m=>`<div class="mapimg ${m?'fade':''}" style="left:${MX(m,0)*100}%;width:${100/NW}%;background-image:url(${IMG3['map'+m]})"></div>`).join('')}<svg class="seams" id="seams"></svg>
     ${signs}${stations}<div class="barr" style="left:${MX(3,0.955)*100}%;top:44%">${img('barricade')}</div>
@@ -1974,7 +1966,7 @@ function home(opt){
   <button class="mchip${msDone()===3&&!msDay().claimed?' ready':''}" id="msn">📋 <b>${EN()?'Missions':'오늘의 미션'}</b> <span>${msDone()}/3</span>${msDone()===3&&!msDay().claimed?' 🎁':''}</button>
 `;
   wireTop();music('map');on('msn',()=>{tone([523,659]);missions();});
-  if(isBday()){const lg=$('.logo');if(lg){lg.classList.add('bdlogo');lg.innerHTML=`🎂 ${EN()?`${NAME(me)}'s birthday today!`:`오늘은 ${NAME(me)} 생일!`} 🎉`;}
+  if(isBday()){const lg=$('.logo');if(lg){lg.classList.add('bdlogo');lg.innerHTML=`🎂 ${EN()?`It's your birthday!`:`오늘은 생일!`} 🎉`;}
     const w=$('#mw');if(w)w.insertAdjacentHTML('afterbegin',`<div class="flags">${Array.from({length:30},(_,k)=>`<i style="--c:${['#FF7EB0','#FFC83D','#7CC8FF','#8ED98A','#B48CEB'][k%5]}"></i>`).join('')}</div>`);}
   const mw=$('#mw'),strip=$('#strip');
   const fit=()=>{const top=TFR($('.top')).bottom,dock=TFR($('.dock')).height;let h=Math.max(220,Math.min(760,VH()-top-dock-46));strip.style.height=h+'px';{const g=VH()-6-TFR($('.dock')).bottom;if(Math.abs(g)>1){h=Math.max(220,Math.min(760,h+g));strip.style.height=h+'px';}}const W=h*16/9*NW;strip.style.width=W+'px';
@@ -2151,7 +2143,7 @@ function premLocked(who,sw){
     <div class="pzg">${[0,1,2,3,4].map(i=>`<div class="pzi lk"><span class="pzs">${img(`upp_${who}${i}_0`,'pzlimg')}</span><span class="ped"></span><b>${toyName(who,'p'+i)}</b></div>`).join('')}<span class="pzlock">🔒</span></div>
     <button class="btn pzgate" id="pzgate">👑 ${T().prem}</button>
     <p class="pzn">${EN()?'Special toys for the premium display. Parents only.':'특별 진열장에 들어가는 특별한 장난감이에요. 부모님 확인이 필요해요.'}</p></div>`;
-  document.body.appendChild(ov);czWire(ov,who);say(EN()?'Ask your parents':'부모님 확인이 필요해요');
+  document.body.appendChild(ov);czWire(ov,who);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');
   const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close();};
   ov.querySelector('#pzx').onclick=()=>{tone([440]);close();};
   ov.querySelector('#pzgate').onclick=()=>{tone([440]);close();gate(premMsg);};}
@@ -2196,7 +2188,7 @@ function room(who){
   {const rb=$('#roomBox'),wi=RC.findIndex(r=>r.id==='wall');if(rb)rb.addEventListener('click',e=>{if(e.target===rb&&R.wall!=null&&st.toys[wi]){tone([784,988],0.08);pickCat=wi;trayRefresh(who);}});}
   {const fr=$('.fx.f-certframe'),tier=mathTier(),prev=st.frameSeen||0;if(fr&&tier&&(hangJust||tier>prev)){hangJust=0;const up=prev>0&&tier>prev;st.frameSeen=Math.max(prev,tier);save();fr.classList.remove('new');void fr.offsetWidth;fr.classList.add(up?'tierup':'hang');musicStop();chime(4,1);setTimeout(()=>{confetti(60);fireworks(tier===4?4:2);},300);const m=T().tierMsg(tier,up);if($('#rsay'))$('#rsay').innerHTML=sub(m,L.ko.tierMsg(tier,up));say(m);}else hangJust=0;}
   const nOwn=[...Array(15).keys()].filter(k=>st.props[who][k]).length;
-  if(nOwn&&!pend.length)setTimeout(()=>{if($('#cabhint'))say(EN()?`There ${nOwn>1?'are':'is'} ${nOwn} toy${nOwn>1?'s':''} in the cabinet! Tap the cabinet to take one out.`:`장식장 안에 장난감이 ${cnt(nOwn,'개')} 있어요. 장식장을 눌러 꺼내 보세요.`);},600);
+  if(nOwn&&!pend.length)setTimeout(()=>{if($('#cabhint'))say(EN()?`There ${nOwn>1?'are':'is'} ${nOwn} toy${nOwn>1?'s':''} in the cabinet! Tap it to take one out!`:`장식장에 장난감이 ${nOwn}개 있어! 눌러서 꺼내 봐!`);},600);
   {const h=$('#cabhint'),cb=$('#cab');if(h&&cb){h.removeAttribute('style');cb.appendChild(h);}}
   const cabEl=$('#cab');if(cabEl)cabEl.onclick=()=>{tone([523,659,784],0.07);cabZoom(who);};
   const psh=$('#pshelf');if(psh)psh.onclick=e=>{e.stopPropagation();if(psh.classList.contains('unlocking'))return;premTap(who);};
@@ -2314,7 +2306,7 @@ function gifts(tab){tab=tab||'p';
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tone([440]);gifts(b.dataset.t)});
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(+b.dataset.c));
   app.querySelectorAll('.tcell[data-k]').forEach(c=>c.onclick=()=>{const kk=c.dataset.k,k=kk[0]==='p'?kk:+kk;
-    if(isP(k)&&!st.prem){tone([440]);toast('👑 '+T().gate);say(EN()?'Ask your parents':'부모님 확인이 필요해요');return gate(premMsg);}
+    if(isP(k)&&!st.prem){tone([440]);toast('👑 '+T().gate);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');return gate(premMsg);}
     if(!toyOwn(me,k)){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');say(T().propLock(k));toast(sub(T().propLock(k),L.ko.propLock(k)));return;}
     c.classList.remove('jig');void c.offsetWidth;c.classList.add('jig');tone([523,659,784],0.07);say(toyName(me,k));holdPop(me,k);});
 }
@@ -2356,19 +2348,6 @@ function certBook(who){if(document.querySelector('.cbov'))return;const got=certO
   const close=()=>ov.remove();ov.querySelector('#cbx').onclick=()=>{tone([440]);close();};ov.onclick=e=>{if(e.target===ov)close();};
   ov.querySelectorAll('.cbi[data-i]').forEach(b=>b.onclick=()=>{tone([523,659,784]);cert(+b.dataset.i);const ms=document.querySelectorAll('.modal');if(ms.length)ms[ms.length-1].style.zIndex=1000;});
   say(T().certBook);}
-function furnPick(who,c){if(document.querySelector('.fpov'))return;const rm=roomOf(who),r=RC[c];
-  const ov=document.createElement('div');ov.className='mov fpov';
-  const draw=()=>{ov.innerHTML=`<div class="mbox fpbox"><button class="cpx" id="fpx" aria-label="close">✕</button><h3>${sub(T().pickFurn(cname(c)),L.ko.pickFurn(r.ko))}</h3>
-    <div class="fpg">${r.v.map((x,v)=>{const p=x[2];if(p==='P')return '';const own=ownsV(c,v),use=rm[r.id]===v;
-      return `<button class="fpi ${use?'use':''} ${own?'':'buy'}" data-fv="${v}"><span class="tprev ${r.id==='wall'?'w':''}">${furn(c,v)}</span><b>${rname(c,v)}</b><small>${use?T().inRoom:own?(p===0?T().freeT:T().useIt):'⭐'+p}</small></button>`;}).join('')}</div>
-    <div class="fpst">⭐ ${coins()}</div></div>`;
-    ov.querySelector('#fpx').onclick=()=>{tone([440]);ov.remove();};
-    ov.querySelectorAll('.fpi').forEach(b=>b.onclick=()=>{const v=+b.dataset.fv,p=r.v[v][2];
-      if(rm[r.id]===v){tone([440]);ov.remove();return;}
-      if(ownsV(c,v)){rm[r.id]=v;decorated=true;justPlaced=r.id;save();tone([523,784]);say(rname(c,v));ov.remove();return room(who);}
-      if(coins()>=p){st.spent+=p;st.rv[c+'_'+v]=1;rm[r.id]=v;decorated=true;justPlaced=r.id;save();tone([523,659,784,1046],0.08);say(T().bought(rname(c,v)));ov.remove();return room(who);}
-      tone([330,262],0.14);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(T().short(p-coins()));});};
-  draw();document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.remove();};}
 /* ---------- parent ---------- */
 function gate(ok){
   const digits=Array.from({length:4},()=>rnd(0,9));const W=T().W;let typed='';const m=document.createElement('div');m.className='modal';
@@ -2401,7 +2380,7 @@ function parentPage(){
   <div class="sec">${T().otherApps}</div>
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
-  <p class="verx">v10.7</p>`;
+  <p class="verx">v10.8</p>`;
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
   on('bdc',()=>{st.bday=null;save();$('#bdm').value='';$('#bdd').value='';$('#bdmsg').textContent=T().bdayNote;});
@@ -2478,26 +2457,30 @@ const LN={
 const LAST={};
 const pickR=(key,n)=>{let i=rnd(0,n-1);if(n>1&&i===LAST[key])i=(i+1)%n;LAST[key]=i;return i;};
 const SOFT_KO=[
- [/몇 (\S+) 더 필요할까\?$/,{g:['몇 $1 더 필요한 것 같아?','몇 $1 더 있으면 될지 생각해 볼래?'],b:['몇 $1 더 필요한지 맞혀 봐!','몇 $1 더 있어야 할까? 같이 생각해 보자!']}],
- [/몇 (\S+) 남았(?:지|을까)\?$/,{g:['몇 $1 남은 것 같아?','몇 $1 남았는지 세어 볼래?'],b:['몇 $1 남았는지 맞혀 봐!','몇 $1 남았을까? 같이 세어 보자!']}],
- [/몇 (\S+?)가 없어졌을까\?$/,{g:['몇 $1가 없어진 것 같아?','몇 $1가 없어졌는지 생각해 볼래?'],b:['몇 $1가 없어졌는지 맞혀 봐!','몇 $1가 없어졌을까? 같이 생각해 보자!']}],
+ [/몇 (\S+?)([이가]) 더 필요할까\?$/,{g:['몇 $1$2 더 필요할까?','몇 $1 더 있으면 될지 생각해 볼래?'],b:['몇 $1 더 필요한지 맞혀 봐!','몇 $1 더 있어야 할까? 같이 생각해 보자!']}],
+ [/몇 (\S+) 남았(?:지|을까)\?$/,{g:['몇 $1 남았을까?','몇 $1 남았는지 세어 볼래?'],b:['몇 $1 남았는지 맞혀 봐!','몇 $1 남았을까? 같이 세어 보자!']}],
+ [/몇 (\S+?)([이가]) 없어졌을까\?$/,{g:['몇 $1$2 없어졌을까?','몇 $1$2 없어졌는지 생각해 볼래?'],b:['몇 $1$2 없어졌는지 맞혀 봐!','몇 $1$2 없어졌을까? 같이 생각해 보자!']}],
  [/될까\?$/,{g:['될지 생각해 볼래?','될지 같이 세어 볼래?'],b:['될지 맞혀 봐!','될까? 같이 생각해 보자!']}],
- [/한 명에 몇 (\S+?)(?:일까)?\?$/,{g:['한 명에 몇 $1씩 줄 수 있을까?','한 명에 몇 $1씩인지 생각해 볼래?'],b:['한 명에 몇 $1씩인지 맞혀 봐!','한 명에 몇 $1씩일까? 같이 나눠 보자!']}],
- [/더 많아\?$/,{g:['더 많은 것 같아?','더 많은지 찾아볼래?'],b:['더 많은지 골라 봐!','더 많아? 같이 찾아보자!']}],
- [/어디 있을까\?$/,{g:['어디 있는지 찾아볼래?','어디 있는 것 같아?'],b:['어디 있는지 찾아 봐!','어디 있을까? 같이 찾아보자!']}],
- [/몇 시일까\?$/,{g:['지금 몇 시인 것 같아?','몇 시인지 알려 줄래?'],b:['몇 시인지 맞혀 봐!','지금 몇 시일까? 같이 보자!']}],
- [/모두 얼마일까\?$/,{g:['모두 얼마인 것 같아?','모두 얼마인지 세어 볼래?'],b:['모두 얼마인지 맞혀 봐!','모두 얼마일까? 같이 세어 보자!']}],
- [/모으면\?$/,{g:['모으면 모두 몇 $U 있는 것 같아?','모으면 모두 몇 $U인지 세어 볼래?'],b:['모으면 모두 몇 $U인지 맞혀 봐!','모으면 모두 몇 $U일까? 같이 세어 보자!']}],
- [/몇 (\S+?)(?:일까)?\?$/,{g:['몇 $1 있는 것 같아?','몇 $1인지 세어 볼래?'],b:['몇 $1인지 맞혀 봐!','몇 $1일까? 같이 세어 보자!']}]];
+ [/한 명이 몇 (\S+?)씩\?$/,{g:['한 명이 몇 $1씩 가질까?','한 명이 몇 $1씩 가지는지 생각해 볼래?'],b:['한 명이 몇 $1씩 가지는지 맞혀 봐!','한 명이 몇 $1씩 가질까? 같이 나눠 보자!']}],
+ [/더 많아\?$/,{g:['더 많을까?','더 많은지 찾아볼래?'],b:['더 많은지 골라 봐!','더 많아? 같이 찾아보자!']}],
+ [/어디 있을까\?$/,{g:['어디 있는지 찾아볼래?','어느 접시에 있을까?'],b:['어디 있는지 찾아 봐!','어디 있을까? 같이 찾아보자!']}],
+ [/^몇 시일까\?$/,{g:['시계가 몇 시를 가리키고 있을까?','몇 시인지 알려 줄래?'],b:['몇 시인지 맞혀 봐!','지금 몇 시일까? 같이 보자!']}],
+ [/^모두 얼마일까\?$/,{g:['돈을 다 세면 모두 얼마일까?','모두 얼마인지 세어 볼래?'],b:['모두 얼마인지 맞혀 봐!','모두 얼마일까? 같이 세어 보자!']}],
+ [/모으면\?$/,{g:['모으면 모두 몇 $U일까?','모으면 모두 몇 $U인지 세어 볼래?'],b:['모으면 모두 몇 $U인지 맞혀 봐!','모으면 모두 몇 $U일까? 같이 세어 보자!']}],
+ [/몇 (\S+) 있을까\?$/,{g:['몇 $1 있을까?','몇 $1인지 세어 볼래?'],b:['몇 $1인지 맞혀 봐!','몇 $1일까? 같이 세어 보자!']}],
+ [/모두 몇 (\S+?)(?:일까)?\?$/,{g:['모두 몇 $1일까?','모두 몇 $1인지 세어 볼래?'],b:['모두 몇 $1인지 맞혀 봐!','모두 몇 $1일까? 같이 세어 보자!']}],
+ [/몇 (\S+?)(?:일까)?\?$/,{g:['몇 $1 보여?','몇 $1인지 세어 볼래?'],b:['몇 $1인지 맞혀 봐!','몇 $1일까? 같이 세어 보자!']}]];
 const SOFT_EN=[
+ [/^How many more to fill all 10\?$/,{g:['How many more do we need to fill all 10?','Can you find how many more fill all 10?'],b:["How many more to fill all 10? Let's count!","Let's find how many more fill all 10!"]}],
+ [/^How many blocks in all\?$/,{g:['How many blocks are there in all?','Can you count all the blocks?'],b:["How many blocks in all? Let's count!","Let's count all the blocks!"]}],
  [/How many in all\?$/,{g:['How many are there in all?','Can you count them all?'],b:["How many in all? Let's count!",'Guess how many in all!']}],
  [/How many are left\?$/,{g:['How many are left, do you think?','Can you count how many are left?'],b:["How many are left? Let's see!",'Guess how many are left!']}],
  [/^How many ([^.?]+)\?$/,{g:['How many $1 do you see?','Can you count the $1?'],b:["How many $1? Let's count!",'Count the $1 with me!']}],
  [/^Which plate has more ([^?]+)\?$/,{g:['Which plate has more $1, do you think?','Can you find the plate with more $1?'],b:['Find the plate with more $1!',"Which plate has more $1? Let's look!"]}]];
 function softOne(str,rules,w,u,pickIx){if(!str)return str;for(let k=0;k<rules.length;k++){const [re,o]=rules[k];if(re.test(str)){const arr=o[w];const v=pickIx(k,arr.length);return str.replace(re,arr[v]).replace(/\$U/g,u||'개');}}return str;}
 function soften(q){const w=st.who==='b'?'b':'g',ix={};const pk=(k,n)=>{if(ix[k]==null)ix[k]=pickR('s'+k,n);return ix[k];};
-  if(EN()){q.text=softOne(q.text,SOFT_EN,w,q.u,pk);q.speak=softOne(q.speak,SOFT_EN,w,q.u,pk);const ixk={};q.ko=softOne(q.ko,SOFT_KO,w,q.u,(k,n)=>{if(ixk[k]==null)ixk[k]=pickR('k'+k,n);return ixk[k];});}
-  else{q.text=softOne(q.text,SOFT_KO,w,q.u,pk);q.speak=softOne(q.speak,SOFT_KO,w,q.u,pk);q.ko=q.text;}
+  if(EN()){const same=q.speak===q.text;q.text=softOne(q.text,SOFT_EN,w,q.u,pk);q.speak=same?q.text:softOne(q.speak,SOFT_EN,w,q.u,pk);const ixk={};q.ko=softOne(q.ko,SOFT_KO,w,q.u,(k,n)=>{if(ixk[k]==null)ixk[k]=pickR('k'+k,n);return ixk[k];});}
+  else{const same=q.speak===q.text;q.text=softOne(q.text,SOFT_KO,w,q.u,pk);q.speak=same?q.text:softOne(q.speak,SOFT_KO,w,q.u,pk);q.ko=q.text;}
   return q;}
 /* 3. shrink pictures until the answers fit on screen */
 function fitQ(){const sb=$('.stagebox');if(!sb)return;const kids=[...sb.children].filter(c=>!c.classList.contains('dn'));kids.forEach(c=>c.style.zoom='');
@@ -2656,7 +2639,7 @@ function balloonGame(){
       return `<button class="bal" data-n="${n}" style="left:${(cx/W*100).toFixed(2)}%;top:${(cy/Hh*100).toFixed(2)}%;width:${bw}px;font-size:${bw*0.48}px;--c:${cols[(k+off)%6]};animation-delay:${(k*0.37)%2}s">${n}</button>`;}).join('');}
     app.querySelectorAll('.bal').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;
       if(n===want){const sr=TFR(sky),br=TFR(b);burst(sky,br.left-sr.left+br.width/2,br.top-sr.top+br.height/2,getComputedStyle(b).getPropertyValue('--c'));
-        b.classList.add('pop');popSnd();setTimeout(()=>say(String(n)),120);want++;setTimeout(()=>b.remove(),260);
+        b.classList.add('pop');popSnd();setTimeout(()=>say(numSay(n)),120);want++;setTimeout(()=>b.remove(),260);
         if(want>N){const pi=rnd(0,3),p=T().praise[pi];$('#bub').innerHTML=sub(p,L.ko.praise[pi]);meSwap('smile','bounce');setTimeout(()=>say(p),600);confetti(40);tone([523,659,784,1046],0.09);r++;setTimeout(()=>{if($('#sky'))draw()},1800);}
       }else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');tone([330,262],0.12);$('#bub').innerHTML=sub(T().findB(want),L.ko.findB(want));}});}
   draw();
@@ -2710,10 +2693,10 @@ function missions(){const m=msDay(),all=msDone()===3;
   const ov=document.createElement('div');ov.className='mov';ov.innerHTML=`<div class="mbox"><button class="cpx" id="mx" aria-label="close">✕</button>
   <h3>📋 ${EN()?"Today's missions":'오늘의 미션'}</h3>
   ${m.keys.map(k=>{const p=Math.min(m.p[k]||0,MS[k].n),d=p>=MS[k].n;return `<div class="mrow ${d?'done':''}"><span class="mi">${MS[k].i}</span><span class="mt">${sub(msTxt(k),MS[k].ko(MS[k].n))}<span class="mbar"><i style="width:${p/MS[k].n*100}%"></i></span></span><span class="mc">${d?'✅':`${p}/${MS[k].n}`}</span></div>`;}).join('')}
-  <div class="mfoot">${m.claimed?`<span>${EN()?'Bonus received! See you tomorrow~':'보너스 받았어! 내일 또 만나~'}</span>`:all?`<button class="btn main" id="mclaim">🎁 ${EN()?`Get ${MSB} bonus coupons`:`보너스 쿠폰 ${MSB}장 + 보석 받기`}</button>`:`<span>${img('coupon','cic')} ${EN()?`Finish all 3 for ${MSB} bonus coupons!`:`3개 다 하면 보너스 쿠폰 ${MSB}장 + 보석 1개!`}</span>`}</div></div>`;
+  <div class="mfoot">${m.claimed?`<span>${EN()?'Bonus received! See you tomorrow~':'보너스 받았어! 내일 또 만나~'}</span>`:all?`<button class="btn main" id="mclaim">🎁 ${EN()?`Get ${MSB} bonus coupons + 1 gem`:`보너스 쿠폰 ${MSB}장 + 보석 받기`}</button>`:`<span>${img('coupon','cic')} ${EN()?`Finish all 3 for ${MSB} bonus coupons + 1 gem!`:`3개 다 하면 보너스 쿠폰 ${MSB}장 + 보석 1개!`}</span>`}</div></div>`;
   document.body.appendChild(ov);say(EN()?"Today's missions!":'오늘의 미션이야!');
   const close=()=>{ov.remove();};ov.onclick=e=>{if(e.target===ov)close();};ov.querySelector('#mx').onclick=()=>{tone([440]);close();};
-  const c=ov.querySelector('#mclaim');if(c)c.onclick=()=>{m.claimed=true;st.coupons+=MSB;st.gems=(st.gems||0)+1;save();bump();confetti(50);tone([523,659,784,1046,1318],0.1);say(EN()?'Yay! Bonus coupons!':'야호! 보너스 쿠폰!');close();home({noBday:1});};}
+  const c=ov.querySelector('#mclaim');if(c)c.onclick=()=>{m.claimed=true;st.coupons+=MSB;st.gems=(st.gems||0)+1;save();bump();confetti(50);tone([523,659,784,1046,1318],0.1);say(EN()?'Yay! Bonus coupons and a gem!':'야호! 보너스 쿠폰이랑 보석!');close();home({noBday:1});};}
 /* ---------- v8 mini games ---------- */
 const tx=(ko,en)=>EN()?en:ko;
 const gHero=(t1,t2)=>`<div class="hero">${avatar(st.who,'think',90,'',1).replace('class="av','id="meav" class="av')}<div class="bubble" id="bub">${sub(t1,t2)}</div></div>`;
@@ -2762,7 +2745,7 @@ function stoneGame(){
     wireTop();fitG();say(EN()?en:ko);
     const hop=$('#hop');
     app.querySelectorAll('.stoneb').forEach(b=>b.onclick=()=>{const k=+b.dataset.c,n=+b.dataset.n;if(k!==c)return wig(b);
-      if(n===seq[c]){b.classList.add('ok');hop.style.left=b.style.left;hop.style.top=b.classList.contains('top')?'40%':'80%';hop.classList.remove('jump');void hop.offsetWidth;hop.classList.add('jump');tone([500+c*80],0.08);say(String(n));c++;
+      if(n===seq[c]){b.classList.add('ok');hop.style.left=b.style.left;hop.style.top=b.classList.contains('top')?'40%':'80%';hop.classList.remove('jump');void hop.offsetWidth;hop.classList.add('jump');tone([500+c*80],0.08);say(numSay(n));c++;
         if(c>=seq.length){setTimeout(()=>{hop.style.left='92%';hop.style.top='56%';hop.classList.remove('jump');void hop.offsetWidth;hop.classList.add('jump');gWin();},500);r++;setTimeout(()=>{if($('#river'))draw()},2000);}}
       else{b.classList.add('sink');setTimeout(()=>b.classList.remove('sink'),600);gNo('앗, 퐁당! 다른 돌을 밟아 볼까?','Splash! Try the other stone!');noise(0.25,600,0.5);}});
   }
