@@ -726,6 +726,7 @@ body{-webkit-text-stroke:.25px currentColor}
 .rsplit .rr,.ssplit .sr,.endw .er,.bsplit .br{padding-right:0}
 .pair{position:relative;display:flex;align-items:flex-end;gap:2px}
 .buddy2{position:relative}
+.buddy2 .say.fp{font-size:clamp(15px,calc(3.6*var(--vh,1vh)*0.83),21px);line-height:1.25;padding:5px 11px;transform:translateX(-72%);border-width:3px;border-radius:14px;white-space:normal;width:max-content;max-width:min(230px,calc(26*var(--vw,1vw)));text-align:center;z-index:6;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .buddy2 .say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-family:var(--display);font-size:13px;background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:1px 6px;white-space:nowrap}
 .stagename.v0{background:#FFE3E0}.stagename.v1{background:#E6F5DC}.stagename.v2{background:#E0EFFD}.stagename.v3{background:#FFEFD9}
 .sum .group:nth-of-type(odd){background:#FFF1CF}
@@ -1853,14 +1854,61 @@ function pickVoices(){try{const vs=speechSynthesis.getVoices()||[];if(!vs.length
   const isM=v=>/(^|[^e])male|남성|남자|injoon|minjun|hyunsu|bongjin|gookmin|ko-kr-x-ko[cd]|guy|david|mark|daniel|fred|en-us-x-io[lm]|en-us-x-tp[df]/i.test(v.name+' '+(v.voiceURI||''));
   VO={ko:{b:by('ko').find(isM)},en:{b:by('en-us').find(isM)||by('en').find(isM)}};}catch(e){}}
 try{speechSynthesis.onvoiceschanged=()=>{VO=null;};}catch(e){}
-function say(t,cb){let fired=false;const done=cb?()=>{if(fired)return;fired=true;cb();}:null;
-  if(!st.sound||!t){if(done)setTimeout(done,700);return;}
-  try{if(!VO)pickVoices();if(!EN())t=korSpeak(t);const lg=EN()?'en':'ko',boy=st.who==='b',u=new SpeechSynthesisUtterance(t);u.lang=EN()?'en-US':'ko-KR';
+/* v10.9 음성 파일(타입캐스트): 받아 둔 파일이 있으면 사람 목소리, 없으면 기계 음성 */
+const AUC='hanaduri-audio-v1';
+const AU={maps:{},ok:new Set(),el:null,tok:0,url:null,pend:null,miss:new Set(),log:[]};
+const auNorm=t=>String(t).toLowerCase().replace(/<[^>]*>/g,'').replace(/[^가-힣a-z0-9]/g,'');
+const auW=w=>(w||st.who)==='b'?'duri':'hana';
+function auMap(lg){const m0=AU.maps[lg];if(m0)return m0 instanceof Promise?m0:Promise.resolve(m0);
+  const u='audio/map_'+lg+'.json';
+  const p=(async()=>{let m=null;
+    try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){m=await r.clone().json();if(window.caches)await (await caches.open(AUC)).put(u,r);}}catch(e){}
+    if(!m&&window.caches){try{const r=await caches.match(u,{cacheName:AUC});if(r)m=await r.json();}catch(e){}}
+    AU.maps[lg]=m;return m;})();
+  AU.maps[lg]=p;return p;}
+let auReady=null;
+function auInit(){if(auReady)return auReady;auReady=(async()=>{if(!window.caches)return;try{const c=await caches.open(AUC);(await c.keys()).forEach(r=>{const p=new URL(r.url).pathname,k=p.indexOf('/audio/');if(k>=0)AU.ok.add(p.slice(k+1));});}catch(e){}})();return auReady;}
+async function auGet(list,onp){if(!window.caches)return 0;await auInit();const c=await caches.open(AUC);
+  const todo=list.filter(x=>!AU.ok.has(x[0]));let i=0,n=0;
+  const work=async()=>{while(i<todo.length){const f=todo[i++][0];try{const r=await fetch(f);if(r.ok){await c.put(f,r);AU.ok.add(f);}}catch(e){}n++;if(onp)onp(n,todo.length);}};
+  await Promise.all([work(),work(),work(),work()]);return todo.length;}
+const auBytes=list=>list.reduce((a,x)=>a+(AU.ok.has(x[0])?x[1]:0),0);
+let auPk='';
+function auEnsure(){const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
+  auMap(lg).then(m=>{if(!m){auPk='';return;}return auGet(m.pack[w].concat(m.friend[fw]));}).catch(()=>{auPk='';});}
+const auEng=n=>{const o=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  const h=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');return n>=100?o[Math.floor(n/100)]+' hundred'+(n%100?' '+h(n%100):''):h(n);};
+const auSino=n=>{if(!n)return '영';const d=['','일','이','삼','사','오','육','칠','팔','구'],u=['','십','백','천','만'],a=String(n).split('').reverse();let r='';for(let i=a.length-1;i>=0;i--){const x=+a[i];if(x)r+=(x===1&&i>0?'':d[x])+u[i];}return r;};
+function auFile(t,who){const m=AU.maps[LG()];if(!m||m instanceof Promise)return null;
+  const sp=EN()?t:korSpeak(t),M=m[auW(who)];let f=M[auNorm(sp)];if(!f&&/\d/.test(sp))f=M[auNorm(sp.replace(/\d+/g,x=>EN()?auEng(+x):auSino(+x)))];
+  if(!f){AU.miss.add(LG()+'|'+auW(who)+'|'+t);return null;}
+  return AU.ok.has(f)?f:null;}
+function auStop(){AU.tok++;const a=AU.el;if(a){try{a.onended=a.onerror=null;a.pause();}catch(e){}}
+  if(AU.url){try{URL.revokeObjectURL(AU.url)}catch(e){}AU.url=null;}try{speechSynthesis.cancel()}catch(e){}
+  const p=AU.pend;AU.pend=null;if(p)setTimeout(p,0);}
+function auPlay(f,tok,ok,fail){caches.match(f,{cacheName:AUC}).then(r=>r?r.blob():null).then(b=>{if(tok!==AU.tok)return;if(!b)return fail();
+  const a=AU.el||(AU.el=new Audio());if(AU.url)URL.revokeObjectURL(AU.url);AU.url=URL.createObjectURL(b);
+  let fin=false;const fn=g=>()=>{if(fin)return;fin=true;clearTimeout(to);if(tok===AU.tok)g();};
+  const to=setTimeout(fn(ok),20000);a.onended=fn(ok);a.onerror=fn(()=>{AU.log.push('err:'+f);fail();});a.src=AU.url;AU.log.push(f);
+  const pp=a.play();if(pp&&pp.catch)pp.catch(fn(ok));}).catch(()=>{if(tok===AU.tok)fail();});}
+function ttsSay(t,done0,who){let once=false;const done=done0?()=>{if(once)return;once=true;done0();}:null;
+  try{if(!VO)pickVoices();if(!EN())t=korSpeak(t);const lg=EN()?'en':'ko',boy=(who||st.who)==='b',u=new SpeechSynthesisUtterance(t);u.lang=EN()?'en-US':'ko-KR';
     const mv=boy&&VO&&VO[lg]?VO[lg].b:null;
     if(!boy){u.pitch=1.55;u.rate=0.9;}else if(mv){u.voice=mv;u.pitch=1.45;u.rate=1.02;}else{u.pitch=1.2;u.rate=1.05;}
     if(done){u.onend=done;u.onerror=done;setTimeout(done,Math.min(9000,1800+t.length*170));}
     speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){if(done)setTimeout(done,900);}}
-function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function say(t,cb,who){sayParts([[t,who]],cb);}
+function sayParts(parts,cb){auStop();const tok=AU.tok;let fired=false;
+  const done=cb?()=>{if(fired)return;fired=true;if(AU.pend===done)AU.pend=null;cb();}:null;AU.pend=done;
+  parts=(parts||[]).filter(p=>p&&p[0]);
+  if(!st.sound||!parts.length){AU.pend=null;if(done)setTimeout(done,700);return;}
+  auEnsure();const fs=parts.map(p=>auFile(p[0],p[1]));let i=0;
+  const step=()=>{if(tok!==AU.tok)return;if(i>=parts.length){if(done)done();return;}
+    const k=i++,t=parts[k][0],w=parts[k][1],f=fs[k];
+    const nx=()=>{if(tok!==AU.tok)return;if(i<parts.length)setTimeout(step,250);else step();};
+    if(f)auPlay(f,tok,nx,()=>ttsSay(t,nx,w));else{AU.log.push('tts:'+t);ttsSay(t,nx,w);}};
+  step();}
+function hush(){auStop();}
 /* music: tiny looping tunes made in code (real app: licensed tracks) */
 const SONGS={
  map:{bpm:112,vol:0.05,n:[[72,1],[76,1],[79,1],[76,1],[77,1],[74,1],[71,2],[72,1],[74,1],[76,1],[72,1],[74,2],[67,2],[69,1],[72,1],[76,1],[74,1],[72,1],[71,1],[69,2],[67,1],[71,1],[74,1],[71,1],[72,4]]},
@@ -1884,7 +1932,7 @@ function fireworks(n){const box=$('#fw');const cols=['#FF6A4D','#4FB3EE','#FFC83
 /* ---------- nav ---------- */
 let G=null;
 const H=[];let cur=null,backing=false,pendingNext=null,decorated=false;
-function enter(fn,args){if(fn!==room&&typeof pvS!=='undefined'&&pvS)pvS=null;if(fn===home){H.length=0;}else if(!backing&&cur&&cur[0]!==fn){H.push(cur);}cur=[fn,args||[]];backing=false;}
+function enter(fn,args){if(!cur||cur[0]!==fn)hush();if(fn!==room&&typeof pvS!=='undefined'&&pvS)pvS=null;if(fn===home){H.length=0;}else if(!backing&&cur&&cur[0]!==fn){H.push(cur);}cur=[fn,args||[]];backing=false;}
 function goBack(){hush();G=null;const p=H.pop();backing=true;if(!p){backing=false;return home();}p[0](...p[1]);}
 let homeFit=null;addEventListener('resize',()=>{if(homeFit&&document.getElementById('strip'))homeFit();});
 function topbar(back){
@@ -1925,7 +1973,7 @@ function pickScreen(){
     const w=b.dataset.w,o=other(w);st.who=w;save();const oth=app.querySelector(`.pick[data-w="${o}"]`);
     b.querySelector('.pav').innerHTML=avatar(w,'smile',130,'bounce');b.querySelector('.pbub').textContent=T().yay;b.classList.add('chosen');
     oth.querySelector('.pav').innerHTML=avatar(o,'sad',130);oth.querySelector('.pbub').textContent=T().sad;oth.classList.add('other');
-    tone([523,659,784]);confetti(30);say(T().hiSay(NAME(w)));setTimeout(()=>home(),1900);});
+    tone([523,659,784]);confetti(30);{const t0=Date.now();say(T().hiSay(NAME(w)),()=>setTimeout(()=>home(),Math.max(0,1900-(Date.now()-t0))));}});
 }
 
 /* ---------- map home ---------- */
@@ -2365,6 +2413,13 @@ function wirePrem(host,after){const t=host.querySelector('#ptry');if(t)t.onclick
 function premMsg(){const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<div class="gate pgate">${premInfo()}<button class="btn" id="gx" style="color:var(--ink2)">${T().close}</button></div>`;
   document.body.appendChild(m);m.querySelector('#gx').onclick=()=>m.remove();wirePrem(m,()=>m.remove());}
+function auPanel(){const b=$('#audb'),m=$('#audm');if(!b||!m)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g'));
+  const show=x=>{if($('#audm')===m)m.textContent=x;};const mb=n=>(n/1048576).toFixed(1)+'MB';
+  if(!window.caches){show(EN()?'This browser cannot save voices. The phone voice will be used.':'이 브라우저는 음성을 저장할 수 없어요. 폰 기계 음성으로 읽어요.');b.disabled=true;return;}
+  const list=m0=>m0.pack[w].concat(m0.friend[fw]);
+  const info=m0=>{const L=list(m0),tot=L.reduce((a,x)=>a+x[1],0),got=auBytes(L);return (EN()?`Saved voices: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, English)`:`받은 음성: ${mb(got)} / ${mb(tot)} (${NAME(st.who||'g')}, 한국어)`);};
+  auInit().then(()=>auMap(lg)).then(m0=>{if(!m0){show(EN()?'Cannot reach the voice list now. Try again on Wi-Fi.':'지금은 음성 목록을 받을 수 없어요. 와이파이에서 다시 눌러 주세요.');return;}show(info(m0));
+    b.onclick=()=>{b.disabled=true;auGet(list(m0),(n,t)=>show((EN()?'Downloading… ':'받는 중… ')+Math.floor(n*100/t)+'%')).then(()=>{show(info(m0));b.disabled=false;});};});}
 function parentPage(){
   hush();enter(parentPage);musicStop();
   const bm=st.bday?st.bday.m:'',bd=st.bday?st.bday.d:'';
@@ -2380,7 +2435,9 @@ function parentPage(){
   <div class="sec">${T().otherApps}</div>
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
-  <p class="verx">v10.8</p>`;
+  <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
+  <p class="verx">v10.9</p>`;
+  auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
   on('bdc',()=>{st.bday=null;save();$('#bdm').value='';$('#bdd').value='';$('#bdmsg').textContent=T().bdayNote;});
@@ -2403,7 +2460,7 @@ function birthday(preview){
     <div class="bgem"><i class="aura"></i><i class="rays"></i>${img('biggem','bgimg')}${SPK.slice(0,8).map((p,j)=>`<i class="sp" style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${(j*0.37%1.6).toFixed(2)}s">✦</i>`).join('')}</div>
     <p>${EN()?'Put it in a toy to reach the <em>MAX level</em> at once!':'장난감에 넣으면 한 번에 <em>최고 단계</em>가 돼요!'}</p><small>${B('bdayGift')}</small></div>
   <div class="row"><button class="btn gemgo" id="gemgo">${img('gem','gemic')} ${EN()?'Put it in the cabinet':'장식장에 넣으러 가기'}</button><button class="btn main" id="eat">${T().eatCake}</button><button class="btn" id="tomap">🗺️ ${T().toMap}</button></div></div></div>`;
-  wireTop();bump();fireworks(4);confetti(60);music('bday',true);setTimeout(()=>say(T().bdaySong),5200);
+  wireTop();bump();fireworks(4);confetti(60);music('bday',true);setTimeout(()=>{if(cur&&cur[0]===birthday){const m=EN()?'Happy birthday! Today is a special day!':'생일 축하해! 오늘은 특별한 날이야!';sayParts([[m,me],[m,other(me)]]);}},16000);
   on('eat',()=>{const p=$('.pduo');p.innerHTML=`${eatAv(me,'snack5',120)}<div class="cakew">${img('cake','cakeimg')}</div>${eatAv(other(me),'snack5',100)}`;st.since=0;prog('snack');st.snackAt=Date.now();save();tone([523,659,784]);say(T().yum);hearts(p);});
   on('tomap',()=>{tone([440]);home({noBday:1});});
   on('gemgo',()=>{tone([523,659,784]);musicStop();room(me);setTimeout(()=>cabZoom(me),300);});
@@ -2449,12 +2506,29 @@ function park(){
 function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;st.pos=i;save();G={si:i,q:0,correct:0,tries:0,lv:1,streak:0};next();}
 
 const LN={
- praise:{g:{ko:['와, 정말 잘했어!','맞아, 꼼꼼하게 잘했네!','딩동댕! 정답이야!','우와, 너무 잘한다!'],en:['Wow, great job!','Yes! So careful and smart!','Ding dong! Correct!',"You're doing so well!"]},
-         b:{ko:['우와, 최고야!','딩동댕! 대단한걸!','맞았어! 멋지다!','야호, 정답이야!'],en:["Wow, you're the best!",'Ding dong! Awesome!','You got it! So cool!','Yay, correct!']}},
- retry:{g:{ko:['괜찮아, 다시 한번 해 볼래?','천천히 다시 살펴보자.','괜찮아, 다시 생각해 볼래?'],en:["That's okay, want to try again?","Let's look again slowly.","It's okay, let's think again."]},
-        b:{ko:['아깝다! 다시 해 보자!','괜찮아, 한 번 더!','거의 다 왔어! 다시 해 보자!'],en:['So close! Try again!',"It's okay, one more time!","Almost! Let's try again!"]}},
+ praise:{g:{ko:['와, 정말 잘했어!','맞아, 꼼꼼하게 잘했네!','딩동댕! 정답이야!','우와, 너무 잘한다!','우와, 정말 대단해!','맞았어! 차근차근 잘 셌네!','최고야! 정말 똑똑하다!','정답이야! 눈이 정말 반짝반짝하네!','맞아 맞아! 정말 잘 찾았어!','정답! 천천히 잘 생각했구나!','와, 똑똑하다!','대단해! 하나가 깜짝 놀랐어!','맞았어! 오늘 정말 잘하는걸!','와, 이번엔 더 빨리 맞혔네!','잘했어! 다음 문제도 같이 해 볼까?'],
+              en:['Wow, great job!','Yes! So careful and smart!','Ding dong! Correct!',"You're doing so well!",'Wow, amazing!','Right! You counted so carefully!','The best! So smart!','Correct! Your eyes are so sharp!','Yes, yes! You found it!','Correct! You thought it through so well!',"Wow, you're so smart!",'Amazing! You really surprised me!',"You got it! You're doing great today!",'Wow, you got it even faster this time!','Great job! Shall we do the next one together?']},
+         b:{ko:['우와, 최고야!','딩동댕! 대단한걸!','맞았어! 멋지다!','야호, 정답이야!','와! 완전 멋지다!','정답! 역시 최고야!','우와, 척척박사네!','대박! 진짜 잘한다!','맞았어! 하이파이브!','와, 번개처럼 빨랐어!','짱이다! 진짜 잘한다!','오, 맞혔어! 대단하다!','역시 최고! 다음엔 더 잘하겠는데?','우와, 숫자 박사다!','하이파이브! 정답이야!','좋았어! 이 기세로 계속 가 보자!'],
+            en:["Wow, you're the best!",'Ding dong! Awesome!','You got it! So cool!','Yay, correct!','Wow! So cool!','Correct! You rock!','Wow, you know it all!',"Awesome! You're so good!",'You got it! High five!','Wow, fast as lightning!',"Super! You're really good at this!","Oh, you got it! That's awesome!","The best, as always! You'll do even better next time!","Wow, you're a number genius!","High five! That's right!","Nice! Let's keep it going!"]}},
+ sp:{g:{streak3:{ko:'세 번 연속 정답이야! 정말 대단해!',en:"Three in a row! You're amazing!"},retryok:{ko:'포기 안 하고 다시 해서 맞혔네! 멋져!',en:"You didn't give up and got it! Awesome!"}},
+     b:{streak3:{ko:'세 번 연속! 완전 최고야!',en:"Three in a row! You're the best!"},retryok:{ko:'다시 도전해서 맞혔다! 진짜 멋지다!',en:'You tried again and got it! So cool!'}}},
+ allright:{ko:'와, 하나도 안 틀렸네!',en:"Wow, you didn't miss a thing!"},
+ retry:{g:{ko:['괜찮아, 다시 한번 해 볼래?','천천히 다시 살펴보자.','괜찮아, 다시 생각해 볼래?','괜찮아, 같이 다시 세어 보자.','음, 한 번 더 살펴볼까?','틀려도 괜찮아. 다시 해 보자!','천천히 하나씩 세어 볼래?','괜찮아, 거의 맞았어!','다시 보면 찾을 수 있을 거야.'],
+        en:["That's okay, want to try again?","Let's look again slowly.","It's okay, let's think again.","It's okay, let's count again together.",'Hmm, shall we look once more?',"Mistakes are okay. Let's try again!",'Can you count them one by one?',"It's okay, you were so close!","Look again and you'll find it."]},
+        b:{ko:['아깝다! 다시 해 보자!','괜찮아, 한 번 더!','거의 다 왔어! 다시 해 보자!','어? 다시 한번 도전!','괜찮아! 다시 세어 보자!','아이코, 한 번 더 해 보자!','괜찮아, 다시 하면 돼!','아깝다! 이번엔 꼭 맞힐 거야!','힘내! 같이 다시 보자!'],
+           en:['So close! Try again!',"It's okay, one more time!","Almost! Let's try again!",'Oops? One more try!',"It's okay! Let's count again!","Whoops, let's try once more!","It's okay, just try again!","So close! You'll get it this time!","Cheer up! Let's look together!"]}},
  up:{g:{ko:'정말 잘한다! 이번엔 조금 어렵게 해 볼래?',en:"You're so good! Want to try a harder one?"},b:{ko:'잘하는데? 이번엔 조금 더 어렵게 가 보자!',en:"Nice! Let's go a little harder!"}}};
 const LAST={};
+const PBAG={};
+function bagPick(key,n){let b=PBAG[key];if(!b||b.n!==n||!b.q.length){const last=b?b.last:[];const q=shuffle([...Array(n).keys()]);
+  for(let k=0;k<2&&k<q.length;k++){if(last.includes(q[k])){const j=q.findIndex((x,ix)=>ix>=2&&!last.includes(x));if(j>0)[q[k],q[j]]=[q[j],q[k]];}}
+  b=PBAG[key]={q,n,last};}const i=b.q.shift();b.last=[...b.last,i].slice(-2);return i;}
+let frN=rnd(3,4);
+const s3ok=()=>{const d=today();if(st.s3d!==d){st.s3d=d;st.s3n=0;}return (st.s3n||0)<2;};
+function pickPraise(me,sp,canF){const W=me==='b'?'b':'g';
+  if(sp){if(sp==='streak3'){st.s3n=(st.s3n||0)+1;save();}const P=LN.sp[W][sp];return{who:me,txt:P[LG()],ko:P.ko,sp};}
+  if(canF&&--frN<=0){frN=rnd(3,4);const F=other(me),FW=F==='b'?'b':'g',i=bagPick('p'+FW,LN.praise[FW].ko.length);return{who:F,txt:LN.praise[FW][LG()][i],ko:LN.praise[FW].ko[i],friend:1};}
+  const i=bagPick('p'+W,LN.praise[W].ko.length);return{who:me,txt:LN.praise[W][LG()][i],ko:LN.praise[W].ko[i]};}
 const pickR=(key,n)=>{let i=rnd(0,n-1);if(n>1&&i===LAST[key])i=(i+1)%n;LAST[key]=i;return i;};
 const SOFT_KO=[
  [/몇 (\S+?)([이가]) 더 필요할까\?$/,{g:['몇 $1$2 더 필요할까?','몇 $1 더 있으면 될지 생각해 볼래?'],b:['몇 $1 더 필요한지 맞혀 봐!','몇 $1 더 있어야 할까? 같이 생각해 보자!']}],
@@ -2515,22 +2589,24 @@ function answer(el,val){
   const q=G.cur,me=st.who;
   if(val===q.ans){
     app.querySelectorAll('.ans,.plate').forEach(b=>b.disabled=true);el.classList.add('ok');
-    if(G.tries===0){G.correct++;st.stars++;save();prog('star');G.streak++;}
+    if(G.tries===0){G.correct++;st.stars++;save();prog('star');G.streak++;G.run=(G.run||0)+1;}else G.run=0;
     const dz=$('#dz');if(dz){dz.textContent=q.ans;dz.classList.add('ok');el.style.visibility='hidden';}
     let up=false;if(G.streak>=2&&G.lv<2){G.lv++;G.streak=0;up=true;}
     $('#starN').textContent=coins();
-    const W=me==='b'?'b':'g',pi=pickR('pr',4),praise=LN.praise[W][LG()][pi];
-    scene('smile','smile',sub(praise,LN.praise[W].ko[pi])+(G.tries===0?' ⭐+1':''),T().best(NAME(me)));
+    const W=me==='b'?'b':'g',pr=pickPraise(me,G.tries>0?'retryok':G.run===3&&s3ok()?'streak3':null,!q.plate);
+    const ansT=q.plate?'':(q.say?q.say(q.ans):EN()?String(q.ans):cnt(q.ans,q.u||'개'))+'!',ansD=q.plate?'':(EN()||q.say?ansT:q.ans+(q.u||'개')+'!');
+    if(pr.friend){scene('smile','smile',ansD+(G.tries===0?' ⭐+1':''),sub(pr.txt,pr.ko));const sy=$('#bud .say');if(sy)sy.classList.add('fp');}
+    else scene('smile','smile',sub(pr.txt,pr.ko)+(G.tries===0?' ⭐+1':''),T().best(NAME(me)));G.lastPr=pr;
     tone([523,659,784,1046],0.09);confetti();G.q++;
     const go=()=>{if(!G||G.cur!==q)return;setTimeout(()=>{if(!G||G.cur!==q)return;const pl=$('.play');if(pl)pl.classList.add('qout');setTimeout(()=>{if(G&&G.cur===q)next();},380);},650);};
     const t0=Date.now();
-    say(praise+(q.plate?'':' '+(q.say?q.say(q.ans):EN()?q.ans:cnt(q.ans,q.u||'개'))+'!'),()=>{if(!G||G.cur!==q)return;
+    sayParts([[pr.txt,pr.who],[ansT,me]],()=>{if(!G||G.cur!==q)return;
       const wait=Math.max(0,1100-(Date.now()-t0));
       setTimeout(()=>{if(!G||G.cur!==q)return;if(up){const b=$('#bub');const m=LN.up[W][LG()];if(b)b.innerHTML=sub(m,LN.up[W].ko);say(m,go);}else go();},wait);});
   }else{
-    if(G.tries===0){G.streak=0;if(G.lv>0)G.lv--;}
+    if(G.tries===0){G.streak=0;if(G.lv>0)G.lv--;}G.run=0;
     G.tries++;el.disabled=true;el.classList.add('shake');el.style.transform='';
-    {const W=me==='b'?'b':'g',ri=pickR('re',3),m=LN.retry[W][LG()][ri];scene('wow','think',sub(m,LN.retry[W].ko[ri]),T().fight(NAME(me)));say(m);}tone([330,262],0.14);
+    {const W=me==='b'?'b':'g',ri=bagPick('r'+W,LN.retry[W].ko.length),m=LN.retry[W][LG()][ri];scene('wow','think',sub(m,LN.retry[W].ko[ri]),T().fight(NAME(me)));say(m);}tone([330,262],0.14);
     setTimeout(()=>{if($('#meav')&&G&&G.cur===q)scene('think','basic',null,'')},1100);}}
 function fitEnd(){['.endw .el','.endw .er'].forEach(sel=>{const c=$(sel);if(!c)return;[...c.children].forEach(k=>k.style.zoom='');let z=1,g=0;
   const over=()=>{const kids=[...c.children];const b=Math.max(...kids.map(k=>TFR(k).bottom));return b>VH()-6;};
@@ -2575,7 +2651,7 @@ function end(){
   fitEnd();setTimeout(fitEnd,150);
   wireTop();bump();
   if(pass){fireworks(grad?6:starsWon);confetti(50);tone([523,659,784,1046,1318],0.1);music('walk',true);}else tone([392,440,523],0.12);
-  say(msg);
+  if(c===ROUND&&me==='g')sayParts([[msg],[LN.allright[LG()]]]);else say(msg);
   G=null;cur=[home,[]];H.length=0;
   if(newCert!=null){const nc=newCert;setTimeout(()=>{if($('.endw'))cert(nc,{auto:1});},2400);}
   on('go',()=>{tone([523,659]);const p=pendingNext;pendingNext=null;home({walkTo:p,walkFrom:i,noBday:1});});
@@ -2820,6 +2896,7 @@ function cakeGame(){
   draw();
 }
 
+try{auEnsure();}catch(e){}
 home();
 })();
 
