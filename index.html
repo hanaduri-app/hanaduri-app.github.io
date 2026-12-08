@@ -1490,6 +1490,7 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 .wbub.wrap{white-space:normal;width:max-content;max-width:min(calc(44*var(--vw,1vw)),400px);text-align:center;overflow:visible;line-height:1.25}
 .wbub.wrap .ko{display:block;margin:0}
 .walker.side .wbub.wrap{white-space:normal}
+.wbub{transition:opacity .9s}.wbub.gone{opacity:0;pointer-events:none}
 .pfing{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999;font-style:normal}
 .pfing b{position:absolute;left:0;top:0;display:block;font-size:clamp(28px,calc(8.5*var(--vh,1vh)),42px);line-height:1;font-weight:400;transform:translate(-44%,-2%);animation:pfing .8s ease-in-out infinite;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
 .stn .oval.hilite{animation:none!important;position:relative;overflow:visible}
@@ -1900,31 +1901,39 @@ async function auClean(){try{await auInit();const c=await caches.open(AUC);const
     const lgOf=(u.match(/^audio\/pk\/(ko|en)_/)||[])[1];
     if(/^audio\/(ko|en)\//.test(u)||(lgOf&&AU.maps[lgOf]&&!(AU.maps[lgOf] instanceof Promise)&&!live.has(u))){await c.delete(r);AU.ok.delete(u);}}}catch(e){}}
 // 묶음 하나 받기: 크기가 맞을 때만 저장, 실패하면 두 번 더
-function auGetB(lg,bid){const m=AU.maps[lg];if(!m||m instanceof Promise||!bid||!m.bun[bid])return Promise.resolve(false);const [u,n]=m.bun[bid];
+function auGetB(lg,bid){const m=AU.maps[lg];if(!m||m instanceof Promise||!bid||!m.bun[bid])return Promise.resolve(false);const [u,n]=m.bun[bid];return auGetU(u,n);}
+function auGetU(u,n){
   if(AU.ok.has(u))return Promise.resolve(true);if(AU.busy[u])return AU.busy[u];
   const p=(async()=>{await auInit();if(AU.ok.has(u))return true;if(!window.caches)return false;
     for(let k=0;k<3;k++){try{const t0=Date.now();const r=await fetch(u);if(r.ok){const b=await r.blob();if(b.size===n){await (await caches.open(AUC)).put(u,new Response(b,{headers:{'content-type':'application/octet-stream'}}));AU.ok.add(u);AU.blobs[u]=b;AU.dl.push([u,n,Date.now()-t0]);return true;}}}catch(e){}
       await new Promise(r=>setTimeout(r,600));}
     return false;})().finally(()=>{delete AU.busy[u];});
   AU.busy[u]=p;return p;}
+/* v10.9h 시작 묶음: 캐릭터 고르기 화면 말(하나·두리 둘 다, 약 45KB). 앱 켜자마자 제일 먼저 받아 캐시 */
+const AUS={},AUSV={};
+function auStart(lg){lg=lg||LG();if(AUS[lg])return AUS[lg];
+  const p=AUS[lg]=auJSON('audio/start_'+lg+'.json?v=1').then(async j=>{if(!j||!j.u)return null;AUSV[lg]=j;return await auGetU(j.u,j.n)?j:null;}).catch(()=>null);
+  p.then(j=>{if(!j&&AUS[lg]===p)delete AUS[lg];});return p;}
+const auStartWait=ms=>Promise.race([auStart(),new Promise(r=>setTimeout(r,ms))]);
+function auStartLoc(sp,who){const S=AUSV[LG()];if(!S||!AU.ok.has(S.u))return null;const L=(S[auW(who)]||{})[auNorm(sp)];return L?{u:S.u,off:L[0],len:L[1],f:'start/'+auW(who)+'/'+auNorm(sp)}:null;}
 const auHas=(lg,bid)=>{const m=AU.maps[lg];return !!(m&&!(m instanceof Promise)&&bid&&m.bun[bid]&&AU.ok.has(m.bun[bid][0]));};
 function auLoc(f){const m=AU.maps[LG()];if(!m||m instanceof Promise||!f)return null;const L=m.loc[f];if(!L)return null;
   for(const [bid,off,len] of L){const u=m.bun[bid][0];if(AU.ok.has(u))return{u,off,len,f};}return null;}
 async function auBlob(u){if(AU.blobs[u])return AU.blobs[u];const r=await auCacheGet(u);if(!r)return null;const b=await r.blob();AU.blobs[u]=b;return b;}
 let auPk='';
 const auWifi=()=>{const c=navigator.connection;if(!c)return true;if(c.saveData)return false;return !c.type||c.type==='wifi'||c.type==='ethernet'||c.type==='unknown';};
-function auEnsure(){const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
+function auEnsure(){if(!st.who)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
   auMap(lg).then(async m=>{if(!m){auPk='';return;}const S=m.set[w];
     if(!await auGetB(lg,S.fixed)){auPk='';return;}await auGetB(lg,m.set[fw].pr);
     if(auWifi())for(let i=0;i<3;i++){if(auPk!==k)return;await auGetB(lg,S.s[i]);}}).catch(()=>{auPk='';});}
 const auEng=n=>{const o=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   const h=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');return n>=100?o[Math.floor(n/100)]+' hundred'+(n%100?' '+h(n%100):''):h(n);};
 const auSino=n=>{if(!n)return '영';const d=['','일','이','삼','사','오','육','칠','팔','구'],u=['','십','백','천','만'],a=String(n).split('').reverse();let r='';for(let i=a.length-1;i>=0;i--){const x=+a[i];if(x)r+=(x===1&&i>0?'':d[x])+u[i];}return r;};
-function auFile(t,who){const m=AU.maps[LG()];if(!m||m instanceof Promise)return null;
+function auFile(t,who){const m=AU.maps[LG()];if(!m||m instanceof Promise)return auStartLoc(EN()?t:korSpeak(t),who);
   const sp=EN()?t:korSpeak(t),M=m[auW(who)];let f=M[auNorm(sp)];if(!f&&/\d/.test(sp))f=M[auNorm(sp.replace(/\d+/g,x=>EN()?auEng(+x):auSino(+x)))];
   if(!f){const al=EN()?sp.replace(/⭐\s*(\d+)/g,(_,n)=>n+' stars').replace(/\+(\d+)/g,(_,n)=>'plus '+auEng(+n)):sp.replace(/TV/g,'티비').replace(/⭐\s*(\d+)/g,(_,n)=>'별 '+korCount(+n,'개')).replace(/\+(\d+)/g,(_,n)=>'플러스 '+auSino(+n)).replace(/(\d+)(?=씩|,|…|부터)/g,n=>NUM1[+n]||n);if(al!==sp)f=M[auNorm(al)];}
-  if(!f){AU.miss.add(LG()+'|'+auW(who)+'|'+t);return null;}
-  return auLoc(f);}
+  if(!f){const s0=auStartLoc(sp,who);if(s0)return s0;AU.miss.add(LG()+'|'+auW(who)+'|'+t);return null;}
+  return auLoc(f)||auStartLoc(sp,who);}
 function auStop(){AU.tok++;const a=AU.el;if(a){try{a.onended=a.onerror=null;a.pause();}catch(e){}}
   if(AU.url){try{URL.revokeObjectURL(AU.url)}catch(e){}AU.url=null;}try{speechSynthesis.cancel()}catch(e){}
   const p=AU.pend;AU.pend=null;if(p)setTimeout(p,0);}
@@ -2022,7 +2031,7 @@ function bump(){const c=$('#cpN');if(c){c.textContent=st.coupons;c.parentNode.cl
 
 /* ---------- intro & pick ---------- */
 function intro(){
-  enter(intro);musicStop();
+  enter(intro);musicStop();auStart();
   const lt=(code,big,label)=>`<button class="pick langt ${st.lang===code?'on':''}" data-l="${code}"><span class="lbig">${big}</span><b>${label}</b>${st.lang===code?'<span class="chk">✓</span>':''}</button>`;
   app.innerHTML=`<div class="pickwrap bgp introw" style="background-image:url(${IMG3.bg_home})"><div class="il"><div class="duo" style="justify-content:center">${avatar('g','smile',100)}${avatar('b','smile',100)}</div>
   <h1>${T().langT}</h1><div class="picks">${lt('ko','ㄱ','한국어')}${lt('en','A','English')}</div><button class="btn main startb" id="go">${T().start} ▶</button></div>
@@ -2034,11 +2043,12 @@ function pickScreen(){
   const card=w=>`<button class="pick ${w}" data-w="${w}"><span class="pbub">${w==='g'?T().pleaseG:T().pleaseB}</span><span class="pav">${avatar(w,'beg',130,'beg')}</span><b>${NAME(w)}</b><small>${w==='g'?T().gd:T().bd}</small></button>`;
   app.innerHTML=`<div class="pickwrap bgp" style="background-image:url(${IMG3.bg_home})"><h1>${T().pick}</h1><div class="picks">${card('g')}${card('b')}</div><p class="note">${T().pickNote}</p></div>`;
   let done=false;
+  {const pw=app.firstElementChild;auStartWait(500).then(()=>{if(done||!document.body.contains(pw))return;sayParts([[T().pleaseG,'g'],[T().pleaseB,'b']]);});}
   app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{if(done)return;done=true;
     const w=b.dataset.w,o=other(w);st.who=w;save();const oth=app.querySelector(`.pick[data-w="${o}"]`);
     b.querySelector('.pav').innerHTML=avatar(w,'smile',130,'bounce');b.querySelector('.pbub').textContent=T().yay;b.classList.add('chosen');
     oth.querySelector('.pav').innerHTML=avatar(o,'sad',130);oth.querySelector('.pbub').textContent=T().sad;oth.classList.add('other');
-    tone([523,659,784]);confetti(30);{const t0=Date.now();say(T().hiSay(NAME(w)),()=>setTimeout(()=>home(),Math.max(0,1900-(Date.now()-t0))));}});
+    tone([523,659,784]);confetti(30);{const t0=Date.now();hush();auStartWait(500).then(()=>sayParts([[T().yay,w],[T().hiSay(NAME(w)),w]],()=>setTimeout(()=>home(),Math.max(0,1900-(Date.now()-t0)))));}});
 }
 
 /* ---------- map home ---------- */
@@ -2090,16 +2100,22 @@ function home(opt){
   {const fixB=()=>{const w=$('#wk'),b=$('#bub');if(!w||!b)return false;w.classList.remove('side');const av=$('#wkav');w.classList.toggle('side',w.offsetTop-(av?av.offsetHeight:80)-b.offsetHeight<2);return true;};fixB();const iv=setInterval(()=>{if(!fixB())clearInterval(iv);},400);}
   const center=(x,smooth)=>{const W=strip.offsetWidth;mw.scrollTo({left:x*W-mw.clientWidth/2,behavior:smooth?'smooth':'auto'});};
   center(px,false);
-  const wireWalker=()=>{const t=app.querySelector('.tapme');if(t)t.onclick=()=>{if(!t.closest('.walker').dataset.busy){tone([523,659]);start(st.pos);return;}tone([660,880]);if(hungry()){say(T().hungry);}else say(T().hiSay(NAME(me)));t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');};};
+  /* v10.9h 지도 안내 말풍선: 말 끝나고 2초 뒤 스르르 사라짐(손가락은 그대로). 캐릭터를 누르면 다시 보이고 다시 말함 */
+  let gdAgain=null;
+  const gdBub=(bb,t,f)=>{if(!bb)return;const t0=Date.now();let ft=0;const alive=()=>document.body.contains(bb);
+    const fade=()=>{clearTimeout(ft);ft=setTimeout(()=>{if(alive())bb.classList.add('gone');},Math.max(2000,4500-(Date.now()-t0)));};
+    gdAgain=()=>{if(!alive()||!bb.classList.contains('gone'))return false;clearTimeout(ft);bb.classList.remove('gone');say(t,()=>{if(alive())ft=setTimeout(()=>bb.classList.add('gone'),2000);},null,f);return true;};
+    sayReady(t,f,alive,fade);setTimeout(()=>{if(alive()&&!bb.classList.contains('gone')&&!ft)fade();},9000);};
+  const wireWalker=()=>{const t=app.querySelector('.tapme');if(t)t.onclick=()=>{if(gdAgain&&!t.closest('.walker').dataset.busy&&gdAgain()){tone([660,880]);t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');return;}if(!t.closest('.walker').dataset.busy){tone([523,659]);start(st.pos);return;}tone([660,880]);if(hungry()){say(T().hungry);}else say(T().hiSay(NAME(me)));t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');};};
   wireWalker();
   const goMsg=i=>{const bb=$('#bub');if(!bb)return;if(i<st.pos||st.cleared[i]>=1){const toy=i<15&&!st.props[me][i],k=toy?'againGo':FORD.some(c=>!st.toys[c])?'againFurn':'againPlain';bb.innerHTML=B(k);say(T()[k]);}};
   app.querySelectorAll('.stn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;tone([523,659]);
     if(i===st.pos){start(i);return;}
     goMsg(i);walk(st.pos,i,()=>{const bb=$('#bub');if(bb)bb.innerHTML=B('arrivedGo');setTimeout(()=>start(i),700);},1);});
   if(opt.walkTo!=null){mapSaid=true;mapAfterPass=false;setTimeout(()=>walk(pos,opt.walkTo,()=>{const b=$('#bub');if(b){b.innerHTML=sub(T().nextIs(stn(opt.walkTo)),L.ko.nextIs(STN.ko[opt.walkTo]));say(T().nextIs(stn(opt.walkTo)),null,null,gdF('L0037_s'+String(opt.walkTo+1).padStart(2,'0')));}setTimeout(()=>{if($('#wk'))start(opt.walkTo);},1300);}),500);}
-  else if(!mapSaid||mapAfterPass){mapSaid=true;mapAfterPass=false;const bb=$('#bub');if(bb){bb.classList.add('wrap');const fb=()=>{if(!document.body.contains(bb))return;bb.style.translate='';{bb.style.fontSize='';const lh=()=>parseFloat(getComputedStyle(bb).lineHeight)||16;let f=parseFloat(getComputedStyle(bb).fontSize),g=0;const lim=(KOH()&&EN()?3:2)*lh()*1.25+14;while(bb.offsetHeight>lim&&f>10&&g++<10){f-=1;bb.style.fontSize=f+'px';}}const r=TFR(bb),m=TFR(mw);let dx=0;if(r.left<m.left+4)dx=m.left+4-r.left;else if(r.right>m.right-4)dx=m.right-4-r.right;bb.style.translate=dx?dx+'px 0':'';};mw.addEventListener('scroll',fb,{passive:true});[50,450,900,1500].forEach(t=>setTimeout(fb,t));}
-    if(nextIdx>=0){const t=gdMap(nextIdx),sb=app.querySelector(`.stn[data-i="${nextIdx}"] .oval`),pk=nextIdx?`${nextIdx}단계까지 다 했네! `:'',pe=nextIdx?`You've done up to stage ${nextIdx}! `:'';if(bb)bb.innerHTML=sub((EN()?pe:pk)+t,pk+gdMap(nextIdx,me,'ko'));pointAt(sb);center(stPos(nextIdx)[0],true);sayReady(t,gdF('guide_m'+String(nextIdx+1).padStart(2,'0')),()=>document.body.contains(bb));}
-    else{if(bb)bb.innerHTML=sub(gdT('m_all'),gdT('m_all',me,'ko'));sayReady(gdT('m_all'),null,()=>document.body.contains(bb));}}
+  else if(!mapSaid||mapAfterPass){mapSaid=true;mapAfterPass=false;const bb=$('#bub');if(bb){bb.classList.add('wrap');const fb=()=>{if(!document.body.contains(bb))return;bb.style.translate='';{bb.style.fontSize='';const lh=()=>parseFloat(getComputedStyle(bb).lineHeight)||16;let f=parseFloat(getComputedStyle(bb).fontSize),g=0;const lim=(KOH()&&EN()?3:2)*lh()*1.25+14;while(bb.offsetHeight>lim&&f>10&&g++<10){f-=1;bb.style.fontSize=f+'px';}}const r=TFR(bb),m=TFR(mw);let dx=0;if(r.left<m.left+4)dx=m.left+4-r.left;else if(r.right>m.right-4)dx=m.right-4-r.right;const dy=bb.offsetHeight>(parseFloat(getComputedStyle(bb).lineHeight)||16)*1.6+8?m.top+4-r.top:0;bb.style.translate=dx||dy?dx+'px '+dy+'px':'';};mw.addEventListener('scroll',fb,{passive:true});[50,450,900,1500].forEach(t=>setTimeout(fb,t));}
+    if(nextIdx>=0){const t=gdMap(nextIdx),sb=app.querySelector(`.stn[data-i="${nextIdx}"] .oval`),pk=nextIdx?`${nextIdx}단계까지 다 했네! `:'',pe=nextIdx?`You've done up to stage ${nextIdx}! `:'';if(bb)bb.innerHTML=sub((EN()?pe:pk)+t,pk+gdMap(nextIdx,me,'ko'));pointAt(sb);center(stPos(nextIdx)[0],true);gdBub(bb,t,gdF('guide_m'+String(nextIdx+1).padStart(2,'0')));}
+    else{if(bb)bb.innerHTML=sub(gdT('m_all'),gdT('m_all',me,'ko'));gdBub(bb,gdT('m_all'),null);}}
   else if(hungry())say(T().hungry);
   on('room',()=>{tone([523,659]);room(me);});
   on('shop',()=>{tone([523,659]);shop();});
@@ -2591,7 +2607,7 @@ const gdT=(k,w,lg)=>GD[lg||LG()][(w||st.who)==='b'?'b':'g'][k];
 const gdMap=(i,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en')return `Let's try "${STN.en[i]}" today! Tap the shiny spot!`;
   const n=STN.ko[i],r=korSpeak(n).replace(/[^가-힣]/g,'');return w==='g'?`오늘은 「${n}」${josa(r,'을','를')} 해 볼까? 반짝이는 곳을 눌러 봐!`:`오늘은 「${n}」 하러 가자! 반짝이는 곳을 눌러 봐!`;};
 const gdF=(nm)=>`audio/${LG()}/${auW()}/line/${nm}.mp3`;
-function sayReady(t,f,alive){let d=0;const go=()=>{if(d++||!alive())return;say(t,null,null,f);};const lg=LG();try{auMap(lg).then(m=>m&&m.set?auGetB(lg,m.set[auW()].fixed):0).then(go,go);}catch(e){go();}setTimeout(go,3000);}
+function sayReady(t,f,alive,cb){let d=0;const go=()=>{if(d++||!alive())return;say(t,cb,null,f);};const lg=LG();try{auMap(lg).then(m=>m&&m.set?auGetB(lg,m.set[auW()].fixed):0).then(go,go);}catch(e){go();}setTimeout(go,3000);}
 const PF={els:[],i:0,t:0,n:null,raf:0,mg:[]};
 function pfStop(){cancelAnimationFrame(PF.raf);(PF.mg||[]).forEach(e=>{e.style.removeProperty('margin-left');if(e._pfm!=='-')e.style.marginLeft=e._pfm;delete e._pfm;if(e.parentElement)[...e.parentElement.children].forEach(x=>{if(!x._pfp)return;x.style.removeProperty('padding-left');x.style.removeProperty('padding-right');if(x._pfp[0])x.style.paddingLeft=x._pfp[0];if(x._pfp[1])x.style.paddingRight=x._pfp[1];delete x._pfp;});});PF.mg=[];if(PF.n)PF.n.remove();PF.n=null;PF.els=[];}
 function pointAt(els){els=[].concat(els).filter(Boolean);if(!els.length)return;els.forEach(e=>e.classList.add('hilite'));pfStop();
