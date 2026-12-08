@@ -501,7 +501,7 @@ body{font-size:18px}
 .stn:active{transform:translate(-50%,-56%)}
 .barr{position:absolute;width:clamp(50px,calc(9*var(--vh,1vh)),80px);transform:translate(-50%,-50%);z-index:3;pointer-events:none}
 .barr img{width:100%}
-.walker{position:absolute;transform:translate(-50%,-100%);z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.walker{position:absolute;transform:translate(-50%,calc(-100% - var(--wku,0px)));z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .walker .av3{pointer-events:auto;cursor:pointer}
 .walker .av3.flip img{transform:scaleX(-1)}
 .wbub{font-family:var(--display);font-size:clamp(13px,calc(2.4*var(--vh,1vh)),18px);background:var(--white);border:3px solid var(--ink);border-radius:14px;padding:4px 10px;white-space:nowrap;max-width:calc(60*var(--vw,1vw));overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;position:relative}
@@ -1922,6 +1922,7 @@ function auLoc(f){const m=AU.maps[LG()];if(!m||m instanceof Promise||!f)return n
 async function auBlob(u){if(AU.blobs[u])return AU.blobs[u];const r=await auCacheGet(u);if(!r)return null;const b=await r.blob();AU.blobs[u]=b;return b;}
 let auPk='';
 const auWifi=()=>{const c=navigator.connection;if(!c)return true;if(c.saveData)return false;return !c.type||c.type==='wifi'||c.type==='ethernet'||c.type==='unknown';};
+function afterTalk(max,cb){const t0=Date.now();const k=()=>{if(!AU.talk||Date.now()-t0>=max)return cb();setTimeout(k,100);};k();}
 function auEnsure(){if(!st.who)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
   auMap(lg).then(async m=>{if(!m){auPk='';return;}const S=m.set[w];
     if(!await auGetB(lg,S.fixed)){auPk='';return;}await auGetB(lg,m.set[fw].pr);
@@ -1934,7 +1935,7 @@ function auFile(t,who){const m=AU.maps[LG()];if(!m||m instanceof Promise)return 
   if(!f){const al=EN()?sp.replace(/⭐\s*(\d+)/g,(_,n)=>n+' stars').replace(/\+(\d+)/g,(_,n)=>'plus '+auEng(+n)):sp.replace(/TV/g,'티비').replace(/⭐\s*(\d+)/g,(_,n)=>'별 '+korCount(+n,'개')).replace(/\+(\d+)/g,(_,n)=>'플러스 '+auSino(+n)).replace(/(\d+)(?=씩|,|…|부터)/g,n=>NUM1[+n]||n);if(al!==sp)f=M[auNorm(al)];}
   if(!f){const s0=auStartLoc(sp,who);if(s0)return s0;AU.miss.add(LG()+'|'+auW(who)+'|'+t);return null;}
   return auLoc(f)||auStartLoc(sp,who);}
-function auStop(){AU.tok++;const a=AU.el;if(a){try{a.onended=a.onerror=null;a.pause();}catch(e){}}
+function auStop(){AU.tok++;AU.talk=0;const a=AU.el;if(a){try{a.onended=a.onerror=null;a.pause();}catch(e){}}
   if(AU.url){try{URL.revokeObjectURL(AU.url)}catch(e){}AU.url=null;}try{speechSynthesis.cancel()}catch(e){}
   const p=AU.pend;AU.pend=null;if(p)setTimeout(p,0);}
 function auPlay(L,tok,ok,fail){auBlob(L.u).then(b=>{if(tok!==AU.tok)return;if(!b)return fail();
@@ -1958,8 +1959,8 @@ function sayParts(parts,cb){auStop();const tok=AU.tok;let fired=false;
   const done=cb?()=>{if(fired)return;fired=true;if(AU.pend===done)AU.pend=null;cb();}:null;AU.pend=done;
   parts=(parts||[]).filter(p=>p&&p[0]);
   if(!st.sound||!parts.length){AU.pend=null;if(done)setTimeout(done,700);return;}
-  auEnsure();const fs=parts.map(p=>p[2]?auLoc(p[2]):auFile(p[0],p[1]));let i=0;
-  const step=()=>{if(tok!==AU.tok)return;if(i>=parts.length){if(done)done();return;}
+  auEnsure();AU.talk=tok;const fs=parts.map(p=>p[2]?auLoc(p[2]):auFile(p[0],p[1]));let i=0;
+  const step=()=>{if(tok!==AU.tok)return;if(i>=parts.length){if(AU.talk===tok)AU.talk=0;if(done)done();return;}
     const k=i++,t=parts[k][0],w=parts[k][1],f=fs[k];
     const nx=()=>{if(tok!==AU.tok)return;if(i<parts.length)setTimeout(step,250);else step();};
     if(f)auPlay(f,tok,nx,()=>ttsSay(t,nx,w));else{AU.log.push('tts:'+t);ttsSay(t,nx,w);}};
@@ -2053,6 +2054,7 @@ function pickScreen(){
 
 /* ---------- map home ---------- */
 const STX=[0.14,0.38,0.62,0.86];
+const WKF=0.4; /* v10.9i 캐릭터 발이 단계 동그라미 윗부분에 닿게 */
 const OV=0.07,NW=4-3*OV;const MX=(m,x)=>(m*(1-OV)+x)/NW;
 function pathY(m,x){const P=PATHS.pts[m];if(x<=P[0][0])return P[0][1];for(let k=1;k<P.length;k++)if(P[k][0]>=x){const t=(x-P[k-1][0])/(P[k][0]-P[k-1][0]);return P[k-1][1]+(P[k][1]-P[k-1][1])*t;}return P[P.length-1][1];}
 function stPos(i){const m=VIL(i),k=i%4;return [MX(m,STX[k]),PATHS.st[m][k]];}
@@ -2094,6 +2096,7 @@ function home(opt){
   const mw=$('#mw'),strip=$('#strip');
   const fit=()=>{const top=TFR($('.top')).bottom,dock=TFR($('.dock')).height;let h=Math.max(220,Math.min(760,VH()-top-dock-46));strip.style.height=h+'px';{const g=VH()-6-TFR($('.dock')).bottom;if(Math.abs(g)>1){h=Math.max(220,Math.min(760,h+g));strip.style.height=h+'px';}}const W=h*16/9*NW;strip.style.width=W+'px';
     let d='';for(let m=0;m<3;m++){const xa=MX(m,1-OV-0.04)*W,ya=pathY(m,1-OV-0.04)*h,xb=MX(m+1,OV+0.04)*W,yb=pathY(m+1,OV+0.04)*h,cx=(xa+xb)/2;d+=`M${xa} ${ya} C${cx} ${ya} ${cx} ${yb} ${xb} ${yb} `;}
+    {const o=strip.querySelector('.stn .oval'),sn=o&&o.closest('.stn');if(sn)strip.style.setProperty('--wku',Math.max(0,0.6*sn.offsetHeight-o.offsetTop-WKF*o.offsetHeight)+'px');}
     const sv=$('#seams');sv.setAttribute('viewBox',`0 0 ${W} ${h}`);sv.innerHTML=`<path d="${d}" fill="none" stroke="#E6B97C" stroke-width="${h*0.115}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#FAD9A2" stroke-width="${h*0.085}" stroke-linecap="round"/>`;};
   fit();homeFit=()=>{const k=mw.scrollLeft/(strip.offsetWidth||1);fit();mw.scrollLeft=k*strip.offsetWidth;};
   {const mc=$('#msn'),tl=$('.tleft');if(mc&&tl)tl.appendChild(mc);}
@@ -2111,10 +2114,10 @@ function home(opt){
   const goMsg=i=>{const bb=$('#bub');if(!bb)return;if(i<st.pos||st.cleared[i]>=1){const toy=i<15&&!st.props[me][i],k=toy?'againGo':FORD.some(c=>!st.toys[c])?'againFurn':'againPlain';bb.innerHTML=B(k);say(T()[k]);}};
   app.querySelectorAll('.stn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;tone([523,659]);
     if(i===st.pos){start(i);return;}
-    goMsg(i);walk(st.pos,i,()=>{const bb=$('#bub');if(bb)bb.innerHTML=B('arrivedGo');setTimeout(()=>start(i),700);},1);});
-  if(opt.walkTo!=null){mapSaid=true;mapAfterPass=false;setTimeout(()=>walk(pos,opt.walkTo,()=>{const b=$('#bub');if(b){b.innerHTML=sub(T().nextIs(stn(opt.walkTo)),L.ko.nextIs(STN.ko[opt.walkTo]));say(T().nextIs(stn(opt.walkTo)),null,null,gdF('L0037_s'+String(opt.walkTo+1).padStart(2,'0')));}setTimeout(()=>{if($('#wk'))start(opt.walkTo);},1300);}),500);}
+    goMsg(i);walk(st.pos,i,()=>{const bb=$('#bub');if(bb)bb.innerHTML=B('arrivedGo');const t0=Date.now();afterTalk(3700,()=>{const e=Date.now()-t0;setTimeout(()=>{if($('#wk'))start(i);},e<700?700-e:300);});},1);});
+  if(opt.walkTo!=null){mapSaid=true;mapAfterPass=false;setTimeout(()=>walk(pos,opt.walkTo,()=>{const b=$('#bub');if(b){b.innerHTML=sub(T().nextIs(stn(opt.walkTo)),L.ko.nextIs(STN.ko[opt.walkTo]));say(T().nextIs(stn(opt.walkTo)),null,null,gdF('L0037_s'+String(opt.walkTo+1).padStart(2,'0')));}setTimeout(()=>afterTalk(3000,()=>setTimeout(()=>{if($('#wk'))start(opt.walkTo);},AU.talk?0:300)),1300);}),500);}
   else if(!mapSaid||mapAfterPass){mapSaid=true;mapAfterPass=false;const bb=$('#bub');if(bb){bb.classList.add('wrap');const fb=()=>{if(!document.body.contains(bb))return;bb.style.translate='';{bb.style.fontSize='';const lh=()=>parseFloat(getComputedStyle(bb).lineHeight)||16;let f=parseFloat(getComputedStyle(bb).fontSize),g=0;const lim=(KOH()&&EN()?3:2)*lh()*1.25+14;while(bb.offsetHeight>lim&&f>10&&g++<10){f-=1;bb.style.fontSize=f+'px';}}const r=TFR(bb),m=TFR(mw);let dx=0;if(r.left<m.left+4)dx=m.left+4-r.left;else if(r.right>m.right-4)dx=m.right-4-r.right;const dy=bb.offsetHeight>(parseFloat(getComputedStyle(bb).lineHeight)||16)*1.6+8?m.top+4-r.top:0;bb.style.translate=dx||dy?dx+'px '+dy+'px':'';};mw.addEventListener('scroll',fb,{passive:true});[50,450,900,1500].forEach(t=>setTimeout(fb,t));}
-    if(nextIdx>=0){const t=gdMap(nextIdx),sb=app.querySelector(`.stn[data-i="${nextIdx}"] .oval`),pk=nextIdx?`${nextIdx}단계까지 다 했네! `:'',pe=nextIdx?`You've done up to stage ${nextIdx}! `:'';if(bb)bb.innerHTML=sub((EN()?pe:pk)+t,pk+gdMap(nextIdx,me,'ko'));pointAt(sb);center(stPos(nextIdx)[0],true);gdBub(bb,t,gdF('guide_m'+String(nextIdx+1).padStart(2,'0')));}
+    if(nextIdx>=0){const fst=!Object.values(st.cleared||{}).some(c=>c>=1),t=fst?gdT('m_first'):gdMap(nextIdx),sb=app.querySelector(`.stn[data-i="${nextIdx}"] .oval`),pk=nextIdx?`${nextIdx}단계까지 다 했네! `:'',pe=nextIdx?`You've done up to stage ${nextIdx}! `:'';if(bb)bb.innerHTML=fst?sub(t,gdT('m_first',me,'ko')):sub((EN()?pe:pk)+t,pk+gdMap(nextIdx,me,'ko'));pointAt(sb);center(stPos(nextIdx)[0],true);gdBub(bb,t,gdF(fst?'guide_m_first':'guide_m'+String(nextIdx+1).padStart(2,'0')));}
     else{if(bb)bb.innerHTML=sub(gdT('m_all'),gdT('m_all',me,'ko'));gdBub(bb,gdT('m_all'),null);}}
   else if(hungry())say(T().hungry);
   on('room',()=>{tone([523,659]);room(me);});
@@ -2523,7 +2526,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9</p>`;
+  <p class="verx">v10.9i</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2599,10 +2602,10 @@ function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;
   bankLoad(i).then(b=>go(b));setTimeout(()=>go(null),3000);}
 
 /* v10.9c 안내 말 (결과·방·지도) */
-const GD={ko:{g:{fail:'괜찮아! 조금만 더 하면 통과야. 다시 도전 버튼을 눌러 볼래?',p_furn:'새 가구가 생겼어! 방에 가서 꾸며 볼래?',p_hungry:'배고파~ 간식 먹으러 갈까? 아니면 방에 가서 놀까?',p_toy:'새 장난감이 생겼어! 방에 가서 놀아 볼래?',p_next:'다음 단계도 같이 해 볼래?',r_furn:'새 가구가 왔어! 눌러서 방에 놓아 볼래?',r_cab:'장식장에 장난감이 있어! 꺼내서 놀까?',r_else:'가구를 바꿔 볼까? 장난감이랑 놀까?',m_all:'오늘은 어떤 단계를 다시 해 볼까?'},
-  b:{fail:'괜찮아! 조금만 더 하면 통과야! 다시 도전 버튼을 눌러 보자!',p_furn:'새 가구가 생겼어! 방에 가서 꾸며 보자!',p_hungry:'꼬르륵~ 간식 먹으러 갈래? 방에 가서 놀래?',p_toy:'새 장난감이 생겼어! 방에 가서 놀자!',p_next:'다음 단계도 해 보자!',r_furn:'새 가구가 왔어! 눌러서 놓아 보자!',r_cab:'장식장에 장난감이 있어! 꺼내서 놀자!',r_else:'가구 꾸미기 할래? 장난감 가지고 놀래?',m_all:'좋아하는 단계 골라서 또 해 보자!'}},
- en:{g:{fail:"It's okay! You're almost there. Can you tap the Try again button?",p_furn:'You got new furniture! Want to decorate your room?',p_hungry:"I'm hungry~ Shall we get a snack? Or play in the room?",p_toy:'You got a new toy! Want to play in your room?',p_next:'Shall we do the next stage together?',r_furn:'New furniture is here! Want to tap it and place it?',r_cab:'There are toys in the cabinet! Shall we take one out and play?',r_else:'Shall we change the furniture? Or play with toys?',m_all:'Which stage shall we play again today?'},
-  b:{fail:"It's okay! You're almost there! Let's tap Try again!",p_furn:"You got new furniture! Let's decorate your room!",p_hungry:'Rumble~ Want a snack? Or play in the room?',p_toy:"You got a new toy! Let's play in your room!",p_next:"Let's do the next stage!",r_furn:"New furniture is here! Let's tap it and place it!",r_cab:"There are toys in the cabinet! Let's take one out and play!",r_else:'Want to decorate? Or play with toys?',m_all:'Pick your favorite stage and play again!'}}};
+const GD={ko:{g:{fail:'괜찮아! 조금만 더 하면 통과야. 다시 도전 버튼을 눌러 볼래?',p_furn:'새 가구가 생겼어! 방에 가서 꾸며 볼래?',p_hungry:'배고파~ 간식 먹으러 갈까? 아니면 방에 가서 놀까?',p_toy:'새 장난감이 생겼어! 방에 가서 놀아 볼래?',p_next:'다음 단계도 같이 해 볼래?',r_furn:'새 가구가 왔어! 눌러서 방에 놓아 볼래?',r_cab:'장식장에 장난감이 있어! 꺼내서 놀까?',r_else:'가구를 바꿔 볼까? 장난감이랑 놀까?',m_all:'오늘은 어떤 단계를 다시 해 볼까?',m_first:'1단계부터 해 볼까? 반짝이는 곳을 눌러 봐!'},
+  b:{fail:'괜찮아! 조금만 더 하면 통과야! 다시 도전 버튼을 눌러 보자!',p_furn:'새 가구가 생겼어! 방에 가서 꾸며 보자!',p_hungry:'꼬르륵~ 간식 먹으러 갈래? 방에 가서 놀래?',p_toy:'새 장난감이 생겼어! 방에 가서 놀자!',p_next:'다음 단계도 해 보자!',r_furn:'새 가구가 왔어! 눌러서 놓아 보자!',r_cab:'장식장에 장난감이 있어! 꺼내서 놀자!',r_else:'가구 꾸미기 할래? 장난감 가지고 놀래?',m_all:'좋아하는 단계 골라서 또 해 보자!',m_first:'1단계부터 해 볼까? 반짝이는 곳을 눌러 봐!'}},
+ en:{g:{fail:"It's okay! You're almost there. Can you tap the Try again button?",p_furn:'You got new furniture! Want to decorate your room?',p_hungry:"I'm hungry~ Shall we get a snack? Or play in the room?",p_toy:'You got a new toy! Want to play in your room?',p_next:'Shall we do the next stage together?',r_furn:'New furniture is here! Want to tap it and place it?',r_cab:'There are toys in the cabinet! Shall we take one out and play?',r_else:'Shall we change the furniture? Or play with toys?',m_all:'Which stage shall we play again today?',m_first:"Let's start with Stage 1! Tap the sparkly spot!"},
+  b:{fail:"It's okay! You're almost there! Let's tap Try again!",p_furn:"You got new furniture! Let's decorate your room!",p_hungry:'Rumble~ Want a snack? Or play in the room?',p_toy:"You got a new toy! Let's play in your room!",p_next:"Let's do the next stage!",r_furn:"New furniture is here! Let's tap it and place it!",r_cab:"There are toys in the cabinet! Let's take one out and play!",r_else:'Want to decorate? Or play with toys?',m_all:'Pick your favorite stage and play again!',m_first:"Let's start with Stage 1! Tap the sparkly spot!"}}};
 const gdT=(k,w,lg)=>GD[lg||LG()][(w||st.who)==='b'?'b':'g'][k];
 const gdMap=(i,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en')return `Let's try "${STN.en[i]}" today! Tap the shiny spot!`;
   const n=STN.ko[i],r=korSpeak(n).replace(/[^가-힣]/g,'');return w==='g'?`오늘은 「${n}」${josa(r,'을','를')} 해 볼까? 반짝이는 곳을 눌러 봐!`:`오늘은 「${n}」 하러 가자! 반짝이는 곳을 눌러 봐!`;};
