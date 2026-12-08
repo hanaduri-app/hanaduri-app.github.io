@@ -1500,7 +1500,12 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 html.sq .endw{align-content:center;align-items:center}
 html.sq .endw .el .enav{flex-wrap:wrap!important;row-gap:8px!important}
 html.sq .rsplit{align-items:center;align-content:center}
-html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw,1vw)),200px)!important} /* v10.9m 안내 창·카드 글자는 단어 단위로만 줄바꿈, 프리미엄 안내 🎁·💎 줄은 둘째 줄부터 글자 시작에 맞춤 */
+html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw,1vw)),200px)!important} /* v10.9n 방 오른쪽 패널: 탭 줄은 왼쪽부터, 패널·가구 칸은 옆으로 밀리지 않게 */
+.rsplit .rr,.rsplit .tray.pick{overflow-x:hidden!important;overflow-x:clip!important}
+.tray.pick>*{min-width:0;max-width:100%}
+.tray.pick .pchips{position:relative;justify-content:flex-start!important;scroll-behavior:auto}
+.tray.pick .tray-items{width:100%;justify-self:stretch;margin:0 auto}
+/* v10.9m 안내 창·카드 글자는 단어 단위로만 줄바꿈, 프리미엄 안내 🎁·💎 줄은 둘째 줄부터 글자 시작에 맞춤 */
 .modal,.mov,.card,.gate,.toast,.pinfo{word-break:keep-all;overflow-wrap:break-word}
 .pinfo p.pli{display:flex!important;align-items:flex-start;gap:.35em;text-align:left}
 .pinfo p.pli .pe{flex:none}
@@ -2390,7 +2395,7 @@ function trayHTML(who){const R=roomOf(who),pend=pendingOf(who).filter(i=>i!==CF&
     <div class="tray-h">${head}${more?` <small>${sub(T().morePend(more),L.ko.morePend(more))}</small>`:''}</div>
     <div class="tray-items four">${items}</div>
     <div class="tray-tip">👆 ${B('tapPick')}</div>${nx?`<div class="tray-next">${nx}</div>`:''}</div>`;}
-function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;rr.innerHTML=trayHTML(who);wireTray(who);fitRoom();}
+function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;const c0=$('.pchips'),sl=c0?c0.scrollLeft:0;rr.innerHTML=trayHTML(who);const c1=$('.pchips');if(c1)c1.scrollLeft=sl;wireTray(who);fitRoom();}
 /* v10.7 방: 오른쪽 패널이 길어도 아래 버튼(선물함·방 가기)이 화면 안에 들어오게 패널을 줄인다 */
 function fitRoom(){const rr=$('.rsplit .rr'),bt=$('.rsplit .rbtns');if(!rr||!bt)return;rr.style.zoom='';let z=1,g=0;
   {const w=$('.rsplit');w.style.minHeight='';if(SQ())w.style.minHeight=Math.max(0,VH()-TFR(w).top-8)+'px';}
@@ -2400,7 +2405,11 @@ addEventListener('resize',()=>{if($('.rsplit'))fitRoom();});
 function wireTray(who){
   app.querySelectorAll('.titem.pk').forEach(el=>dragIt(el,who));
   app.querySelectorAll('.pchips .chip').forEach(b=>b.onclick=()=>{pickCat=+b.dataset.k;tone([440]);trayRefresh(who);});
-  const on=$('.pchips .chip.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});}
+  chipShow();}
+/* v10.9n 고른 탭이 탭 줄 밖이면 보이게만 살짝 밀기 (scrollIntoView는 폰에서 패널까지 밀어서 안 씀) */
+function chipShow(){const ch=$('.pchips'),on=$('.pchips .chip.on');if(!ch||!on)return;const l=on.offsetLeft-ch.offsetLeft,r=l+on.offsetWidth,g=8;
+  if(l-g<ch.scrollLeft)ch.scrollLeft=Math.max(0,l-g);else if(r+g>ch.scrollLeft+ch.clientWidth)ch.scrollLeft=r+g-ch.clientWidth;
+  let e=ch.parentElement;while(e&&e!==document.body){if(e.scrollLeft)e.scrollLeft=0;e=e.parentElement;}}
 let pvS=null;
 function pvClear(dom){if(!pvS)return;clearTimeout(pvS.t);if(dom&&pvS.undo)pvS.undo();if(pvS.el)pvS.el.classList.remove('pv');pvS=null;}
 function pvStart(who,el,c,v,fly){const rb=$('#roomBox'),r=RC[c],p=r.v[v][2];if(!rb)return;
@@ -2558,7 +2567,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9m</p>`;
+  <p class="verx">v10.9n</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2646,6 +2655,11 @@ Object.assign(GD.en.g,{gift_p:'Which toy shall we play with? Pick one!',gift_f:'
 Object.assign(GD.en.b,{gift_p:"Which toy shall we take? Let's pick!",gift_f:"Tap the furniture and let's decorate!",park_hi:"It's the park! Let's pick a game!",park_c:'You can play with one coupon!',r_hi1:"It's our room! Shall we decorate?",r_hi2:"We're in the room! What should we play today?"});
 Object.assign(L.ko,{furnMore:n=>`단계를 ${n}번 더 통과하면 받을 수 있어!`});Object.assign(L.en,{furnMore:n=>`Pass ${n} more stage${n>1?'s':''} to get it!`});
 let rhiN=0;
+/* v10.9n 새 가구 2개 이름으로 알림 (FORD 순서 7쌍) */
+const FPN={ko:[['벽지랑','침대가','벽지랑','침대'],['러그랑','책상이','러그랑','책상'],['옷장이랑','TV가','옷장이랑','TV'],['책꽂이랑','커튼이','책꽂이랑','커튼'],['빈백이랑','스탠드가','빈백이랑','스탠드'],['시계랑','사진 액자가','시계랑','사진 액자'],['화분이랑','모빌이','화분이랑','모빌']],
+  en:[['wallpaper','bed'],['rug','desk'],['closet','TV'],['bookshelf','curtains'],['beanbag','lamp'],['clock','photo frame'],['plant','mobile']]};
+const fpK=fs=>{if(!fs||fs.length<2)return -1;const a=FORD.indexOf(fs[0]),b=FORD.indexOf(fs[1]);return a>=0&&a%2===0&&b===a+1?a/2:-1;};
+const fpT=(k,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en'){const x=FPN.en[k];return `New ${x[0]} and ${x[1]}!`;}const x=FPN.ko[k];return w==='b'?`${x[2]} ${x[3]} 도착!`:`새 ${x[0]} ${x[1]} 생겼어!`;};
 const gdT=(k,w,lg)=>GD[lg||LG()][(w||st.who)==='b'?'b':'g'][k];
 const gdMap=(i,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en')return `Let's try "${STN.en[i]}" today! Tap the shiny spot!`;
   const n=STN.ko[i],r=korSpeak(n).replace(/[^가-힣]/g,'');return w==='g'?`오늘은 「${n}」${josa(r,'을','를')} 해 볼까? 반짝이는 곳을 눌러 봐!`:`오늘은 「${n}」 하러 가자! 반짝이는 곳을 눌러 봐!`;};
@@ -2792,7 +2806,7 @@ function end(){
   pendingNext=pass&&i<15?i+1:null;decorated=false;
   const pfx=me==='b'?'pd':'ph';
   let gifts='';
-  if(newFs.length){const nm=l=>newFs.map(c=>l==='en'?RC[c].en:RC[c].ko).join(l==='en'?' & ':'·');gifts+=`<div class="got newtoy nfur"><span class="tps">${newFs.map(c=>`<span class="tprev ${RC[c].id==='wall'?'w':''}">${furn(c,me==='b'?0:1)}</span>`).join('')}</span><span>${sub(T().giftFurn(nm(LG())),L.ko.giftFurn(nm('ko')))}</span></div>`;}
+  if(newFs.length){const nm=l=>newFs.map(c=>l==='en'?RC[c].en:RC[c].ko).join(l==='en'?' & ':'·');gifts+=`<div class="got newtoy nfur"><span class="tps">${newFs.map(c=>`<span class="tprev ${RC[c].id==='wall'?'w':''}">${furn(c,me==='b'?0:1)}</span>`).join('')}</span><span>${fpK(newFs)>=0?'🎁 '+sub(fpT(fpK(newFs),me),fpT(fpK(newFs),me,'ko')):sub(T().giftFurn(nm(LG())),L.ko.giftFurn(nm('ko')))}</span></div>`;}
   if(G&&G.gem)gifts+=`<div class="got gemgot">${img('gem','gemi')}<span>${EN()?'Perfect! You got a gem! Use it to make your toy shine.':'다 맞혔어! 보석 1개! 장식장에서 장난감을 반짝이게 해 봐.'}</span></div>`;
   if(newP!=null)gifts+=`<div class="got newtoy">${img(pfx+newP,'gpimg')}<span>${sub(T().giftProp(propName(me,newP)),L.ko.giftProp(PROPN[me].ko[newP]))}</span></div>`;
   if(shinyNow)gifts+=`<div class="got newtoy shiny">${img(pfx+i,'gpimg')}<span>✨ ${propName(me,i)}</span></div>`;
@@ -2814,13 +2828,13 @@ function end(){
    else{let k=null,tg=null;
     if(newCert==null){if(newFs.length){k='p_furn';tg='#rm';}else if(hungry()){k='p_hungry';tg=['#sh','#rm'];}else if(newP!=null){k='p_toy';tg='#rm';}else if(pendingNext!=null){k='p_next';tg='#go';}}
     mapAfterPass=true;
-    const after=()=>{if(!k||!alive())return;setTimeout(()=>{if(!alive())return;pointAt([].concat(tg).map(x=>$(x)));say(gdT(k));},250);};
+    const after=()=>{if(!k||!alive())return;setTimeout(()=>{if(!alive())return;pointAt([].concat(tg).map(x=>$(x)));say(k==='p_furn'&&fpK(newFs)>=0?fpT(fpK(newFs),me):gdT(k));},250);};
     if(c===ROUND&&me==='g')sayParts([[msg],[LN.allright[LG()]]],after);else say(msg,after);}}
   G=null;cur=[home,[]];H.length=0;
   if(newCert!=null){const nc=newCert;setTimeout(()=>{if($('.endw'))cert(nc,{auto:1});},2400);}
   on('go',()=>{tone([523,659]);const p=pendingNext;pendingNext=null;home({walkTo:p,walkFrom:i,noBday:1});});
   on('again',()=>{tone([523,659]);start(i)});
-  on('rm',()=>{tone([523,659]);room(me)});
+  on('rm',()=>{tone([523,659]);if(newFs.length&&FORD.includes(newFs[0]))pickCat=newFs[0];room(me)});
   on('sh',()=>{tone([523,659]);shop()});
   on('tomap',()=>{tone([440]);home({noBday:1})});
 }
