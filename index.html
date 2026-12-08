@@ -2545,17 +2545,18 @@ function shop(){
   app.innerHTML=`${topbar(true)}
   <div class="ssplit"><div class="shopv" style="background-image:url(${IMG3.bg_shop})">
     <div class="sbub" id="sbub">${hungry()?B('hungry'):B('shopHi')}</div>
-    <div class="skid" id="skid">${avatar(me,'hungry',110,'',1)}</div>
+    <div class="skid" id="skid">${avatar(me,hungry()?'hungry':'smile',110,'',1)}</div>
   </div>
   <div class="sr"><div class="snacks">${todaySnacks().map(k=>`<button class="snack" data-k="${k}">${img(SNACK.img[k],'snimg')}<b>${SNACK[LG()][k]}</b><span class="cost">${img('coupon','cic')} ${SNACK.cost[k]}</span></button>`).join('')}</div>
   <p class="note restn">${B('rest')}</p></div>`;
-  wireTop();say(T().hungry);
+  wireTop();say(hungry()?T().hungry:T().shopHi);
+  let poseT=0;const poseBack=(ms,pz)=>{clearTimeout(poseT);poseT=setTimeout(()=>{const s=$('#skid');if(s)s.innerHTML=avatar(me,pz||(hungry()?'hungry':'basic'),110,'',1);},ms);};
   app.querySelectorAll('.snack').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,c=SNACK.cost[k];
-    if(st.coupons<c){tone([330,262],0.14);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#sbub').innerHTML=B('needC',c-st.coupons);say(T().needC(c-st.coupons));return;}
+    if(st.coupons<c){tone([330,262],0.14);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#sbub').innerHTML=B('needC',c-st.coupons);say(T().needC(c-st.coupons));$('#skid').innerHTML=avatar(me,'sad',110,'',1);poseBack(2600);return;}
     const a=st.coupons;st.coupons-=c;st.since=0;st.snackAt=Date.now();save();bump();
-    $('#skid').innerHTML=eatAv(me,SNACK.img[k],110);hearts($('.shopv'));prog('snack');
+    clearTimeout(poseT);$('#skid').innerHTML=eatAv(me,SNACK.img[k],110);hearts($('.shopv'));prog('snack');
     $('#sbub').innerHTML=sub(`${T().yum} ${T().couponMath(a,c)}`,`${L.ko.yum} ${L.ko.couponMath(a,c)}`);tone([523,659,784,1046],0.08);sayParts([[T().yum],[T().couponMath(a,c)]]);
-    setTimeout(()=>{const s=$('#skid');if(s)s.innerHTML=avatar(me,'smile',110,'',1);},2600);});
+    poseBack(2600,'basic');});
 }
 
 /* ---------- park (mini games hub) ---------- */
