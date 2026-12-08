@@ -717,6 +717,9 @@ body{-webkit-text-stroke:.25px currentColor}
 .stn .sst{margin-top:4px}
 .stn.next .oval{animation:glowov 1.2s ease-in-out infinite}
 @keyframes glowov{50%{box-shadow:0 4px 0 #5A3A22,0 0 0 6px #FFE27A,0 0 16px 6px #FFF3B0}}
+/* v10.9k 다음 단계: 동그라미 안쪽이 밝아졌다 어두워지고, 테두리는 흰색 + 진한 노랑 */
+.stn.next .oval{border-color:#fff;animation:nxin 1.1s ease-in-out infinite;box-shadow:0 0 0 3px #E8A100,0 4px 0 3px #5A3A22,inset 0 -6px 0 rgba(0,0,0,.14),inset 0 5px 0 rgba(255,255,255,.35)}
+@keyframes nxin{50%{filter:brightness(1.35) saturate(1.15);box-shadow:0 0 0 3px #FFC400,0 4px 0 3px #5A3A22,inset 0 0 14px 7px rgba(255,255,255,.85)}}
 .stn.next .stimg{animation:none}
 .tleft{display:flex;gap:8px;align-items:center}
 .top .backfab{position:static;width:50px;height:50px;border-radius:50%;background:#FF8A5C;border:3px solid #5A3A22;box-shadow:0 3px 0 #5A3A22;display:grid;place-items:center;padding:0;z-index:1}
@@ -1929,9 +1932,10 @@ function auLoc(f){const m=AU.maps[LG()];if(!m||m instanceof Promise||!f)return n
   for(const [bid,off,len] of L){const u=m.bun[bid][0];if(AU.ok.has(u))return{u,off,len,f};}return null;}
 async function auBlob(u){if(AU.blobs[u])return AU.blobs[u];const r=await auCacheGet(u);if(!r)return null;const b=await r.blob();AU.blobs[u]=b;return b;}
 let auPk='';
-const auWifi=()=>{const c=navigator.connection;if(!c)return true;if(c.saveData)return false;return !c.type||c.type==='wifi'||c.type==='ethernet'||c.type==='unknown';};
+/* v10.9k 미리 받기는 네트워크(와이파이·데이터·알 수 없음)·데이터 절약 모드 상관없이 항상 (소리 꺼짐이면 안 받음은 그대로) */
+const auWifi=()=>true;
 function afterTalk(max,cb){const t0=Date.now();const k=()=>{if(!AU.talk||Date.now()-t0>=max)return cb();setTimeout(k,100);};k();}
-function auEnsure(){if(!st.who)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
+function auEnsure(){if(!st.who||!st.sound)return;const lg=LG(),w=auW(),fw=auW(other(st.who||'g')),k=lg+w;if(auPk===k)return;auPk=k;
   auMap(lg).then(async m=>{if(!m){auPk='';return;}const S=m.set[w];
     if(!await auGetB(lg,S.fixed)){auPk='';return;}await auGetB(lg,m.set[fw].pr);
     if(auWifi())for(let i=0;i<3;i++){if(auPk!==k)return;await auGetB(lg,S.s[i]);}}).catch(()=>{auPk='';});}
@@ -1980,6 +1984,8 @@ function bankNow(i){const lg=LG(),b=AU.bank[i];return b&&auHas(lg,auSid(i))?b:nu
 function bankLoad(i){const lg=LG();return auMap(lg).then(async m=>{if(!m)return null;const sid=m.set[auW()].s[i];if(!sid)return null;
   const [b,ok]=await Promise.all([AU.bank[i]?Promise.resolve(AU.bank[i]):auJSON('audio/bank/s'+String(i+1).padStart(2,'0')+'.json?v=2'),auGetB(lg,sid)]);
   if(b)AU.bank[i]=b;return b&&ok?b:null;}).catch(()=>null);}
+/* v10.9k 다음에 할 단계 음성을 뒤에서 미리 받기 (와이파이, 소리 켬) */
+function auAhead(i){if(i==null||i<0||i>15||!st.sound||!window.caches||!auWifi()||bankNow(i))return;bankLoad(i).catch(()=>{});}
 let QP=null;
 function bankQ(){const g=G,w=st.who==='b'?'d':'h',en=EN(),k=en?3:1;
   const pool=g.bank.filter(e=>(e.l===g.lv||e.l<0)&&e[w][k]&&auLoc(e[w][k]));if(!pool.length)return null;
@@ -2077,6 +2083,7 @@ function home(opt){
   if(!st.who) return pickScreen();
   if(st.bday&&!opt.noBday){const d=new Date();if(st.bday.m===d.getMonth()+1&&st.bday.d===d.getDate()&&st.bdayDone!==d.getFullYear())return birthday();}
   const me=st.who,nextIdx=STAGES.findIndex((s,i)=>!(st.cleared[i]>=1));
+  setTimeout(()=>{if(cur&&cur[0]===home){auAhead(nextIdx);auAhead(st.pos);}},4000);
   if(opt.walkTo==null&&st.pos==null)st.pos=0;
   const pos=opt.walkTo!=null?opt.walkFrom!=null?opt.walkFrom:Math.max(0,opt.walkTo-1):st.pos;
   let stations='';
@@ -2303,7 +2310,7 @@ function premZoom(who,sw){
   wire();ov.onclick=e=>{if(e.target===ov)close();};}
 function premUnlock(){st.prem=1;save();const ms=$('.modal');if(ms)ms.remove();premJust=1;room(st.who||'b');}
 let premJust=0;
-function room(who){
+function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
   hush();enter(room,[who]);music('room');if(pvS){clearTimeout(pvS.t);pvS=null;}
   {const R0=roomOf(who);let ch=0;[CF,TRO].forEach(i=>{if(st.toys[i]&&R0[RC[i].id]==null){R0[RC[i].id]=0;ch=1;}});if(ch)save();}
   const R=roomOf(who),pend=pendingOf(who),done=roomDone(who);const wallV=R.wall;
@@ -2332,7 +2339,7 @@ function room(who){
   {const fr=$('.fx.f-certframe'),tier=mathTier(),prev=st.frameSeen||0;if(fr&&tier&&(hangJust||tier>prev)){hangJust=0;const up=prev>0&&tier>prev;st.frameSeen=Math.max(prev,tier);save();fr.classList.remove('new');void fr.offsetWidth;fr.classList.add(up?'tierup':'hang');musicStop();chime(4,1);setTimeout(()=>{confetti(60);fireworks(tier===4?4:2);},300);const m=T().tierMsg(tier,up);if($('#rsay'))$('#rsay').innerHTML=sub(m,L.ko.tierMsg(tier,up));say(m);}else hangJust=0;}
   const nOwn=[...Array(15).keys()].filter(k=>st.props[who][k]).length;
   {const rs=roomSeen[who],np=pend.length,fresh=!rs||np>rs.p||nOwn>rs.n,rb0=$('#roomBox');roomSeen[who]={p:np,n:nOwn};
-   if(fresh&&!premJust&&!$('.fx.tierup,.fx.hang'))setTimeout(()=>{if(!rb0||!document.body.contains(rb0))return;const k=np?'r_furn':(nOwn&&st.hold[who]==null)?'r_cab':'r_else';
+   if((fresh||fromOut)&&!premJust&&!$('.fx.tierup,.fx.hang'))setTimeout(()=>{if(!rb0||!document.body.contains(rb0))return;const k=fresh?(np?'r_furn':(nOwn&&st.hold[who]==null)?'r_cab':'r_else'):'r_hi'+(1+(rhiN++%2));
      const rsy=$('#rsay');if(rsy)rsy.innerHTML=sub(gdT(k,who),gdT(k,who,'ko'));say(gdT(k,who),null,who);},600);}
   {const h=$('#cabhint'),cb=$('#cab');if(h&&cb){h.removeAttribute('style');cb.appendChild(h);}}
   const cabEl=$('#cab');if(cabEl)cabEl.onclick=()=>{tone([523,659,784],0.07);cabZoom(who);};
@@ -2437,10 +2444,10 @@ function dragIt(el,who){
 }
 /* ---------- gifts ---------- */
 const certOn=i=>i<4?vilDone(i):[0,1,2,3].every(vilDone);
-function gifts(tab){tab=tab||'p';
+function gifts(tab){tab=tab||'p';const same=!!(cur&&cur[0]===gifts&&cur[1]&&cur[1][0]===tab);
   hush();enter(gifts,[tab]);music('room');const me=st.who,pfx=me==='b'?'pd':'ph';
   let body='';
-  if(tab==='f')body=`<p class="note">${T().furnNote}</p><div class="tgrid">${[...FORD,CF,TRO].map((i,n)=>`<div class="tcell ${st.toys[i]?'':'locked'}"><span class="tprev ${RC[i].id==='wall'?'w':''}">${furn(i,me==='b'?0:1)}</span><small>${n<14?(n+1)+'. ':i===CF?'🏅 ':'🎓 '}${cname(i)}</small></div>`).join('')}</div>`;
+  if(tab==='f')body=`<p class="note">${T().furnNote}</p><div class="tgrid">${[...FORD,CF,TRO].map((i,n)=>`<div class="tcell ${st.toys[i]?'':'locked'}" data-fi="${i}"><span class="tprev ${RC[i].id==='wall'?'w':''}">${furn(i,me==='b'?0:1)}</span><small>${n<14?(n+1)+'. ':i===CF?'🏅 ':'🎓 '}${cname(i)}</small></div>`).join('')}</div>`;
   else if(tab==='p')body=`<p class="note">${T().propNote}<br><b class="upnote">💎 ${EN()?'Toys can be powered up with gems in the cabinet in your room.':'강화는 방에 있는 장식장에서 할 수 있어요.'}</b></p><div class="tgrid">${Array.from({length:15},(_,k)=>`<div class="tcell ${st.props[me][k]?'own':'locked'} ${st.shiny[me][k]?'shiny':''} ${st.hold[me]===k?'held':''}" data-k="${k}">${img(st.props[me][k]?upKey(me,k,upLv(me,k)):pfx+k,'tpimg')}<small>${k+1}. ${propName(me,k)}</small></div>`).join('')}</div>
    <div class="gpbox ${st.prem?'on':'locked'}"><div class="gph">👑 ${EN()?'Premium toys':'프리미엄 장난감'}</div><p class="gpn">${st.prem?(EN()?'Special toys for the premium display. Tap one to hold it!':'특별 진열장에 들어가는 특별한 장난감이에요. 눌러서 손에 들어 보세요!'):(EN()?'Special toys for the premium display. Parents only.':'특별 진열장에 들어가는 특별한 장난감이에요. 부모님 확인이 필요해요.')}</p>
    <div class="gpg">${[0,1,2,3,4].map(k=>`<div class="gpi tcell ${st.prem?'own':'locked'} prem ${st.hold[me]==='p'+k?'held':''}" data-k="p${k}"><span class="gps">${img(upKey(me,'p'+k,st.prem?upLv(me,'p'+k):0),'tpimg')}</span><span class="ped"></span><small>${PREMN[me][LG()][k]}</small>${st.prem?'':'<i class="glk">🔒</i>'}</div>`).join('')}</div></div>`;
@@ -2451,6 +2458,10 @@ function gifts(tab){tab=tab||'p';
   wireTop();
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tone([440]);gifts(b.dataset.t)});
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(+b.dataset.c));
+  app.querySelectorAll('.tcell[data-fi]').forEach(c=>c.onclick=()=>{const i=+c.dataset.fi;
+    if(!st.toys[i]){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return;}
+    tone([523,659,784],0.07);pickCat=(i===CF||i===TRO)?null:i;room(me);});
+  if(!same&&(tab==='p'||tab==='f'))setTimeout(()=>{if(cur&&cur[0]===gifts&&cur[1][0]===tab)say(gdT(tab==='p'?'gift_p':'gift_f'),null,me);},300);
   app.querySelectorAll('.tcell[data-k]').forEach(c=>c.onclick=()=>{const kk=c.dataset.k,k=kk[0]==='p'?kk:+kk;
     if(isP(k)&&!st.prem){tone([440]);toast('👑 '+T().gate);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');return gate(premMsg);}
     if(!toyOwn(me,k)){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');say(T().propLock(k));toast(sub(T().propLock(k),L.ko.propLock(k)));return;}
@@ -2535,7 +2546,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9j</p>`;
+  <p class="verx">v10.9k</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2593,10 +2604,11 @@ function park(){
   hush();enter(park);music('game');
   const fns=[balloonGame,memoryGame,fishGame,stoneGame,carGame,basketGame,trainGame,cakeGame];
   app.innerHTML=`${topbar(true)}
-  <div class="parkv" style="background-image:url(${IMG3.bg_park})"><div class="sbub">${B('parkHi')}</div></div>
+  <div class="parkv" style="background-image:url(${IMG3.bg_park})"><div class="sbub">${sub(gdT('park_hi')+(PREVIEW_FREE?'':' '+gdT('park_c')),gdT('park_hi',null,'ko')+(PREVIEW_FREE?'':' '+gdT('park_c',null,'ko')))}</div></div>
   <div class="gtiles">${GAMES.ko.map((x,k)=>{const need=GAMES.need[k],open=PREVIEW_FREE||need<0||st.allOpen||vilDone(need),ready=GAMES.ready[k];
     return `<button class="gt ${open&&ready?'':'dim'}" data-k="${k}">${img('gicon'+k,'gimg')}<b>${GAMES[LG()][k]}</b><small>${!open?'🔒 '+T().lockV(need).replace(VN.ko[need],VN[LG()][need]):!ready?T().soon:PREVIEW_FREE?(EN()?'Free (preview)':'맛보기 무료'):`${img('coupon','cic')} 1`}</small></button>`;}).join('')}</div>`;
   wireTop();
+  {const me=st.who||'g',pv=app.querySelector('.parkv');setTimeout(()=>{if(!pv||!document.body.contains(pv))return;sayParts([[gdT('park_hi'),me],...(PREVIEW_FREE?[]:[[gdT('park_c'),me]])]);},300);}
   app.querySelectorAll('.gt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,need=GAMES.need[k],open=PREVIEW_FREE||need<0||st.allOpen||vilDone(need);
     if(!open||!GAMES.ready[k]){tone([330,262],0.12);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(!open?T().lockV(need):T().soon);return;}
     if(!PREVIEW_FREE){if(st.coupons<1){tone([330,262],0.14);say(T().needC(1));return;}st.coupons--;save();}tone([523,659,784]);fns[k]();});
@@ -2604,7 +2616,7 @@ function park(){
 
 /* ---------- learning stage ---------- */
 function start(i){enter(start,[i]);musicStop();pendingNext=null;decorated=false;st.pos=i;save();const g={si:i,q:0,correct:0,tries:0,lv:1,streak:0,bank:null};G=g;
-  const go=b=>{if(G!==g||g.started)return;g.started=1;g.bank=b;clearTimeout(g.rt);next();};
+  const go=b=>{if(G!==g||g.started)return;g.started=1;g.bank=b;clearTimeout(g.rt);next();setTimeout(()=>{if(G===g)auAhead(i+1);},2500);};
   if(!st.sound||!window.caches)return go(null);
   const b0=bankNow(i);if(b0)return go(b0);
   g.rt=setTimeout(()=>{if(G===g&&!g.started)readyScreen();},150);
@@ -2615,11 +2627,17 @@ const GD={ko:{g:{fail:'괜찮아! 조금만 더 하면 통과야. 다시 도전 
   b:{fail:'괜찮아! 조금만 더 하면 통과야! 다시 도전 버튼을 눌러 보자!',p_furn:'새 가구가 생겼어! 방에 가서 꾸며 보자!',p_hungry:'꼬르륵~ 간식 먹으러 갈래? 방에 가서 놀래?',p_toy:'새 장난감이 생겼어! 방에 가서 놀자!',p_next:'다음 단계도 해 보자!',r_furn:'새 가구가 왔어! 눌러서 놓아 보자!',r_cab:'장식장에 장난감이 있어! 꺼내서 놀자!',r_else:'가구 꾸미기 할래? 장난감 가지고 놀래?',m_all:'좋아하는 단계 골라서 또 해 보자!',m_first:'1단계부터 해 볼까? 반짝이는 곳을 눌러 봐!'}},
  en:{g:{fail:"It's okay! You're almost there. Can you tap the Try again button?",p_furn:'You got new furniture! Want to decorate your room?',p_hungry:"I'm hungry~ Shall we get a snack? Or play in the room?",p_toy:'You got a new toy! Want to play in your room?',p_next:'Shall we do the next stage together?',r_furn:'New furniture is here! Want to tap it and place it?',r_cab:'There are toys in the cabinet! Shall we take one out and play?',r_else:'Shall we change the furniture? Or play with toys?',m_all:'Which stage shall we play again today?',m_first:"Let's start with Stage 1! Tap the sparkly spot!"},
   b:{fail:"It's okay! You're almost there! Let's tap Try again!",p_furn:"You got new furniture! Let's decorate your room!",p_hungry:'Rumble~ Want a snack? Or play in the room?',p_toy:"You got a new toy! Let's play in your room!",p_next:"Let's do the next stage!",r_furn:"New furniture is here! Let's tap it and place it!",r_cab:"There are toys in the cabinet! Let's take one out and play!",r_else:'Want to decorate? Or play with toys?',m_all:'Pick your favorite stage and play again!',m_first:"Let's start with Stage 1! Tap the sparkly spot!"}}};
+/* v10.9k 선물함·놀이공원·방 인사 */
+Object.assign(GD.ko.g,{gift_p:'어떤 장난감이랑 놀까? 골라 봐!',gift_f:'어떤 가구를 놓아 볼까? 눌러 봐!',park_hi:'어떤 놀이를 해 볼까? 골라 봐!',park_c:'쿠폰 한 장으로 놀 수 있어!',r_hi1:'내 방에 왔네! 뭐 하고 놀까?',r_hi2:'어서 와! 오늘은 뭐 하고 놀까?'});
+Object.assign(GD.ko.b,{gift_p:'어떤 장난감 들고 갈까? 골라 보자!',gift_f:'가구를 눌러서 방을 꾸며 보자!',park_hi:'놀이공원이다! 뭐 하고 놀지 골라 보자!',park_c:'쿠폰 한 장으로 놀 수 있어!',r_hi1:'우리 방이다! 꾸며 볼까?',r_hi2:'방에 왔어! 오늘은 뭐 하고 놀지?'});
+Object.assign(GD.en.g,{gift_p:'Which toy shall we play with? Pick one!',gift_f:'Which furniture shall we place? Tap one!',park_hi:'What shall we play? Pick one!',park_c:'You can play with one coupon!',r_hi1:"We're in my room! What shall we play?",r_hi2:'Welcome! What shall we do today?'});
+Object.assign(GD.en.b,{gift_p:"Which toy shall we take? Let's pick!",gift_f:"Tap the furniture and let's decorate!",park_hi:"It's the park! Let's pick a game!",park_c:'You can play with one coupon!',r_hi1:"It's our room! Shall we decorate?",r_hi2:"We're in the room! What should we play today?"});
+let rhiN=0;
 const gdT=(k,w,lg)=>GD[lg||LG()][(w||st.who)==='b'?'b':'g'][k];
 const gdMap=(i,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en')return `Let's try "${STN.en[i]}" today! Tap the shiny spot!`;
   const n=STN.ko[i],r=korSpeak(n).replace(/[^가-힣]/g,'');return w==='g'?`오늘은 「${n}」${josa(r,'을','를')} 해 볼까? 반짝이는 곳을 눌러 봐!`:`오늘은 「${n}」 하러 가자! 반짝이는 곳을 눌러 봐!`;};
 const gdF=(nm)=>`audio/${LG()}/${auW()}/line/${nm}.mp3`;
-function sayReady(t,f,alive,cb){let d=0;const go=()=>{if(d++||!alive())return;say(t,cb,null,f);};const lg=LG();try{auMap(lg).then(m=>m&&m.set?auGetB(lg,m.set[auW()].fixed):0).then(go,go);}catch(e){go();}setTimeout(go,3000);}
+function sayReady(t,f,alive,cb){let d=0;const go=()=>{if(d++||!alive())return;say(t,cb,null,f);};const lg=LG();if(!st.sound)return go();try{auMap(lg).then(m=>m&&m.set?auGetB(lg,m.set[auW()].fixed):0).then(go,go);}catch(e){go();}setTimeout(go,3000);}
 const PF={els:[],i:0,t:0,n:null,raf:0,mg:[]};
 function pfStop(){cancelAnimationFrame(PF.raf);(PF.mg||[]).forEach(e=>{e.style.removeProperty('margin-left');if(e._pfm!=='-')e.style.marginLeft=e._pfm;delete e._pfm;if(e.parentElement)[...e.parentElement.children].forEach(x=>{if(!x._pfp)return;x.style.removeProperty('padding-left');x.style.removeProperty('padding-right');if(x._pfp[0])x.style.paddingLeft=x._pfp[0];if(x._pfp[1])x.style.paddingRight=x._pfp[1];delete x._pfp;});});PF.mg=[];if(PF.n)PF.n.remove();PF.n=null;PF.els=[];}
 function pointAt(els){els=[].concat(els).filter(Boolean);if(!els.length)return;els.forEach(e=>e.classList.add('hilite'));pfStop();
