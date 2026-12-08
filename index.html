@@ -719,6 +719,8 @@ body{-webkit-text-stroke:.25px currentColor}
 @keyframes glowov{50%{box-shadow:0 4px 0 #5A3A22,0 0 0 6px #FFE27A,0 0 16px 6px #FFF3B0}}
 /* v10.9k 다음 단계: 동그라미 안쪽이 밝아졌다 어두워지고, 테두리는 흰색 + 진한 노랑 */
 .stn.next .oval{border-color:#fff;animation:nxin 1.1s ease-in-out infinite;box-shadow:0 0 0 3px #E8A100,0 4px 0 3px #5A3A22,inset 0 -6px 0 rgba(0,0,0,.14),inset 0 5px 0 rgba(255,255,255,.35)}
+/* v10.9m 손가락이 붙어도(.hilite) 안쪽 반짝임 유지 */
+.stn.next .oval.hilite{animation:nxin 1.1s ease-in-out infinite!important;border-color:#fff!important}
 @keyframes nxin{50%{filter:brightness(1.35) saturate(1.15);box-shadow:0 0 0 3px #FFC400,0 4px 0 3px #5A3A22,inset 0 0 14px 7px rgba(255,255,255,.85)}}
 .stn.next .stimg{animation:none}
 .tleft{display:flex;gap:8px;align-items:center}
@@ -1498,7 +1500,12 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 html.sq .endw{align-content:center;align-items:center}
 html.sq .endw .el .enav{flex-wrap:wrap!important;row-gap:8px!important}
 html.sq .rsplit{align-items:center;align-content:center}
-html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw,1vw)),200px)!important} /* v10.9j 4:3: 가구 칸 좁히고 방 그림 키움 */
+html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw,1vw)),200px)!important} /* v10.9m 안내 창·카드 글자는 단어 단위로만 줄바꿈, 프리미엄 안내 🎁·💎 줄은 둘째 줄부터 글자 시작에 맞춤 */
+.modal,.mov,.card,.gate,.toast,.pinfo{word-break:keep-all;overflow-wrap:break-word}
+.pinfo p.pli{display:flex!important;align-items:flex-start;gap:.35em;text-align:left}
+.pinfo p.pli .pe{flex:none}
+.pinfo p.pli>span:last-child{flex:1;min-width:0}
+/* v10.9j 4:3: 가구 칸 좁히고 방 그림 키움 */
 .tcell.locked[data-fi] .tprev{filter:grayscale(1) brightness(1.08);opacity:.5} /* v10.9l 선물함 못 받은 가구는 흐린 회색 */
 html.sq .rsplit .tray-tip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 .pfing{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999;font-style:normal}
@@ -2307,8 +2314,9 @@ function premZoom(who,sw){
   ov.innerHTML=draw();document.body.appendChild(ov);say(EN()?'Which special toy will you pick?':'어떤 특별한 장난감을 골라 볼까?');
   const close=()=>ov.remove();
   const wire=()=>{czWire(ov,who);ov.querySelector('#pzx').onclick=()=>{tone([440]);close();};
-    ov.querySelectorAll('.pzi').forEach(b=>b.onclick=()=>{tone([523,659]);upPanel(who,b.dataset.k,ov,close,()=>{const p=ov.querySelector('.czpick');ov.querySelector('.pmz').outerHTML=draw();if(p)ov.appendChild(p);wire();});});};
+    ov.querySelectorAll('.pzi').forEach(b=>b.onclick=()=>{tone([523,659]);premWow(who,b.dataset.k);upPanel(who,b.dataset.k,ov,close,()=>{const p=ov.querySelector('.czpick');ov.querySelector('.pmz').outerHTML=draw();if(p)ov.appendChild(p);wire();});});};
   wire();ov.onclick=e=>{if(e.target===ov)close();};}
+function premWow(w,k){const i=+String(k).slice(1),n=PREMN[w][LG()][i];say((EN()?'Wow, ':'우와, ')+n+'!',null,w,`audio/${LG()}/${w==='b'?'duri':'hana'}/line/prem_wow${i+1}.mp3`);}
 function premUnlock(){st.prem=1;save();const ms=$('.modal');if(ms)ms.remove();premJust=1;room(st.who||'b');}
 let premJust=0;
 function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
@@ -2469,7 +2477,7 @@ function gifts(tab){tab=tab||'p';const same=!!(cur&&cur[0]===gifts&&cur[1]&&cur[
   app.querySelectorAll('.tcell[data-k]').forEach(c=>c.onclick=()=>{const kk=c.dataset.k,k=kk[0]==='p'?kk:+kk;
     if(isP(k)&&!st.prem){tone([440]);toast('👑 '+T().gate);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');return gate(premMsg);}
     if(!toyOwn(me,k)){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');say(T().propLock(k));toast(sub(T().propLock(k),L.ko.propLock(k)));return;}
-    c.classList.remove('jig');void c.offsetWidth;c.classList.add('jig');tone([523,659,784],0.07);say(toyName(me,k));holdPop(me,k);});
+    c.classList.remove('jig');void c.offsetWidth;c.classList.add('jig');tone([523,659,784],0.07);if(isP(k))premWow(me,k);else say(toyName(me,k));holdPop(me,k);});
 }
 function holdPop(me,k){const old=document.querySelector('.hpop');if(old)old.remove();const held=st.hold[me]===k;
   const m=document.createElement('div');m.className='modal hpop';
@@ -2519,7 +2527,7 @@ function gate(ok){
     m.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{typed+=b.dataset.n;tone([600],0.05);if(typed.length===4){if(typed===digits.join('')){m.remove();ok();}else{typed='';draw();}}else draw();});};
   draw();document.body.appendChild(m);
 }
-function premInfo(){return `<div class="pinfo"><h3>👑 ${T().premT}</h3>${T().premP.map(x=>`<p>${x}</p>`).join('')}
+function premInfo(){return `<div class="pinfo"><h3>👑 ${T().premT}</h3>${T().premP.map(x=>{const m=x.match(/^(\S+)\s+([\s\S]*)$/);return m&&!/[가-힣A-Za-z0-9]/.test(m[1])?`<p class="pli"><span class="pe">${m[1]}</span><span>${m[2]}</span></p>`:`<p>${x}</p>`;}).join('')}
   ${st.prem?`<p class="pdone">✅ ${EN()?'Premium is unlocked.':'프리미엄이 열려 있습니다.'}</p>`:`<p class="ptest">${EN()?'This preview has no payment yet. You can try how it looks after purchase.':'맛보기에는 아직 결제 기능이 없습니다. 결제 후 모습을 미리 볼 수 있습니다.'}</p><button class="btn main" id="ptry">🔓 ${EN()?'Preview: open premium (no payment)':'체험: 결제 없이 열어 보기'}</button>`}
   ${st.prem?`<button class="btn sm" id="pre">${EN()?'Preview: lock again':'체험: 다시 잠그기'}</button>`:''}</div>`;}
 function wirePrem(host,after){const t=host.querySelector('#ptry');if(t)t.onclick=()=>{tone([523,659,784]);premUnlock();};const r=host.querySelector('#pre');if(r)r.onclick=()=>{st.prem=0;if(st.hold.b&&isP(st.hold.b))st.hold.b=null;if(st.hold.g&&isP(st.hold.g))st.hold.g=null;save();tone([440]);after&&after();};}
@@ -2550,7 +2558,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9l</p>`;
+  <p class="verx">v10.9m</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
