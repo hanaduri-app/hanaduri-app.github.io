@@ -1499,6 +1499,7 @@ html.sq .endw{align-content:center;align-items:center}
 html.sq .endw .el .enav{flex-wrap:wrap!important;row-gap:8px!important}
 html.sq .rsplit{align-items:center;align-content:center}
 html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw,1vw)),200px)!important} /* v10.9j 4:3: 가구 칸 좁히고 방 그림 키움 */
+.tcell.locked[data-fi] .tprev{filter:grayscale(1) brightness(1.08);opacity:.5} /* v10.9l 선물함 못 받은 가구는 흐린 회색 */
 html.sq .rsplit .tray-tip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 .pfing{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999;font-style:normal}
 .pfing b{position:absolute;left:0;top:0;display:block;font-size:clamp(28px,calc(8.5*var(--vh,1vh)),42px);line-height:1;font-weight:400;transform:translate(-44%,-2%);animation:pfing .8s ease-in-out infinite;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
@@ -2131,7 +2132,7 @@ function home(opt){
     if(i===st.pos){start(i);return;}
     goMsg(i);walk(st.pos,i,()=>{const bb=$('#bub');if(bb)bb.innerHTML=B('arrivedGo');const t0=Date.now();afterTalk(3700,()=>{const e=Date.now()-t0;setTimeout(()=>{if($('#wk'))start(i);},e<700?700-e:300);});},1);});
   if(opt.walkTo!=null){mapSaid=true;mapAfterPass=false;setTimeout(()=>walk(pos,opt.walkTo,()=>{const b=$('#bub');if(b){b.innerHTML=sub(T().nextIs(stn(opt.walkTo)),L.ko.nextIs(STN.ko[opt.walkTo]));say(T().nextIs(stn(opt.walkTo)),null,null,gdF('L0037_s'+String(opt.walkTo+1).padStart(2,'0')));}setTimeout(()=>afterTalk(3000,()=>setTimeout(()=>{if($('#wk'))start(opt.walkTo);},AU.talk?0:300)),1300);}),500);}
-  else if(!mapSaid||mapAfterPass){mapSaid=true;mapAfterPass=false;const bb=$('#bub');if(bb){bb.classList.add('wrap');const fb=()=>{if(!document.body.contains(bb))return;bb.style.translate='';{bb.style.fontSize='';const lh=()=>parseFloat(getComputedStyle(bb).lineHeight)||16;let f=parseFloat(getComputedStyle(bb).fontSize),g=0;const lim=(KOH()&&EN()?3:2)*lh()*1.25+14;while(bb.offsetHeight>lim&&f>10&&g++<10){f-=1;bb.style.fontSize=f+'px';}}const r=TFR(bb),m=TFR(mw);let dx=0;if(r.left<m.left+4)dx=m.left+4-r.left;else if(r.right>m.right-4)dx=m.right-4-r.right;const dy=(bb.offsetHeight>(parseFloat(getComputedStyle(bb).lineHeight)||16)*1.6+8||r.top<m.top+4)?m.top+4-r.top:0;bb.style.translate=dx||dy?dx+'px '+dy+'px':'';};mw.addEventListener('scroll',fb,{passive:true});[50,450,900,1500].forEach(t=>setTimeout(fb,t));}
+  else if(!mapSaid||mapAfterPass||(nextIdx===0&&!Object.values(st.cleared||{}).some(c=>c>=1))){mapSaid=true;mapAfterPass=false;const bb=$('#bub');if(bb){bb.classList.add('wrap');const fb=()=>{if(!document.body.contains(bb))return;bb.style.translate='';{bb.style.fontSize='';const lh=()=>parseFloat(getComputedStyle(bb).lineHeight)||16;let f=parseFloat(getComputedStyle(bb).fontSize),g=0;const lim=(KOH()&&EN()?3:2)*lh()*1.25+14;while(bb.offsetHeight>lim&&f>10&&g++<10){f-=1;bb.style.fontSize=f+'px';}}const r=TFR(bb),m=TFR(mw);let dx=0;if(r.left<m.left+4)dx=m.left+4-r.left;else if(r.right>m.right-4)dx=m.right-4-r.right;const dy=(bb.offsetHeight>(parseFloat(getComputedStyle(bb).lineHeight)||16)*1.6+8||r.top<m.top+4)?m.top+4-r.top:0;bb.style.translate=dx||dy?dx+'px '+dy+'px':'';};mw.addEventListener('scroll',fb,{passive:true});[50,450,900,1500].forEach(t=>setTimeout(fb,t));}
     if(nextIdx>=0){const fst=!Object.values(st.cleared||{}).some(c=>c>=1),t=fst?gdT('m_first'):gdMap(nextIdx),sb=app.querySelector(`.stn[data-i="${nextIdx}"] .oval`),pk=nextIdx?`${nextIdx}단계까지 다 했네! `:'',pe=nextIdx?`You've done up to stage ${nextIdx}! `:'';if(bb)bb.innerHTML=fst?sub(t,gdT('m_first',me,'ko')):sub((EN()?pe:pk)+t,pk+gdMap(nextIdx,me,'ko'));pointAt(sb);center(stPos(nextIdx)[0],true);gdBub(bb,t,gdF(fst?'guide_m_first':'guide_m'+String(nextIdx+1).padStart(2,'0')));}
     else{if(bb)bb.innerHTML=sub(gdT('m_all'),gdT('m_all',me,'ko'));gdBub(bb,gdT('m_all'),null);}}
   else if(hungry())say(T().hungry);
@@ -2459,7 +2460,10 @@ function gifts(tab){tab=tab||'p';const same=!!(cur&&cur[0]===gifts&&cur[1]&&cur[
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tone([440]);gifts(b.dataset.t)});
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(+b.dataset.c));
   app.querySelectorAll('.tcell[data-fi]').forEach(c=>c.onclick=()=>{const i=+c.dataset.fi;
-    if(!st.toys[i]){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return;}
+    if(!st.toys[i]){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+      let t,tk,f=null;if(i===CF||i===TRO){const k=i===CF?3:15;t=T().propLock(k);tk=L.ko.propLock(k);}
+      else{const n=FORD.filter(x=>!st.toys[x]).indexOf(i),N=Math.min(7,Math.max(1,Math.ceil((n+1)/2)));t=T().furnMore(N);tk=L.ko.furnMore(N);f=gdF('furnmore_n'+N);}
+      toast(sub(t,tk));say(t,null,me,f);return;}
     tone([523,659,784],0.07);pickCat=(i===CF||i===TRO)?null:i;room(me);});
   if(!same&&(tab==='p'||tab==='f'))setTimeout(()=>{if(cur&&cur[0]===gifts&&cur[1][0]===tab)say(gdT(tab==='p'?'gift_p':'gift_f'),null,me);},300);
   app.querySelectorAll('.tcell[data-k]').forEach(c=>c.onclick=()=>{const kk=c.dataset.k,k=kk[0]==='p'?kk:+kk;
@@ -2546,7 +2550,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9k</p>`;
+  <p class="verx">v10.9l</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2632,6 +2636,7 @@ Object.assign(GD.ko.g,{gift_p:'어떤 장난감이랑 놀까? 골라 봐!',gift_
 Object.assign(GD.ko.b,{gift_p:'어떤 장난감 들고 갈까? 골라 보자!',gift_f:'가구를 눌러서 방을 꾸며 보자!',park_hi:'놀이공원이다! 뭐 하고 놀지 골라 보자!',park_c:'쿠폰 한 장으로 놀 수 있어!',r_hi1:'우리 방이다! 꾸며 볼까?',r_hi2:'방에 왔어! 오늘은 뭐 하고 놀지?'});
 Object.assign(GD.en.g,{gift_p:'Which toy shall we play with? Pick one!',gift_f:'Which furniture shall we place? Tap one!',park_hi:'What shall we play? Pick one!',park_c:'You can play with one coupon!',r_hi1:"We're in my room! What shall we play?",r_hi2:'Welcome! What shall we do today?'});
 Object.assign(GD.en.b,{gift_p:"Which toy shall we take? Let's pick!",gift_f:"Tap the furniture and let's decorate!",park_hi:"It's the park! Let's pick a game!",park_c:'You can play with one coupon!',r_hi1:"It's our room! Shall we decorate?",r_hi2:"We're in the room! What should we play today?"});
+Object.assign(L.ko,{furnMore:n=>`단계를 ${n}번 더 통과하면 받을 수 있어!`});Object.assign(L.en,{furnMore:n=>`Pass ${n} more stage${n>1?'s':''} to get it!`});
 let rhiN=0;
 const gdT=(k,w,lg)=>GD[lg||LG()][(w||st.who)==='b'?'b':'g'][k];
 const gdMap=(i,w,lg)=>{lg=lg||LG();w=(w||st.who)==='b'?'b':'g';if(lg==='en')return `Let's try "${STN.en[i]}" today! Tap the shiny spot!`;
