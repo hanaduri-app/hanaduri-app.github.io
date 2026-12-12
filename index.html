@@ -194,7 +194,11 @@ img.it{width:clamp(38px,calc(11*var(--vw,1vw)),52px);height:clamp(38px,calc(11*v
   .map{grid-template-columns:repeat(4,1fr)}
   .home2{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}
+/* v10.9t 놀이 핵심 움직임은 애니메이션 줄이기여도 보이게: 숫자 낚시 헤엄·낚기 */
+.fishb{animation:swim var(--d) ease-in-out var(--dl) infinite alternate!important}
+.fishb.inw{animation:swimw var(--d) ease-in-out var(--dl) infinite alternate!important}
+.fishb.caught,.fishb.inw.caught{animation:catch 1s ease forwards!important}}
 </style>
 
 <style>
@@ -2607,7 +2611,7 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9s</p>`;
+  <p class="verx">v10.9t</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -3027,11 +3031,13 @@ function fishLay(){const pd=$('#pond');if(!pd)return;const W=pd.clientWidth,H=pd
   if(an&&an.offsetWidth){const al=W-an.offsetWidth-W*0.02;x1=Math.min(x1,al+an.offsetWidth*0.15);}
   const fs=[...pd.querySelectorAll('.fishb')],N=fs.length;if(!N)return;const bw=x1-x0,bh=y1-y0,AR=151/215;
   let fw=Math.min(140,Math.max(84,0.25*VH())),best=null;
-  for(let rows=1;rows<=N;rows++){const cols=Math.ceil(N/rows),cw=bw/cols,ch=bh/rows;const w=Math.min(fw,cw/1.15,ch/AR/1.04);if(!best||w>best.w)best={rows,cols,w};}
-  const {rows,cols}=best;fw=Math.max(40,Math.floor(best.w));const fh=fw*AR,cw=bw/cols,ch=bh/rows;
-  fs.forEach((f,k)=>{const r0=k%rows,c0=Math.floor(k/rows);const a=x0+c0*cw,b=Math.max(a,x0+(c0+1)*cw-fw);
+  for(let rows=1;rows<=N;rows++){const cols=Math.ceil(N/rows),cw=bw/cols,ch=bh/rows;const w=Math.min(fw,cw/1.45,ch/AR/1.04);if(!best||w>best.w)best={rows,cols,w};}
+  /* v10.9t 한 줄의 물고기는 같은 속도로 줄지어 헤엄 → 안 겹치고, 줄 전체 폭을 써서 크게 움직임 */
+  const {rows,cols}=best;fw=Math.max(40,Math.floor(best.w));const fh=fw*AR,ch=bh/rows,gap=fw*0.12;
+  fs.forEach((f,k)=>{const r0=Math.floor(k/cols),j=k%cols,m=Math.min(cols,N-r0*cols);const slack=Math.max(0,bw-m*fw-(m-1)*gap);
+    let a=x0+j*(fw+gap),b=a+slack;if(r0%2){const t=a;a=b;b=t;}
     f.style.setProperty('width',fw+'px','important');f.style.setProperty('top',(y0+r0*ch+(ch-fh)/2)+'px','important');
-    f.style.setProperty('--a',a+'px');f.style.setProperty('--b',b+'px');f.classList.add('inw');
+    f.style.setProperty('--a',a+'px');f.style.setProperty('--b',b+'px');f.style.setProperty('--d',(4.6+r0*1.2)+'s');f.style.setProperty('--dl',(-r0*1.9)+'s');f.classList.add('inw');
     const t=f.querySelector('b');if(t)t.style.setProperty('font-size',Math.round(Math.max(16,Math.min(34,fw*0.24)))+'px','important');});}
 addEventListener('resize',()=>{if($('#pond'))setTimeout(fishLay,60);});
 
