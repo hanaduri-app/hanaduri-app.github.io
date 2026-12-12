@@ -212,6 +212,22 @@ img.it{width:clamp(38px,calc(11*var(--vw,1vw)),52px);height:clamp(38px,calc(11*v
 .arch2.shake{animation:archno .4s}
 @keyframes archno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .road3d.rb .car2{transition:left .35s ease,bottom .75s ease-in,width .75s ease-in}
+
+/* v10.9x 풍선: JS로 움직임 */
+.bal.jsb{animation:none!important}
+.bal.jsb.pop{animation:pop2 .26s ease-out forwards!important}
+.bal.jsb.wig{animation:balwig .5s!important}
+@keyframes balwig{25%{transform:translate(-50%,0) rotate(-10deg)}75%{transform:translate(-50%,0) rotate(10deg)}}
+
+/* v10.9y 과일 담기 */
+.fruitb.fsc{position:absolute;margin:0;z-index:2;border-color:transparent;background:transparent;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.fruitb.fsc:not(.pl) img{transform:scale(1.3)}
+.fruitb.fsc.pl{background:radial-gradient(#fff 56%,#eadfce 58%,#fff 70%);border-color:#E6B97C}
+.forder{position:absolute;top:8px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:4px;background:#FFF6D8;border:3px solid #6B4A2B;border-radius:16px;padding:2px 12px;box-shadow:0 3px 0 #6B4A2B;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(20px,calc(5*var(--vh,1vh)),30px);color:#5a3d22;white-space:nowrap;pointer-events:none}
+.forder img{height:1.25em;width:auto}
+.forder i{font-style:normal;opacity:.55;margin:0 4px}
+.bcnt img{height:1.1em;width:auto;vertical-align:-.2em;margin-right:3px}
+.ftong{position:absolute;z-index:6;background:#fff;border:3px solid #6B4A2B;border-radius:14px;padding:0 10px;font-family:'Jua',sans-serif;font-size:clamp(18px,calc(4.5*var(--vh,1vh)),26px);color:#E8553B;pointer-events:none}
 </style>
 
 <style>
@@ -2051,9 +2067,11 @@ function sayParts(parts,cb){auStop();const tok=AU.tok;let fired=false;
   const step=()=>{if(tok!==AU.tok)return;if(i>=parts.length){if(AU.talk===tok)AU.talk=0;if(done)done();return;}
     const k=i++,t=parts[k][0],w=parts[k][1],f=fs[k];
     const nx=()=>{if(tok!==AU.tok)return;if(i<parts.length)setTimeout(step,250);else step();};
-    if(f)auPlay(f,tok,nx,()=>ttsSay(t,nx,w));else{AU.log.push('tts:'+t);ttsSay(t,nx,w);}};
+    if(f)auPlay(f,tok,nx,()=>auNoTTS()?(AU.log.push('skip:'+t),setTimeout(nx,300)):ttsSay(t,nx,w));else if(auNoTTS()){AU.log.push('skip:'+t);setTimeout(nx,300);}else{AU.log.push('tts:'+t);ttsSay(t,nx,w);}};
   step();}
 function hush(){auStop();}
+/* v10.9y 과일 담기에서는 기계 음성 금지: 음성 파일이 없거나 못 틀면 말은 건너뛰고 글자·효과음만 */
+function auNoTTS(){return (cur&&cur[0]===basketGame)||Date.now()<(AU.ntEnd||0);}
 /* v10.9b 문제 은행: 그 단계 음성 묶음 + 은행을 받아 두면 은행 문제 + 사람 목소리 */
 const auSid=i=>{const m=AU.maps[LG()];return m&&!(m instanceof Promise)?m.set[auW()].s[i]:null;};
 function bankNow(i){const lg=LG(),b=AU.bank[i];return b&&auHas(lg,auSid(i))?b:null;}
@@ -2631,7 +2649,7 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9w</p>`;
+  <p class="verx">v10.9y</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2978,16 +2996,35 @@ function balloonGame(){
     <div class="bar"><div class="dots">${dots}</div></div>
     <div class="sky" id="sky" style="background:url(${IMG3.bg_sky}) center/cover"></div>`;
     wireTop();say(T().balSay(N));const sky=$('#sky');fitG();
-    {const W=sky.clientWidth,Hh=sky.clientHeight,wide=W/Hh>1.4,cl=wide?6:4,rw=12/cl,cw=W/cl,rh=(Hh-34)/rw,bw=Math.min(cw*0.62,rh*0.62/1.2,96);
-     sky.innerHTML=cells.map((c,k)=>{const n=k+1,cx=(c%cl+0.5)*cw+rnd(-6,6),cy=34+Math.floor(c/cl)*rh+rh*0.04;
-      return `<button class="bal" data-n="${n}" style="left:${(cx/W*100).toFixed(2)}%;top:${(cy/Hh*100).toFixed(2)}%;width:${bw}px;font-size:${bw*0.48}px;--c:${cols[(k+off)%6]};animation-delay:${(k*0.37)%2}s">${n}</button>`;}).join('');}
+    {const slots=shuffle(Array.from({length:N},(_,i)=>i));
+     sky.innerHTML=cells.map((c,k)=>{const n=k+1;return `<button class="bal jsb" data-n="${n}" data-s="${slots[k]}" style="--c:${cols[(k+off)%6]}">${n}</button>`;}).join('');
+     balLay(sky);requestAnimationFrame(()=>balLay(sky));setTimeout(()=>balLay(sky),350);}
     app.querySelectorAll('.bal').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;
-      if(n===want){const sr=TFR(sky),br=TFR(b);burst(sky,br.left-sr.left+br.width/2,br.top-sr.top+br.height/2,getComputedStyle(b).getPropertyValue('--c'));
+      if(n===want){b.__stop=1;const sr=TFR(sky),br=TFR(b);burst(sky,br.left-sr.left+br.width/2,br.top-sr.top+br.height/2,getComputedStyle(b).getPropertyValue('--c'));
         b.classList.add('pop');popSnd();setTimeout(()=>say(numSay(n)),120);want++;setTimeout(()=>b.remove(),260);
         if(want>N){const pi=rnd(0,3),p=T().praise[pi];$('#bub').innerHTML=sub(p,L.ko.praise[pi]);meSwap('smile','bounce');setTimeout(()=>say(p),600);confetti(40);tone([523,659,784,1046],0.09);r++;setTimeout(()=>{if($('#sky'))draw()},1800);}
       }else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');tone([330,262],0.12);$('#bub').innerHTML=sub(T().findB(want),L.ko.findB(want));}});}
   draw();
 }
+/* v10.9x 풍선 자리: 크기는 예전 계산 그대로, 줄·칸을 나눠 풍선마다 자기 칸 안에서 좌우·위아래로 따로 움직임 (겹침·밖 없음) */
+function balLay(sky){if(!sky||!sky.isConnected)return;const W=sky.clientWidth,Hh=sky.clientHeight;if(!W||!Hh)return;
+  const bs=[...sky.querySelectorAll('.bal')],N=+sky.dataset.n||bs.length;if(!sky.dataset.n)sky.dataset.n=N;
+  const wide=W/Hh>1.4,cl=wide?6:4,rw=12/cl,bw=Math.min(W/cl*0.62,(Hh-34)/rw*0.62/1.2,96),bh=bw*1.2,need=bh+30;
+  let rows=1,best=-1;for(let R=1;R<=3;R++){const rh=(Hh-38)/R;if(rh<need)break;const m=Math.ceil(N/R),rg=W/m-bw-8;if(rg>best){best=rg;rows=R;}}
+  const rh=(Hh-38)/rows,per=[];for(let r0=0;r0<rows;r0++)per.push(Math.floor(N/rows)+(r0<N%rows?1:0));
+  const fx=sky.__bx||(sky.__bx={b:{},run:0});
+  bs.forEach(el=>{const sl=+el.dataset.s;let r0=0,j=sl;while(j>=per[r0]){j-=per[r0];r0++;}const m=per[r0],cw=W/m;
+    const a=cw*j+4+bw/2,b=Math.max(a,cw*(j+1)-4-bw/2),amp=Math.max(3,Math.min(14,(rh-need)/2));
+    let o=fx.b[el.dataset.n];const fr=o?(o.b>o.a?(o.x-o.a)/(o.b-o.a):.5):Math.random();
+    if(!o)o=fx.b[el.dataset.n]={el,dir:Math.random()<.5?-1:1,per:2.2+Math.random()*2.4,bp:Math.random()*6.28,bs:1.4+Math.random()*1.4};
+    o.a=a;o.b=b;o.x=a+fr*(b-a);o.yc=38+r0*rh+(rh-need)/2;o.amp=Math.max(0,Math.min(amp,(rh-need)/2-1));
+    el.style.width=bw+'px';el.style.fontSize=(bw*0.48)+'px';balPut(o);});
+  if(!fx.run){fx.run=1;fx.last=performance.now();requestAnimationFrame(t=>balTick(sky,t));}}
+function balPut(o){o.el.style.left=o.x+'px';o.el.style.top=(o.yc+o.amp*Math.sin(o.bp))+'px';}
+function balTick(sky,t){if(!sky.isConnected)return;const fx=sky.__bx,dt=Math.min(0.05,Math.max(0,(t-fx.last)/1000));fx.last=t;
+  Object.values(fx.b).forEach(o=>{if(o.el.__stop||!o.el.isConnected)return;const sp=(o.b-o.a)/o.per;o.x+=o.dir*sp*dt;if(o.x<=o.a){o.x=o.a;o.dir=1;}else if(o.x>=o.b){o.x=o.b;o.dir=-1;}o.bp+=dt*o.bs;balPut(o);});
+  requestAnimationFrame(t2=>balTick(sky,t2));}
+addEventListener('resize',()=>{const k=$('#sky');if(k&&k.__bx)setTimeout(()=>balLay($('#sky')),60);});
 function memoryGame(){
   enter(memoryGame);music('game');
   const ROUNDS=[3,4];let r=0;const me=st.who;
@@ -3151,23 +3188,50 @@ function basketGame(){
   enter(basketGame);music('game');let r=0;const R=4,me=st.who;
   const FR=[['q_apple','사과','apples'],['q_straw','딸기','strawberries'],['q_banana','바나나','bananas']];
   function draw(){
-    if(r>=R) return gameEnd(tx('바구니가 가득 찼어!','The basket is full!'));
+    if(r>=R){AU.ntEnd=Date.now()+8000;return gameEnd(tx('바구니가 가득 찼어!','The basket is full!'));}
     const f=FR[(r+rnd(0,2))%3],a=rnd(1,3+r),b=rnd(1,Math.max(1,6-a)),N=a+b;let got=0;
     const ko=`${f[1]} ${a}개랑 ${b}개를 바구니에 담아 줘!`,en=`Put ${a} and ${b} ${f[2]} in the basket!`;
+    /* v10.9y 맞는 과일 N+1~N+2개 + 다른 과일 섞기 */
+    const others=FR.filter(x=>x!==f),pool=[...Array(N+rnd(1,2)).fill(f),...Array(rnd(3,5)).fill(0).map(()=>others[rnd(0,1)])];
+    const fi=x=>`<img src="${IMG3[x[0]]}" alt="">`;
     app.innerHTML=`${topbar(true)}${gHero(tx(ko,en),ko)}${gDots(r,R)}
     <div class="orchard" id="orch" style="background-image:url(${IMG3.bg_home})">
-      <div class="fruits">${Array.from({length:Math.min(10,N+3)},(_,k)=>`<button class="fruitb" data-k="${k}"><img src="${IMG3[f[0]]}" alt=""></button>`).join('')}</div>
-      <div class="basketw" id="bw"><img class="bimg" src="${IMG3.basket}" alt=""><div class="bin" id="bin"></div><span class="bcnt" id="bc">${a} + ${b}</span></div>
+      <div class="forder" id="ford">${fi(f)}<b>× ${a}</b><i>+</i>${fi(f)}<b>× ${b}</b></div>
+      ${shuffle(pool).map((x,k)=>`<button class="fruitb fsc ${k%2?'':'pl'}" data-f="${x[0]}">${fi(x)}</button>`).join('')}
+      <div class="basketw" id="bw"><img class="bimg" src="${IMG3.basket}" alt=""><div class="bin" id="bin"></div><span class="bcnt" id="bc">${fi(f)}<span id="bct">${a} + ${b}</span></span></div>
     </div>`;
-    wireTop();fitG();say(EN()?en:ko);
+    wireTop();fitG();fruitLay();requestAnimationFrame(fruitLay);setTimeout(fruitLay,350);say(EN()?en:ko);
     app.querySelectorAll('.fruitb').forEach(el=>el.onclick=()=>{
       if(got>=N){wig(el);gNo('벌써 다 담았어!','Already full!');return;}
-      got++;el.classList.add('gone');const i=document.createElement('img');i.src=IMG3[f[0]];i.className='inb';$('#bin').appendChild(i);
-      $('#bc').textContent=got<=a?`${got}`:`${a} + ${got-a}`;tone([520+got*50],0.07);say(EN()?String(got):cnt(got,'개'));
+      if(el.dataset.f!==f[0]){fruitBounce(el);gNo('다시 찾아볼까?',"Let's look again!");return;}
+      got++;fruitToss(el);const i=document.createElement('img');i.src=IMG3[f[0]];i.className='inb';$('#bin').appendChild(i);
+      $('#bct').textContent=got<=a?`${got}`:`${a} + ${got-a}`;tone([520+got*50],0.07);say(EN()?String(got):cnt(got,'개'));
       if(got===N){gWin();r++;setTimeout(()=>{if($('#orch'))draw()},1800);}});
   }
   draw();
 }
+/* v10.9y 과일 자리: 바구니 왼쪽 빈 곳을 칸으로 나눠 칸마다 하나씩(조금씩 비틀어) → 겹침·밖 없음. 크기는 예전 그대로 */
+function fruitLay(){const o=$('#orch');if(!o)return;const W=o.clientWidth,H=o.clientHeight;if(!W||!H)return;
+  const bw=$('#bw'),od=$('#ford'),fs=[...o.querySelectorAll('.fruitb.fsc')];if(!fs.length)return;
+  const sz=fs[0].offsetWidth||Math.max(46,Math.min(70,0.11*VH())),x0=8,x1=Math.max(x0+sz*3,(bw?bw.offsetLeft:W*0.7)-10),y0=(od?od.offsetTop+od.offsetHeight:40)+6,y1=H-6;
+  if(od)od.style.left=((x0+x1)/2)+'px';
+  const n=fs.length;let best=null;for(let c=1;c<=n;c++){const rws=Math.ceil(n/c),cw=(x1-x0)/c,ch=(y1-y0)/rws;if(cw<sz+6||ch<sz+6)continue;const sl=Math.min(cw-sz,ch-sz);if(!best||sl>best.sl||(sl===best.sl&&c>best.c))best={c,rws,cw,ch,sl};}
+  if(!best){const c=Math.max(1,Math.floor((x1-x0)/(sz+6))),rws=Math.ceil(n/c);best={c,rws,cw:(x1-x0)/c,ch:(y1-y0)/rws};}
+  const cells=o.__cells&&o.__cells.length===best.c*best.rws?o.__cells:(o.__cells=shuffle(Array.from({length:best.c*best.rws},(_,i)=>[i,Math.random(),Math.random()])));
+  fs.forEach((el,k)=>{const [ci,jx,jy]=cells[k],cx=ci%best.c,cy=Math.floor(ci/best.c);
+    el.style.left=(x0+cx*best.cw+Math.max(0,best.cw-sz)*jx)+'px';el.style.top=(y0+cy*best.ch+Math.max(0,best.ch-sz)*jy)+'px';});}
+addEventListener('resize',()=>{if($('#orch'))setTimeout(fruitLay,60);});
+/* 담기: 바구니로 날아가 들어감 / 다른 과일: 바구니에 닿았다가 "통!" 튕겨 나와 제자리 (Web Animations라 애니메이션 줄이기와 상관없음) */
+function fruitVec(el){const o=$('#orch'),b=$('#bw');const tx=b.offsetLeft+b.offsetWidth*0.5-(el.offsetLeft+el.offsetWidth/2),ty=b.offsetTop+b.offsetHeight*0.35-(el.offsetTop+el.offsetHeight/2);return [tx,ty];}
+function fruitToss(el){el.style.pointerEvents='none';const [x,y]=fruitVec(el);
+  try{el.animate([{transform:'none',opacity:1},{transform:`translate(${x*0.5}px,${y*0.5-60}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'});}catch(e){}
+  setTimeout(()=>{el.classList.add('gone');},450);}
+function fruitBounce(el){if(el.__b)return;el.__b=1;const [x,y]=fruitVec(el),o=$('#orch');
+  try{el.animate([{transform:'none'},{transform:`translate(${x*0.85}px,${y*0.85-50}px) scale(.7)`,offset:.45},{transform:`translate(${x*0.8}px,${y*0.8}px) scale(.7) rotate(-20deg)`,offset:.55},{transform:`translate(${x*0.4}px,${y*0.4-70}px) scale(.9) rotate(-200deg)`,offset:.8},{transform:'none'}],{duration:1000,easing:'ease-in-out'});}catch(e){}
+  setTimeout(()=>{if(!o.isConnected)return;const t=document.createElement('div');t.className='ftong';t.textContent=EN()?'Boing!':'통!';const b=$('#bw');t.style.left=(b.offsetLeft+b.offsetWidth*0.25)+'px';t.style.top=(b.offsetTop+4)+'px';o.appendChild(t);
+    try{t.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.3},{transform:'scale(1)',opacity:1,offset:.7},{transform:'translateY(-14px)',opacity:0}],{duration:900,fill:'forwards'});}catch(e){}
+    setTimeout(()=>t.remove(),950);},430);
+  setTimeout(()=>{el.__b=0;},1000);}
 
 /* number train */
 function trainGame(){
