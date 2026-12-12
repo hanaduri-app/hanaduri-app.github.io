@@ -1411,6 +1411,8 @@ html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolli
 .gembox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 /* v10.3 부모님 화면 버전 */
 .verx{text-align:center;font-size:12px;color:#9B8466;margin:10px 0 0}
+/* v10.9p 부모님 화면 맨 아래 개인정보처리방침·이용약관 링크 */
+.legal{text-align:center;margin:14px 0 0;font-size:14px;line-height:1.6}.legal a{color:#8A5A2B;text-decoration:underline;padding:4px 6px;display:inline-block}
 /* v10.3 방: 방 그림이 화면 높이를 꽉 채우게 (오른쪽 칸이 남는 폭을 가짐) */
 @media (orientation:landscape) and (max-height:470px){
  .rsplit{grid-template-columns:minmax(0,calc((100*var(--vh,1vh) - 70px)*16/9)) minmax(210px,1fr)!important}
@@ -2572,7 +2574,8 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9o</p>`;
+  <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
+  <p class="verx">v10.9p</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
