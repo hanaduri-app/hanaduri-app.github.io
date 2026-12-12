@@ -199,6 +199,19 @@ img.it{width:clamp(38px,calc(11*var(--vw,1vw)),52px);height:clamp(38px,calc(11*v
 .fishb{animation:swim var(--d) ease-in-out var(--dl) infinite alternate!important}
 .fishb.inw{animation:swimw var(--d) ease-in-out var(--dl) infinite alternate!important}
 .fishb.caught,.fishb.inw.caught{animation:catch 1s ease forwards!important}}
+
+/* v10.9w 숫자 자동차: 도로 안 숫자 아치 */
+.road3d.rb,.road3d.rb .trip{background-position:50% 72%}
+.arch2{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arch2 i{position:absolute;left:0;right:0;bottom:0;top:calc(var(--bd)*.45);border:var(--bw) solid var(--ac);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0) 60%)}
+.arch2 b{position:absolute;left:50%;top:0;transform:translateX(-50%);width:var(--bd);height:var(--bd);line-height:var(--bd);border-radius:50%;background:var(--sun);color:var(--ink2);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-family:"Baloo 2","Jua",sans-serif;font-weight:700;font-size:calc(var(--bd)*.62);text-align:center;box-sizing:border-box}
+.arch2.aok b{background:var(--grass);color:#fff}
+.arch2.aok i{border-color:var(--grass)}
+.road3d.arrive .arch2{animation:archin .5s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes archin{from{transform:translateY(-160px);opacity:0}}
+.arch2.shake{animation:archno .4s}
+@keyframes archno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.road3d.rb .car2{transition:left .35s ease,bottom .75s ease-in,width .75s ease-in}
 </style>
 
 <style>
@@ -2618,7 +2631,7 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9v</p>`;
+  <p class="verx">v10.9w</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2897,9 +2910,30 @@ function burst(host,x,y,col){
 const meSwap=(pose,cls)=>{const m=$('#meav');if(m)m.outerHTML=avatar(st.who,pose,90,cls||'',1).replace('class="av','id="meav" class="av');};
 const REARCAR='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><ellipse cx="100" cy="142" rx="88" ry="7" fill="rgba(0,0,0,.25)"/><rect x="18" y="104" width="34" height="38" rx="9" fill="#2b2b33"/><rect x="148" y="104" width="34" height="38" rx="9" fill="#2b2b33"/><path d="M48 30 Q52 12 72 10 H128 Q148 12 152 30 L162 66 H38 Z" fill="#E53935" stroke="#6B2020" stroke-width="4"/><path d="M58 30 Q61 20 74 19 H126 Q139 20 142 30 L149 60 H51 Z" fill="#8FD3FF" stroke="#6B2020" stroke-width="3"/><path d="M64 26 L80 22 L72 54 L58 56 Z" fill="#fff" opacity=".45"/><rect x="14" y="62" width="172" height="58" rx="18" fill="#E53935" stroke="#6B2020" stroke-width="4"/><rect x="88" y="62" width="9" height="58" fill="#fff"/><rect x="103" y="62" width="9" height="58" fill="#fff"/><rect x="24" y="74" width="34" height="16" rx="6" fill="#FFD34A" stroke="#6B2020" stroke-width="3"/><rect x="142" y="74" width="34" height="16" rx="6" fill="#FFD34A" stroke="#6B2020" stroke-width="3"/><rect x="74" y="96" width="52" height="16" rx="4" fill="#fff" stroke="#6B2020" stroke-width="3"/><rect x="14" y="108" width="172" height="10" rx="5" fill="#B71C1C"/></svg>`);
 const SCENES=[{ko:'마을',en:'Town',r:'road0'},{ko:'숲',en:'Forest',r:'road1'},{ko:'바닷가',en:'Beach',r:'road2'},{ko:'농장',en:'Farm',r:'road3'},{ko:'눈 나라',en:'Snowland',r:'road4'}];
+/* v10.9w 도로 그림(1279×720)의 줄별 도로 왼쪽·오른쪽 끝(그림 %), tools\v109 재서 만듦 */
+const ROADG={"road0":[[56,44.6,48.9],[60,41.8,56],[64,40,61.1],[68,35.1,63],[72,31.6,68.5],[76,28.9,70.3],[80,24.6,75.5],[84,21.5,78.1],[88,18.9,80.5],[92,17.2,85],[96,12.2,87.2],[100,9.2,84.8]],"road1":[[52,40.7,59.5],[56,36.3,61],[60,34.7,64.1],[64,33.5,67.2],[68,34,69.4],[72,34,71.9],[76,30.9,72.9],[80,28.9,74.9],[84,25.9,75.7],[88,23.6,77.5],[92,21.2,79.4],[96,19.2,80.8],[100,17.3,82.5]],"road2":[[52,49.5,59.3],[56,46.6,61.8],[60,45.5,64.3],[64,40.9,67.6],[68,38.8,70.8],[72,35.1,74.8],[76,33.5,77.2],[80,29.5,81.2],[84,26.9,84.4],[88,23.1,87.6],[92,20.6,89.8],[96,19.5,93.5],[100,14.3,95.2]],"road3":[[52,49.7,61.6],[56,44,61.6],[60,44,63.1],[64,44,68.4],[68,41.7,69.5],[72,38.8,71.4],[76,35.8,71.8],[80,30.5,72.2],[84,26.2,72.8],[88,23.5,71.8],[92,18.5,76.9],[96,17.3,78.6],[100,17.4,80.1]],"road4":[[52,45.7,55.4],[56,48.9,59.2],[60,49.3,65.5],[64,47.9,68.1],[68,45.3,69.2],[72,43.1,70.1],[76,39.4,71.1],[80,36.2,73.1],[84,34.3,75.6],[88,31.3,77.4],[92,28.9,79.5],[96,27.3,84.4],[100,23.4,86.5]]};
+const ROADBY=0.72; /* 배경 세로 위치(아래쪽 도로가 더 보이게) */
+function roadAt(k,y){const t=ROADG[k]||ROADG.road0;if(y<=t[0][0])return [t[0][1],t[0][2]];for(let n=1;n<t.length;n++)if(y<=t[n][0]){const a=t[n-1],b=t[n],f=(y-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}const z=t[t.length-1];return [z[1],z[2]];}
 function carGame(){
   enter(carGame);music('game');
   const R={round:0,max:5,busy:false,sc:rnd(0,SCENES.length-1),lane:1};const me=st.who;
+  const ACOL=['#FF7EB0','#4FB3EE','#9B6BD6'];
+  /* 도로 칸 계산: 상자 좌표 ↔ 그림 좌표 */
+  function G(road,k){const W=road.clientWidth,H=road.clientHeight,sc=Math.max(W/1279,H/720),dw=1279*sc,dh=720*sc,ox=(W-dw)/2,oy=(H-dh)*ROADBY;
+    const iy=by=>(by-oy)/dh*100,bx=x=>ox+x/100*dw;const span=by=>{const [l,r]=roadAt(k,iy(by));return [bx(l),bx(r)];};
+    const cw0=Math.min(110,Math.max(56,0.17*VH()));const cb=H*0.97; /* 차 바닥(상자 y) */
+    let base=H*0.78,aw=0,best=null;for(let f=0.74;f<=0.9;f+=0.02){const [l,r]=span(H*f),m=(r-l)*0.03,w=(r-l-2*m)/3;if(!best||w>best.w){best={f,w};}if(w>=78){best={f,w};break;}}
+    base=H*best.f;const [al,ar]=span(base),am=(ar-al)*0.03;aw=(ar-al-2*am)/3;
+    const ah=Math.min(base-H*0.20,aw*1.15),bd=Math.max(40,Math.min(64,aw*0.55));
+    const [cl,cr]=span(cb),cw=Math.min(cw0,(cr-cl)/3*0.8);
+    const lane=i=>{const x=cl+(cr-cl)*(0.24+i*0.26);return Math.min(cr-cw*0.55,Math.max(cl+cw*0.55,x));};
+    const arch=i=>al+am+aw*(i+0.5);
+    return {W,H,base,aw,ah,bd,al,am,cw,cb,lane,arch,cwA:Math.min(cw*(ar-al)/(cr-cl),aw*0.62)};}
+  function carAt(car,x,bottom,w,z){car.style.setProperty('left',x+'px','important');car.style.setProperty('bottom',bottom+'px','important');car.style.setProperty('width',w+'px','important');if(z!=null)car.style.zIndex=z;}
+  function lay(){const road=$('#road'),car=$('#car');if(!road||!car||!road.clientWidth)return;const S=SCENES[(R.sc+R.round)%SCENES.length],g=G(road,S.r);
+    app.querySelectorAll('.arch2').forEach((a,i)=>{const x=g.arch(i);a.style.left=(x-g.aw/2)+'px';a.style.width=g.aw+'px';a.style.top=(g.base-g.ah-g.bd*0.45)+'px';a.style.height=(g.ah+g.bd*0.45)+'px';
+      a.style.setProperty('--bw',Math.max(6,g.aw*0.1)+'px');a.style.setProperty('--bd',g.bd+'px');});
+    if(!R.busy)carAt(car,g.lane(R.lane),g.H-g.cb,g.cw,3);}
   function draw(arrive){
     if(R.round>=R.max) return gameEnd(EN()?'We arrived home! Great driving!':'집에 도착! 운전 최고야!');
     const S=SCENES[(R.sc+R.round)%SCENES.length];const tgt=rnd(1,10);const opts=choices(tgt,1,10,4);R.tgt=tgt;R.opts=opts;R.busy=false;
@@ -2907,26 +2941,31 @@ function carGame(){
     app.innerHTML=`${topbar(true)}
     <div class="hero">${avatar(me,'think',90,'',1).replace('class="av','id="meav" class="av')}<div class="bubble" id="bub">${sub(T().carSay(tgt),L.ko.carSay(tgt))}</div></div>
     <div class="bar"><div class="dots">${dots}</div><button class="iconbtn" id="rep" aria-label="replay">🔁</button></div>
-    <div class="road3d ${arrive?'arrive':''}" id="road" style="background-image:url(${IMG3[S.r]})">
+    <div class="road3d rb ${arrive?'arrive':''}" id="road" style="background-image:url(${IMG3[S.r]})">
       <span class="scene-chip">📍 ${EN()?S.en:S.ko}</span>
-      ${opts.map((o,i)=>`<button class="sign2" data-i="${i}" style="left:${20+i*30}%"><b>${o}</b></button>`).join('')}
-      <div class="car2" id="car" style="left:${20+R.lane*30}%">${img('rearcar','')}</div>
+      ${opts.map((o,i)=>`<button class="arch2" data-i="${i}" style="--ac:${ACOL[i]}"><i></i><b>${o}</b></button>`).join('')}
+      <div class="car2" id="car">${img('rearcar','')}</div>
     </div>`;
-    wireTop();fitG();say(T().carSay(tgt));on('rep',()=>say(T().carSay(tgt)));
-    app.querySelectorAll('.sign2').forEach(b=>b.onclick=()=>drive(+b.dataset.i,b));}
+    wireTop();fitG();$('#road').addEventListener('relay',lay);lay();requestAnimationFrame(lay);setTimeout(lay,350);say(T().carSay(tgt));on('rep',()=>say(T().carSay(tgt)));
+    app.querySelectorAll('.arch2').forEach(b=>b.onclick=()=>drive(+b.dataset.i,b));}
   function drive(i,btn){
-    if(R.busy)return;R.busy=true;const car=$('#car'),road=$('#road');tone([392,440],0.08);car.style.left=(20+i*30)+'%';
-    setTimeout(()=>car.classList.add('go'),350);
+    if(R.busy)return;R.busy=true;const car=$('#car'),road=$('#road');tone([392,440],0.08);
+    const S=SCENES[(R.sc+R.round)%SCENES.length],g=G(road,S.r);
+    carAt(car,g.lane(i),g.H-g.cb,g.cw,3);
+    setTimeout(()=>{if(!$('#road'))return;carAt(car,g.arch(i),g.H-g.base,g.cwA,3);},350);
     setTimeout(()=>{if(!$('#road'))return;
-      if(R.opts[i]===R.tgt){btn.classList.add('ok');const pi=rnd(0,3),p=T().praise[pi];$('#bub').innerHTML=sub(p,L.ko.praise[pi]);meSwap('smile','bounce');say(p);tone([523,659,784,1046],0.09);confetti(24);R.lane=i;R.round++;
-        setTimeout(()=>{if(!$('#road'))return;const nx=SCENES[(R.sc+R.round)%SCENES.length];road.classList.add('drive');car.classList.remove('go');car.classList.add('cruise');vroom();
+      if(R.opts[i]===R.tgt){btn.classList.add('aok');const pi=rnd(0,3),p=T().praise[pi];$('#bub').innerHTML=sub(p,L.ko.praise[pi]);meSwap('smile','bounce');say(p);tone([523,659,784,1046],0.09);confetti(24);R.lane=i;R.round++;
+        setTimeout(()=>{if(!$('#road'))return;carAt(car,g.arch(i),g.H-g.base+g.ah*0.35,g.cwA*0.8,1);},300);
+        setTimeout(()=>{if(!$('#road'))return;const nx=SCENES[(R.sc+R.round)%SCENES.length];road.classList.add('drive');car.classList.add('cruise');vroom();
+          const g2=G(road,nx.r);carAt(car,g2.lane(i),g2.H*0.2,g2.cw,6);
           const t=document.createElement('div');t.className='trip';t.style.backgroundImage=`url(${IMG3[nx.r]})`;road.appendChild(t);
           if(R.round<R.max){const m=document.createElement('div');m.className='go-msg';m.innerHTML=EN()?`Vroom! To the ${nx.en}~`:`부릉부릉! ${nx.ko}${(()=>{const c=nx.ko.charCodeAt(nx.ko.length-1)-0xAC00,f=c%28;return f&&f!==8?'으로':'로';})()} 출발~`;road.appendChild(m);}
           setTimeout(()=>{if($('#road'))draw(true)},1500);},900);
       }else{btn.classList.add('shake');$('#bub').innerHTML=sub(T().carNo,L.ko.carNo);say(T().carNo);tone([330,262],0.14);meSwap('wow');
-        setTimeout(()=>{if(!$('#road'))return;car.classList.remove('go');car.style.left=(20+R.lane*30)+'%';btn.classList.remove('shake');R.busy=false;meSwap('think');},700);}},1150);}
+        setTimeout(()=>{if(!$('#road'))return;carAt(car,g.lane(R.lane),g.H-g.cb,g.cw,3);btn.classList.remove('shake');R.busy=false;meSwap('think');},700);}},1150);}
   draw(false);
 }
+addEventListener('resize',()=>{const r=$('#road');if(r&&r.classList.contains('rb'))setTimeout(()=>{const a=$('#road');if(a)a.dispatchEvent(new Event('relay'));},60);});
 function balloonGame(){
   enter(balloonGame);music('game');
   const ROUNDS=[5,7,9];let r=0;const me=st.who;const cols=['#FF6A4D','#4FB3EE','#FFC83D','#45A84A','#FF7EB0','#9B6BD6'];
