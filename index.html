@@ -1505,6 +1505,11 @@ html.sq .rsplit{grid-template-columns:minmax(0,1fr) clamp(160px,calc(22*var(--vw
 .tray.pick>*{min-width:0;max-width:100%}
 .tray.pick .pchips{position:relative;justify-content:flex-start!important;scroll-behavior:auto}
 .tray.pick .tray-items{width:100%;justify-self:stretch;margin:0 auto}
+/* v10.9o 옛 .pick(캐릭터 고르기 카드) 규칙 justify-content:flex-end가 방 패널(tray pick)에도 걸려 내용이 적으면 오른쪽으로 붙던 것 → 패널 폭 전체 한 칸 */
+.tray.pick{justify-content:stretch!important;justify-items:stretch!important;grid-template-columns:minmax(0,1fr)!important}
+.tray.pick>*{width:100%;box-sizing:border-box}
+.tray.pick .tray-h{justify-content:center;text-align:center}
+.tray.pick .tray-tip,.tray.pick .tray-next{text-align:center}
 /* v10.9m 안내 창·카드 글자는 단어 단위로만 줄바꿈, 프리미엄 안내 🎁·💎 줄은 둘째 줄부터 글자 시작에 맞춤 */
 .modal,.mov,.card,.gate,.toast,.pinfo{word-break:keep-all;overflow-wrap:break-word}
 .pinfo p.pli{display:flex!important;align-items:flex-start;gap:.35em;text-align:left}
@@ -2395,7 +2400,7 @@ function trayHTML(who){const R=roomOf(who),pend=pendingOf(who).filter(i=>i!==CF&
     <div class="tray-h">${head}${more?` <small>${sub(T().morePend(more),L.ko.morePend(more))}</small>`:''}</div>
     <div class="tray-items four">${items}</div>
     <div class="tray-tip">👆 ${B('tapPick')}</div>${nx?`<div class="tray-next">${nx}</div>`:''}</div>`;}
-function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;const c0=$('.pchips'),sl=c0?c0.scrollLeft:0;rr.innerHTML=trayHTML(who);const c1=$('.pchips');if(c1)c1.scrollLeft=sl;wireTray(who);fitRoom();}
+function trayRefresh(who){pvClear(1);const rr=$('.rsplit .rr');if(!rr)return;const z0=+rr.style.zoom||1,c0=$('.pchips'),sl=c0?c0.scrollLeft:0;rr.innerHTML=trayHTML(who);const c1=$('.pchips');if(c1)c1.scrollLeft=sl;wireTray(who);fitRoom();if(z0<(+rr.style.zoom||1))rr.style.zoom=z0;/* v10.9o 탭·가구 눌러도 패널 크기가 들쭉날쭉하지 않게 줄어든 비율 유지 */}
 /* v10.7 방: 오른쪽 패널이 길어도 아래 버튼(선물함·방 가기)이 화면 안에 들어오게 패널을 줄인다 */
 function fitRoom(){const rr=$('.rsplit .rr'),bt=$('.rsplit .rbtns');if(!rr||!bt)return;rr.style.zoom='';let z=1,g=0;
   {const w=$('.rsplit');w.style.minHeight='';if(SQ())w.style.minHeight=Math.max(0,VH()-TFR(w).top-8)+'px';}
@@ -2567,7 +2572,7 @@ function parentPage(){
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="row"><button class="btn" id="opn">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
-  <p class="verx">v10.9n</p>`;
+  <p class="verx">v10.9o</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
