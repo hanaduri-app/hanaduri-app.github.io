@@ -1802,7 +1802,7 @@ const PROPN={b:{ko:['미니카','프로펠러 비행기','장난감 기차','보
  g:{ko:['곰인형','리본 머리핀','하트 목걸이','토끼 인형','크로스백','꽃 머리띠','고양이 인형','오르골','유니콘 인형','요술봉','판다 인형','진주 팔찌','강아지 인형','공주 인형','공주 티아라'],en:['Teddy bear','Ribbon hairpin','Heart necklace','Bunny doll','Shoulder bag','Flower headband','Kitty doll','Music box','Unicorn doll','Magic wand','Panda doll','Pearl bracelet','Puppy doll','Princess doll','Princess tiara']}};
 const PREMN={b:{ko:['크리스탈 드래곤','영웅 로봇','몬스터 트럭','특수 구조 헬기','황금 해적선'],en:['Crystal dragon','Hero robot','Monster truck','Rescue helicopter','Golden pirate ship']},g:{ko:['무지개 날개 페가수스','요정 여왕 인형','공주 그랜드 피아노','보석 화장놀이 가방','크리스탈 공주 성'],en:['Rainbow pegasus','Fairy queen doll','Princess grand piano','Jewel makeup bag','Crystal castle']}};
 const SNACK={img:['snack0','snack1','snack2','snack3','snack4','snack5','q_straw','q_banana','q_donut','sn0','sn1','sn2','sn3','sn4','sn5','sn6','sn7','sn8','sn9','sn10','sn11','fr0','fr2','fr3'],ko:['사과','빵','우유','쿠키','아이스크림','케이크','딸기','바나나','도넛','사탕','막대사탕','곰 젤리','초콜릿','주스','푸딩','마카롱','컵케이크','와플','붕어빵','팝콘','솜사탕','포도','수박','복숭아'],en:['Apple','Bread','Milk','Cookie','Ice cream','Cake','Strawberry','Banana','Donut','Candy','Lollipop','Gummy bear','Chocolate','Juice','Pudding','Macaron','Cupcake','Waffle','Fish bread','Popcorn','Cotton candy','Grapes','Watermelon','Peach'],cost:[1,2,3,3,4,5,1,2,3,1,2,2,2,3,3,3,4,4,3,3,4,2,3,2]};
-const GAMES={ko:['풍선 터뜨리기','짝 맞추기','숫자 낚시','징검다리','숫자 자동차','과일 바구니','기차 빈 칸','케이크 만들기'],en:['Balloon pop','Match cards','Number fishing','Stepping stones','Number car','Fruit basket','Number train','Make a cake'],need:[-1,-1,0,0,1,1,2,3],ready:[1,1,1,1,1,1,1,1]};
+const GAMES={ko:['풍선 터뜨리기','짝 맞추기','숫자 낚시','징검다리','숫자 자동차','과일 바구니','기차 빈 칸','케이크 만들기'],en:['Balloon pop','Match cards','Number fishing','Stepping stones','Number car','Fruit basket','Number train','Make a cake'],need:[-1,2,-1,1,0,1,0,2],ready:[1,1,1,1,1,1,1,1],ord:[0,2,6,4,3,5,1,7]};
 /* daily missions */
 const MS={pass:{i:'🏁',ko:n=>`단계 ${n}번 통과하기`,en:n=>`Pass ${n} stages`,n:2},perfect:{i:'⭐',ko:()=>'별 3개 받기',en:()=>'Get 3 stars on a stage',n:1},star:{i:'✨',ko:n=>`첫 번에 ${n}문제 맞히기`,en:n=>`Get ${n} right on the first try`,n:6},
  game:{i:'🎡',ko:()=>'놀이공원에서 놀기',en:()=>'Play a game in the park',n:1},snack:{i:'🍪',ko:()=>'간식 먹기',en:()=>'Eat a snack',n:1},room:{i:'🛋️',ko:()=>'방에 가구 놓기',en:()=>'Put furniture in the room',n:1},hold:{i:'🧸',ko:()=>'장식장에서 장난감 골라 들기',en:()=>'Pick a toy from the cabinet',n:1}};
@@ -2671,7 +2671,8 @@ function gate(ok){
     m.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{typed+=b.dataset.n;tone([600],0.05);if(typed.length===4){if(typed===digits.join('')){m.remove();ok();}else{typed='';draw();}}else draw();});};
   draw();document.body.appendChild(m);
 }
-function premInfo(){return `<div class="pinfo"><h3>👑 ${T().premT}</h3>${T().premP.map(x=>{const m=x.match(/^(\S+)\s+([\s\S]*)$/);return m&&!/[가-힣A-Za-z0-9]/.test(m[1])?`<p class="pli"><span class="pe">${m[1]}</span><span>${m[2]}</span></p>`:`<p>${x}</p>`;}).join('')}
+const PNB=[/방 꾸미기 가구와/g,/한 번 결제하면/g,/풀 때마다/g,/solving problems\./g,/no extra payment\./g,/the app\./g];
+function premInfo(){return `<div class="pinfo"><h3>👑 ${T().premT}</h3>${T().premP.map(x=>{x=PNB.reduce((a,r)=>a.replace(r,m=>m.replace(/ /g,'\u00a0')),x);const m=x.match(/^(\S+)\s+([\s\S]*)$/);return m&&!/[가-힣A-Za-z0-9]/.test(m[1])?`<p class="pli"><span class="pe">${m[1]}</span><span>${m[2]}</span></p>`:`<p>${x}</p>`;}).join('')}
   ${st.prem?`<p class="pdone">✅ ${EN()?'Premium is unlocked.':'프리미엄이 열려 있습니다.'}</p>`:`<p class="ptest psoon">${EN()?'👑 Premium opens soon! For now, enjoy all games and practice problems for free.':'👑 프리미엄은 곧 열려요! 지금은 모든 게임과 문제 풀이를 무료로 즐겨 주세요.'}</p>`}
 </div>`;}
 function wirePrem(host,after){const t=host.querySelector('#ptry');if(t)t.onclick=()=>{tone([523,659,784]);premUnlock();};const r=host.querySelector('#pre');if(r)r.onclick=()=>{st.prem=0;if(st.hold.b&&isP(st.hold.b))st.hold.b=null;if(st.hold.g&&isP(st.hold.g))st.hold.g=null;save();tone([440]);after&&after();};}
@@ -2703,7 +2704,7 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn" style="display:none">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9ab</p>`;
+  <p class="verx">v10.9ac</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2762,7 +2763,7 @@ function park(){
   const fns=[balloonGame,memoryGame,fishGame,stoneGame,carGame,basketGame,trainGame,cakeGame];
   app.innerHTML=`${topbar(true)}
   <div class="parkv" style="background-image:url(${IMG3.bg_park})"><div class="sbub">${sub(gdT('park_hi')+(PREVIEW_FREE?'':' '+gdT('park_c')),gdT('park_hi',null,'ko')+(PREVIEW_FREE?'':' '+gdT('park_c',null,'ko')))}</div></div>
-  <div class="gtiles">${GAMES.ko.map((x,k)=>{const need=GAMES.need[k],open=PREVIEW_FREE||need<0||st.allOpen||vilDone(need),ready=GAMES.ready[k];
+  <div class="gtiles">${GAMES.ord.map(k=>{const need=GAMES.need[k],open=PREVIEW_FREE||need<0||st.allOpen||vilDone(need),ready=GAMES.ready[k];
     return `<button class="gt ${open&&ready?'':'dim'}" data-k="${k}">${img('gicon'+k,'gimg')}<b>${GAMES[LG()][k]}</b><small>${!open?'🔒 '+T().lockV(need).replace(VN.ko[need],VN[LG()][need]):!ready?T().soon:PREVIEW_FREE?(EN()?'Free (preview)':'맛보기 무료'):`${img('coupon','cic')} 1`}</small></button>`;}).join('')}</div>`;
   wireTop();
   {const me=st.who||'g',pv=app.querySelector('.parkv');setTimeout(()=>{if(!pv||!document.body.contains(pv))return;sayParts([[gdT('park_hi'),me],...(PREVIEW_FREE?[]:[[gdT('park_c'),me]])]);},300);}
@@ -3081,7 +3082,7 @@ function balTick(sky,t){if(!sky.isConnected)return;const fx=sky.__bx,dt=Math.min
 addEventListener('resize',()=>{const k=$('#sky');if(k&&k.__bx)setTimeout(()=>balLay($('#sky')),60);});
 function memoryGame(){
   enter(memoryGame);music('game');
-  const ROUNDS=[3,4];let r=0;const me=st.who;
+  const ROUNDS=[3,4];let r=0;const me=st.who,MW=me==='b'?'b':'g',MPR={g:[0,1,3,4,6,7,8,10,11],b:[1,2,3,4,5,6,7,8,10,11,13,14]}[MW];
   function draw(){
     if(r>=ROUNDS.length) return gameEnd();
     const P=ROUNDS[r];const nums=shuffle(Array.from({length:6},(_,i)=>i+1)).slice(0,P);
@@ -3094,7 +3095,7 @@ function memoryGame(){
     wireTop();say(T().memSay);let open=[],lock=false,found=0;
     app.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('up'))return;b.classList.add('up');tone([660],0.06);open.push(b);if(open.length<2)return;
       const [a,c]=open.map(x=>cards[+x.dataset.k]);
-      if(a.n===c.n&&a.t!==c.t){open.forEach(x=>x.classList.add('match'));open=[];found++;tone([784,988],0.08);say(EN()?String(a.n):cnt(a.n,'개'));
+      if(a.n===c.n&&a.t!==c.t){open.forEach(x=>x.classList.add('match'));open=[];found++;tone([784,988],0.08);if(found<P){const ix=MPR[bagPick('mp'+MW,MPR.length)],pt=LN.praise[MW][LG()][ix];$('#bub').innerHTML=sub(pt,LN.praise[MW].ko[ix]);say(pt,null,me);}
         if(found===P){const pi=rnd(0,3),p=T().praise[pi];$('#bub').innerHTML=sub(p,L.ko.praise[pi]);meSwap('smile','bounce');confetti(40);setTimeout(()=>say(p),500);r++;setTimeout(()=>{if($('.mgrid'))draw()},1800);}
       }else{lock=true;meSwap('wow');setTimeout(()=>{open.forEach(x=>x.classList.remove('up'));open=[];lock=false;meSwap('think');},900);}});}
   draw();
