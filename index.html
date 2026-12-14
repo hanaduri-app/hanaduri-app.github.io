@@ -1868,8 +1868,29 @@ try{const o=JSON.parse(localStorage.getItem('hanaduri7')||'null'); if(o) st=Obje
 ['cleared','toys','passN','rooms','rv','hold'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 ['props','shiny'].forEach(k=>{if(!st[k]||!st[k].b)st[k]={b:{},g:{}}});
 if(!L[st.lang])st.lang='ko';
+/* v10.9ae 캐릭터 완전 분리: 캐릭터마다 따로 가는 값은 st.c.g / st.c.b 칸에. 앱 안에서는 지금처럼 st.cleared 등을 쓰고,
+   저장할 때마다 지금 캐릭터 칸에 반영, 캐릭터를 바꿀 때만 칸에 넣고 뺌. props·rooms·shiny·up·pup·hold는 원래 g/b로 나뉘어 그대로 */
+const PER=['cleared','passN','pos','stars','spent','coupons','cday','cgot','gems','bigGem','toys','rv','certHang','certOrd','frameSeen','ms','since','snackAt','bday','bdayDone','prem','s3d','s3n','gemTrial','gemTrial2','gemTrial4'];
+const PERDEF=()=>({cleared:{},passN:{},pos:0,stars:0,spent:0,coupons:3,cday:'',cgot:0,since:0,snackAt:Date.now(),toys:{},rv:{},bday:null,bdayDone:0});
+const PERK=['props','rooms','shiny','up','pup','hold'];
+function slotOut(){const w=st.who;if((w!=='g'&&w!=='b')||!st.c)return;const c=st.c[w]={};PER.forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});}
+function slotIn(w){const c=(st.c&&st.c[w])||PERDEF(),d=PERDEF();PER.forEach(k=>{st[k]=k in c?c[k]:k in d?d[k]:undefined;if(st[k]===undefined)delete st[k];});
+  ['cleared','toys','passN','rv'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});if(!st.snackAt)st.snackAt=Date.now();}
+function slotClear(w){['props','shiny'].forEach(k=>{st[k]=st[k]||{b:{},g:{}};st[k][w]={};});if(st.rooms)delete st.rooms[w];['up','pup'].forEach(k=>{if(st[k]&&st[k][w])st[k][w]={};});if(st.hold)st.hold[w]=null;}
+let splitNew=false;
+if(!st.c||typeof st.c!=='object'||!st.c.g||!st.c.b){splitNew=true;
+  const had=(()=>{try{return localStorage.getItem('hanaduri7');}catch(e){return null;}})();
+  if(had&&!st.preSplit){try{st.preSplit=JSON.parse(had);}catch(e){}}
+  const w=st.who;st.c={g:PERDEF(),b:PERDEF()};
+  if(had&&(w==='g'||w==='b')){const o=w==='g'?'b':'g';st.c[w]={};PER.forEach(k=>{if(st[k]!==undefined)st.c[w][k]=st[k];});slotClear(o);}
+  else if(had){slotClear('g');slotClear('b');}
+}
+if(st.who==='g'||st.who==='b')slotIn(st.who);else slotIn('_');
 if(!st.snackAt)st.snackAt=Date.now();
-const save=()=>{try{localStorage.setItem('hanaduri7',JSON.stringify(st))}catch(e){}try{gemSync()}catch(e){}};
+/* 캐릭터 바꾸기: 지금 캐릭터 값을 칸에 저장한 뒤 새 캐릭터 값을 불러옴 */
+function setWho(w){if(st.who===w){save();return;}slotOut();st.who=w;slotIn(w);save();}
+const save=()=>{try{slotOut();}catch(e){}try{localStorage.setItem('hanaduri7',JSON.stringify(st))}catch(e){}try{gemSync()}catch(e){}};
+if(splitNew)save();
 const T=()=>L[st.lang]||L.ko;
 const EN=()=>st.lang==='en';
 const LG=()=>EN()?'en':'ko';
@@ -2209,7 +2230,7 @@ function pickScreen(){
   let done=false;
   {const pw=app.firstElementChild;auStartWait(500).then(()=>{if(done||!document.body.contains(pw))return;sayParts([[T().pleaseG,'g'],[T().pleaseB,'b']]);});}
   app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{if(done)return;done=true;
-    const w=b.dataset.w,o=other(w);st.who=w;save();const oth=app.querySelector(`.pick[data-w="${o}"]`);
+    const w=b.dataset.w,o=other(w);setWho(w);const oth=app.querySelector(`.pick[data-w="${o}"]`);
     b.querySelector('.pav').innerHTML=avatar(w,'smile',130,'bounce');b.querySelector('.pbub').textContent=T().yay;b.classList.add('chosen');
     oth.querySelector('.pav').innerHTML=avatar(o,'sad',130);oth.querySelector('.pbub').textContent=T().sad;oth.classList.add('other');
     tone([523,659,784]);confetti(30);{const t0=Date.now();hush();auStartWait(500).then(()=>sayParts([[T().yay,w],[T().hiSay(NAME(w)),w]],()=>setTimeout(()=>home(),Math.max(0,1900-(Date.now()-t0)))));}});
@@ -2704,7 +2725,7 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn" style="display:none">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9ac</p>`;
+  <p class="verx">v10.9ae</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
