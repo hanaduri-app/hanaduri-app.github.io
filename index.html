@@ -26,7 +26,7 @@
 <script>/* v10.9q 시작 화면: 최소 1초, 앱 준비(글꼴·시작 음성)되면 사라짐, 2.5초 지나면 앱이 뜨는 대로 바로, 누르면 바로 */
 (function(){var t0=Date.now(),el=document.getElementById('sp'),go=null,done=false,hurry=false,lg='ko';
 try{var s=JSON.parse(localStorage.getItem('hanaduri7')||'null');lg=(s&&s.lang)||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');}catch(e){}
-if(lg==='en'){el.className='en';document.getElementById('spt').textContent='HanaDuri Numbers';el.setAttribute('aria-label','HanaDuri Numbers');}
+document.documentElement.lang=lg==='en'?'en':'ko';if(lg==='en'){document.title='HanaDuri Numbers';el.className='en';document.getElementById('spt').textContent='HanaDuri Numbers';el.setAttribute('aria-label','HanaDuri Numbers');}
 function fin(){if(done||!go)return;done=true;var f=go;go=null;try{f();}catch(e){}el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);window.__sp=null;}
 setTimeout(function(){hurry=true;fin();},2500);
 el.addEventListener('pointerdown',function(){hurry=true;fin();});
@@ -1385,6 +1385,17 @@ body{-webkit-text-stroke:.25px currentColor}
 <div class="confetti" id="confetti"></div>
 <div id="fw"></div>
 <style id="v10">
+/* v10.9af 🔄 캐릭터: 고르기 화면 지금 캐릭터 ✓·진행 줄·닫기, 부모님 화면 지금 캐릭터 줄·한글 해석 칸 */
+.pick .chk{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--grass);color:#fff;display:grid;place-items:center;font-size:18px;border:2px solid var(--ink);z-index:6}
+.pick.cur{outline:4px solid var(--grass);outline-offset:2px}
+.pick small.pprog{font-family:var(--display);color:var(--ink);background:rgba(255,255,255,.8);border-radius:10px;padding:0 8px}
+.pswrow{display:flex;justify-content:center}.pswrow .btn{min-width:120px}
+.pcur{margin:4px 2px 6px;font-size:16px;color:var(--ink)}.pcur b{font-family:var(--display);font-weight:400;font-size:18px}
+.kohcard h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px}.kohcard .kgo{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--sun);border:2px solid var(--ink);font-size:16px;margin-right:4px}
+.kohcard .note{text-align:left;margin:0 0 6px}
+/* 7개 버튼: 좁은 폰 가로(780 영어가 가장 빠듯)에서 큰 버튼 4개 좌우 안쪽 여백만 줄임(글씨 크기 그대로) */
+@media (orientation:landscape) and (max-width:820px){.dock .dk:not(.tx){padding-left:2px!important;padding-right:2px!important}}
+@media (orientation:landscape) and (max-height:600px){.pick .chk{width:24px;height:24px;font-size:14px;top:4px;right:6px}.pick small.pprog{font-size:14px}.pickwrap.pswap{gap:6px}.pswrow .btn{padding:4px 14px}}
 html.tf{overflow:hidden;height:100%;background:#FFF6DA}
 html.tf body{margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* 1. bigger text: first screen + premium info */
@@ -1864,7 +1875,7 @@ en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to pl
  memSay:'Find pairs with the same number!',carSay:n=>`Drive to number ${n}!`,carNo:"Let's look again!",balSay:n=>`Pop 1 to ${n} in order!`,findB:n=>`Where is balloon ${n}?`}
 };
 let st={who:'',stars:0,spent:0,sound:true,music:true,cleared:{},toys:{},passN:{},props:{b:{},g:{}},shiny:{b:{},g:{}},hold:{},coupons:3,cday:'',cgot:0,since:0,snackAt:0,rooms:{},rv:{},lang:'ko',intro:false,pos:0,bday:null,bdayDone:0,allOpen:false};
-try{const o=JSON.parse(localStorage.getItem('hanaduri7')||'null'); if(o) st=Object.assign(st,o);}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('hanaduri7')||'null'); if(o) st=Object.assign(st,o); else if(String(navigator.language||'ko').toLowerCase().indexOf('ko')!==0){st.lang='en';st.koHelp=false;}}catch(e){}
 ['cleared','toys','passN','rooms','rv','hold'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 ['props','shiny'].forEach(k=>{if(!st[k]||!st[k].b)st[k]={b:{},g:{}}});
 if(!L[st.lang])st.lang='ko';
@@ -1889,7 +1900,9 @@ if(st.who==='g'||st.who==='b')slotIn(st.who);else slotIn('_');
 if(!st.snackAt)st.snackAt=Date.now();
 /* 캐릭터 바꾸기: 지금 캐릭터 값을 칸에 저장한 뒤 새 캐릭터 값을 불러옴 */
 function setWho(w){if(st.who===w){save();return;}slotOut();st.who=w;slotIn(w);save();}
-const save=()=>{try{slotOut();}catch(e){}try{localStorage.setItem('hanaduri7',JSON.stringify(st))}catch(e){}try{gemSync()}catch(e){}};
+function docLang(){const en=st.lang==='en';document.documentElement.lang=en?'en':'ko';document.title=en?'HanaDuri Numbers':'하나두리 숫자놀이';}
+docLang();
+const save=()=>{try{docLang();}catch(e){}try{slotOut();}catch(e){}try{localStorage.setItem('hanaduri7',JSON.stringify(st))}catch(e){}try{gemSync()}catch(e){}};
 if(splitNew)save();
 const T=()=>L[st.lang]||L.ko;
 const EN=()=>st.lang==='en';
@@ -2164,8 +2177,8 @@ function bankQ(){const g=G,w=st.who==='b'?'d':'h',en=EN(),k=en?3:1;
   QP=Object.assign({t,alt:/^(pic|addb|subb)$/.test(e.s),make:e.s==='tenmake',plus:e.s==='storyp'},e.x);
   let q;try{q=STAGES[g.si](g.lv);}catch(er){q=null;}QP=null;if(!q)return null;
   const L=e[w];q.ko=L[0];q.text=en?L[2]:L[0];q.speak=q.text;q.af=L[k];q.bid=e.i;return q;}
-function readyScreen(){const me=st.who||'g',fr=other(me);
-  app.innerHTML=`${topbar(true)}<div class="playbg" style="background-image:url(${IMG3['map'+VIL(G.si)]})"></div>
+function readyScreen(si){const me=st.who||'g',fr=other(me);
+  app.innerHTML=`${topbar(true)}<div class="playbg" style="background-image:url(${IMG3['map'+VIL(si!=null?si:G.si)]})"></div>
   <div class="readyw"><div class="readyduo">${avatar(me,'walk',120,'rdy',1)}${avatar(fr,'walk',96,'rdy rdy2',1)}</div>
   <div class="readyt">${EN()?'Getting ready! Just a moment~':'준비하고 있어! 잠깐만~'}</div><div class="readyd"><i></i><i></i><i></i></div></div>`;wireTop();}
 /* music: tiny looping tunes made in code (real app: licensed tracks) */
@@ -2224,17 +2237,28 @@ function intro(){
   app.querySelectorAll('.langt').forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();tone([660]);intro();});
   on('go',()=>{st.intro=true;save();tone([523,659,784]);pickScreen();});
 }
-function pickScreen(){
-  const card=w=>`<button class="pick ${w}" data-w="${w}"><span class="pbub">${w==='g'?T().pleaseG:T().pleaseB}</span><span class="pav">${avatar(w,'beg',130,'beg')}</span><b>${NAME(w)}</b><small>${w==='g'?T().gd:T().bd}</small></button>`;
-  app.innerHTML=`<div class="pickwrap bgp" style="background-image:url(${IMG3.bg_home})"><h1>${T().pick}</h1><div class="picks">${card('g')}${card('b')}</div><p class="note">${T().pickNote}</p></div>`;
+/* v10.9af 캐릭터 진행: 그 캐릭터 칸(지금 캐릭터는 st) 기준 통과한 단계 수와 별(지갑 = 위 ⭐ 숫자) */
+function whoProg(w){const c=w===st.who?st:((st.c&&st.c[w])||{});const n=Object.values(c.cleared||{}).filter(x=>x>=1).length,k=(c.stars||0)-(c.spent||0);
+  if(!n&&!(c.stars>0))return EN()?'Start fresh!':'처음부터!';return EN()?`${n} stage${n===1?'':'s'} ⭐${k}`:`${n}단계 ⭐${k}`;}
+function pickScreen(opt){const sw=!!(opt&&opt.sw)&&(st.who==='g'||st.who==='b');
+  if(sw){hush();enter(pickScreen,[opt]);}
+  const card=w=>`<button class="pick ${w}${sw&&w===st.who?' cur':''}" data-w="${w}"><span class="pbub">${w==='g'?T().pleaseG:T().pleaseB}</span>${sw&&w===st.who?'<span class="chk">✓</span>':''}<span class="pav">${avatar(w,'beg',130,'beg')}</span><b>${NAME(w)}</b>${sw?`<small class="pprog">${whoProg(w)}</small>`:`<small>${w==='g'?T().gd:T().bd}</small>`}</button>`;
+  app.innerHTML=`<div class="pickwrap bgp${sw?' pswap':''}" style="background-image:url(${IMG3.bg_home})"><h1>${T().pick}</h1><div class="picks">${card('g')}${card('b')}</div>${sw?`<div class="pswrow"><button class="btn" id="pclose">${EN()?'Close':'닫기'}</button></div>`:`<p class="note">${T().pickNote}</p>`}</div>`;
   let done=false;
+  if(sw)on('pclose',()=>{if(done)return;done=true;tone([440]);hush();home({noBday:1});});
   {const pw=app.firstElementChild;auStartWait(500).then(()=>{if(done||!document.body.contains(pw))return;sayParts([[T().pleaseG,'g'],[T().pleaseB,'b']]);});}
   app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{if(done)return;done=true;
+    if(sw&&b.dataset.w===st.who){tone([523,659]);hush();home({noBday:1});return;}
+    if(sw){mapSaid=false;mapAfterPass=false;H.length=0;}
     const w=b.dataset.w,o=other(w);setWho(w);const oth=app.querySelector(`.pick[data-w="${o}"]`);
     b.querySelector('.pav').innerHTML=avatar(w,'smile',130,'bounce');b.querySelector('.pbub').textContent=T().yay;b.classList.add('chosen');
     oth.querySelector('.pav').innerHTML=avatar(o,'sad',130);oth.querySelector('.pbub').textContent=T().sad;oth.classList.add('other');
-    tone([523,659,784]);confetti(30);{const t0=Date.now();hush();auStartWait(500).then(()=>sayParts([[T().yay,w],[T().hiSay(NAME(w)),w]],()=>setTimeout(()=>home(),Math.max(0,1900-(Date.now()-t0)))));}});
+    tone([523,659,784]);confetti(30);{const t0=Date.now();hush();const go=sw?swapReady:home;auStartWait(500).then(()=>sayParts([[T().yay,w],[T().hiSay(NAME(w)),w]],()=>setTimeout(()=>go(),Math.max(0,1900-(Date.now()-t0)))));}});
 }
+function swapReady(){const lg=LG(),m=AU.maps[lg],fx=m&&!(m instanceof Promise)&&m.set?m.set[auW()].fixed:null;
+  if(!st.sound||(fx&&auHas(lg,fx)))return home();
+  readyScreen(st.pos||0);const rw=$('.readyw');
+  Promise.race([auMap(lg).then(m2=>m2&&m2.set?auGetB(lg,m2.set[auW()].fixed):0).catch(()=>0),new Promise(r=>setTimeout(r,3000))]).then(()=>{if(rw&&document.body.contains(rw))home();});}
 
 /* ---------- map home ---------- */
 const STX=[0.14,0.38,0.62,0.86];
@@ -2270,7 +2294,7 @@ function home(opt){
     <button class="dk shopb ${hungry()?'hot':''}" id="shop">🏪 ${T().shop}</button>
     <button class="dk parkb" id="park">🎡 ${T().park}</button>
     <button class="dk gift" id="gft">🎁 ${T().gift}</button>
-    <button class="dk tx" id="par">${EN()?'Parents':'부모님'}</button><button class="dk tx" id="lng">${EN()?'KO/EN':'한/영'}</button>${EN()?`<button class="dk tx kot ${KOH()?'on':''}" id="koh">${KOH()?'가 ON':'가 OFF'}</button>`:''}
+    <button class="dk tx" id="par">${EN()?'Parents':'부모님'}</button><button class="dk tx" id="lng">${EN()?'KO/EN':'한/영'}</button><button class="dk tx chg" id="chg">🔄 ${EN()?'Switch':'캐릭터'}</button>
   </div>
   <button class="mchip${msDone()===3&&!msDay().claimed?' ready':''}" id="msn">📋 <b>${EN()?'Missions':'오늘의 미션'}</b> <span>${msDone()}/3</span>${msDone()===3&&!msDay().claimed?' 🎁':''}</button>
 `;
@@ -2310,7 +2334,7 @@ function home(opt){
   on('gft',()=>{tone([523,659]);gifts('p');});
   on('par',()=>{tone([440]);gate(parentPage);});
   on('lng',()=>{st.lang=EN()?'ko':'en';save();tone([660]);cur=null;home({noBday:1});});
-  on('koh',()=>{st.koHelp=!KOH();save();tone([600]);home({noBday:1});});
+  on('chg',()=>{tone([523,659]);pickScreen({sw:1});});
   function walk(a,b,done,keepMsg){
     if(a===b){done&&done();return;}
     const back=b<a,pts=back?pathBetween(b,a).reverse():pathBetween(a,b);
@@ -2498,7 +2522,7 @@ function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
     <div class="r-say" id="rsay">${T().room(NAME(who))} · ${placedN}/${RC.length}</div>
   </div>
   ${st.prem?`<p class="note pnote">✨ 🧸 ${EN()?'Pick from the cabinet or the 👑 premium display to carry it':'장식장 · 👑 특별 진열장에서 고르면 들고 다녀요'} ✨</p>`:`<p class="note">🧸 ${T().cabTip}</p>`}
-  <div class="row rbtns"><button class="btn" id="gft">🎁 ${T().gift}</button><button class="btn" id="swp">🚪 ${T().swapRoom(NAME(other(who)))}</button></div></div><div class="rr">
+  <div class="row rbtns"><button class="btn" id="gft">🎁 ${T().gift}</button><button class="btn" id="rpk">🎡 ${T().park}</button></div></div><div class="rr">
   ${tray}</div></div>`;
   wireTop();
   wallURL(wallV,u=>{const rb=$('#roomBox');if(rb)rb.style.backgroundImage=`url(${u})`;});
@@ -2532,7 +2556,7 @@ function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
     if(coins()>=p){st.spent+=p;st.rv[c+'_'+v]=1;R[RC[c].id]=v;decorated=true;justPlaced=RC[c].id;save();tone([523,659,784,1046],0.08);say(T().bought(rname(c,v)));return room(who);}
     tone([330,262],0.14);b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say(T().short(p-coins()));});
   on('gft',()=>{tone([523,659]);gifts('p');});
-  on('swp',()=>{tone([660,880]);room(other(who));});
+  on('rpk',()=>{tone([523,659]);park();});
 }
 let pickCat=null;
 const pickCats=who=>RC.map((r,i)=>i).filter(i=>st.toys[i]&&i!==CF&&i!==TRO);
@@ -2712,7 +2736,9 @@ function parentPage(){
   hush();enter(parentPage);musicStop();
   const bm=st.bday?st.bday.m:'',bd=st.bday?st.bday.d:'';
   app.innerHTML=`${topbar(true)}
+  <p class="pcur">${EN()?'Current character: ':'지금 캐릭터: '}<b>${NAME(st.who||'g')}</b></p>
   <div class="card intro"><h1>${T().introT}</h1><p class="ip">${T().introP}</p><ul>${T().introL.map((x,k)=>`<li><span class="ili ili${k}">${['🚫','🔒','🎁','💗'][k]}</span><span>${x}</span></li>`).join('')}</ul></div>
+  ${EN()?`<div class="card kohcard"><h2><span class="kgo">가</span> 한글 해석 / Korean translation</h2><p class="note">켜면 영어 문장 아래에 한글 해석이 함께 나와요.<br>Shows the Korean meaning under each English line.</p><div class="bdrow"><button class="btn sm${KOH()?' main':''}" id="kon">ON</button><button class="btn sm${KOH()?'':' main'}" id="koff">OFF</button></div></div>`:''}
   <div class="card bdcard"><h2>🎂 ${T().bdayT}</h2>
     <div class="bdrow"><select id="bdm" aria-label="month"><option value="">-</option>${Array.from({length:12},(_,k)=>`<option ${bm===k+1?'selected':''}>${k+1}</option>`).join('')}</select><label for="bdm">${EN()?'Month':'월'}</label>
     <select id="bdd" aria-label="day"><option value="">-</option>${Array.from({length:31},(_,k)=>`<option ${bd===k+1?'selected':''}>${k+1}</option>`).join('')}</select><label for="bdd">${EN()?'Day':'일'}</label>
@@ -2725,12 +2751,13 @@ function parentPage(){
   <div class="row"><button class="btn" id="opn" style="display:none">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9ae</p>`;
+  <p class="verx">v10.9af</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
   on('bdc',()=>{st.bday=null;save();$('#bdm').value='';$('#bdd').value='';$('#bdmsg').textContent=T().bdayNote;});
   on('bdp',()=>birthday(true));
+  {const k=v=>{st.koHelp=v;save();tone([600]);const a=$('#kon'),b=$('#koff');if(a)a.classList.toggle('main',v);if(b)b.classList.toggle('main',!v);};on('kon',()=>k(true));on('koff',()=>k(false));}
   wirePrem(app,parentPage);
   on('opn',()=>{st.allOpen=!st.allOpen;save();tone([600]);parentPage();});
   on('rintro',()=>{st.intro=false;save();tone([523,659]);cur=null;H.length=0;intro();});
