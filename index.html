@@ -1385,6 +1385,9 @@ body{-webkit-text-stroke:.25px currentColor}
 <div class="confetti" id="confetti"></div>
 <div id="fw"></div>
 <style id="v10">
+/* v10.9ag 처음부터 다시 시작 칸·확인 창 */
+.rscard h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px}.rscard .note{text-align:left;margin:6px 0 6px}
+.rscard .rsb{background:#FFE9E2}.rsbox{text-align:center}.rsbox p{margin:4px 0 12px;font-size:17px}.rsbox .row{justify-content:center;gap:12px}.rsbox .rsy{background:var(--tomato);color:#fff}
 /* v10.9af 🔄 캐릭터: 고르기 화면 지금 캐릭터 ✓·진행 줄·닫기, 부모님 화면 지금 캐릭터 줄·한글 해석 칸 */
 .pick .chk{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--grass);color:#fff;display:grid;place-items:center;font-size:18px;border:2px solid var(--ink);z-index:6}
 .pick.cur{outline:4px solid var(--grass);outline-offset:2px}
@@ -1839,8 +1842,8 @@ ko:{name:{g:'하나',b:'두리'},logo:'하나두리 숫자놀이',pick:'누구�
  placed:n=>`${n} 놓았다!`,giftH:(i,n)=>`새 가구: ${n}`,nextGift:'다음 선물',
  inRoom:'사용 중',useIt:'바꾸기',bought:n=>`${n} 샀다!`,short:n=>`별이 ${n}개 더 필요해!`,nextGo:n=>`▶ 다음 단계: ${n}`,
  introT:'부모님께',introP:'하나두리 숫자놀이는 광고 없이, 아이가 숫자 놀이로 수학을 배우도록 만들었습니다. 열심히 풀면 방을 꾸밀 가구와 장난감을 받고, 간단한 놀이도 즐길 수 있습니다. 아이 생일에는 깜짝 선물과 축하도 해 드립니다. 수학을 "공부"가 아닌 "재미"로 느끼며 스스로 공부하는 습관을 기르는 것이 하나두리 숫자놀이의 목표입니다.<br><span class="ipr">광고 없이 운영되는 만큼, 부모님께서 주변에 많이 소개해 주시고 리뷰를 남겨 주시면 앱을 운영하는 데 더 큰 힘이 됩니다. 💛</span>',introL:['광고 없이 언제든 놀이가 가능합니다.','아이 정보를 모으지 않습니다. 기록은 이 기기에만 저장됩니다.','모든 게임과 문제 풀이는 언제나 무료입니다.','틀려도 다시 하도록 응원해 줍니다.'],start:'시작하기',langT:'언어를 골라요',
- gate:'부모님 확인',gateTx:'아래 숫자를 차례대로 눌러 주세요',premT:'프리미엄 장난감 안내',premP:['🎁 프리미엄은 꼭 구매하지 않아도 됩니다. 모든 단계의 게임과 문제 풀이는 언제나 무료입니다. 문제를 풀 때마다 방 꾸미기 가구와 장난감 선물도 무료로 받을 수 있습니다.','💎 프리미엄은 특별 진열장에 들어가는 특별한 장난감으로, 앱 제작과 운영을 위해 소정의 이용료를 받고 있습니다. 한 번 결제하면 지금 있는 프리미엄 장난감을 추가 결제 없이 모두 이용할 수 있습니다.'],
- bdayT:'아이 생일 (선택)',bdayNote:'월·일만 저장해요. 태어난 해는 받지 않고, 이 기기 밖으로 보내지 않아요.',bdaySave:'저장',bdayClear:'지우기',bdayPrev:'생일 화면 미리 보기',bdaySaved:'저장했어요',
+ gate:'부모님 확인',gateTx:'아래 숫자를 차례대로 눌러 주세요',premT:'프리미엄 장난감 안내',premP:['🎁 프리미엄은 꼭 구매하지 않아도 됩니다. 모든 단계의 게임과 문제 풀이는 언제나 무료입니다. 문제를 풀 때마다 방 꾸미기 가구와 장난감 선물도 무료로 받을 수 있습니다.','💎 프리미엄은 이 캐릭터의 특별 진열장에 들어가는 특별한 장난감으로, 앱 제작과 운영을 위해 소정의 이용료를 받고 있습니다. 한 번 결제하면 이 캐릭터의 프리미엄 장난감을 추가 결제 없이 모두 이용할 수 있습니다.'],
+ bdayT:'아이 생일 (선택)',bdayW:n=>`아이 생일 (지금 캐릭터: ${n})`,bdayNote:'월·일만 저장해요. 태어난 해는 받지 않고, 이 기기 밖으로 보내지 않아요.',bdaySave:'저장',bdayClear:'지우기',bdayPrev:'생일 화면 미리 보기',bdaySaved:'저장했어요',
  bday:'생일 축하해!',bdaySong:'생일 축하합니다~ 생일 축하합니다~',bdayGift:'🎁 생일 선물: 쿠폰 5장 + 대왕 보석 + 케이크!',eatCake:'🎂 케이크 먹기',
  otherApps:'다른 하나두리 앱',apps:['하나두리 한글','하나두리 영어'],openAll:'맛보기용: 놀이 모두 열기',reIntro:'처음 화면 다시 보기',
  W:['영','일','이','삼','사','오','육','칠','팔','구'],back:'뒤로',
@@ -1866,8 +1869,8 @@ en:{name:{g:'Hana',b:'Duri'},logo:'HanaDuri Numbers',pick:'Who do you want to pl
  placed:n=>`${n}! Nice!`,giftH:(i,n)=>`New furniture: ${n}`,nextGift:'Next gift',
  inRoom:'In room',useIt:'Use',bought:n=>'Bought it!',short:n=>`${n} more stars needed!`,nextGo:n=>`▶ Next: ${n}`,
  introT:'For parents',introP:'HanaDuri Numbers was made, with no ads, to help children learn math through number play. Solving problems earns furniture and toys for their room, plus simple games to enjoy. On your child\'s birthday, we celebrate with a surprise gift. Our goal is for children to feel math as fun, not homework, and build a habit of learning on their own.<br><span class="ipr">Since we run with no ads, telling other parents about us and leaving a review helps us keep the app going. 💛</span>',introL:['Play anytime, with no ads.','We collect no child data. Progress stays on this device.','Every game and problem is always free.','Mistakes are met with cheering to try again.'],start:'Start',langT:'Choose language',
- gate:'Parents only',gateTx:'Tap these numbers in order',premT:'About premium toys',premP:['🎁 Premium is never required. Every game and problem in every stage is always free, and furniture and toy gifts for the room are earned free by solving problems.','💎 Premium is a set of special toys for the premium display. A small fee supports making and running the app. One purchase unlocks all current premium toys with no extra payment.'],
- bdayT:"Child's birthday (optional)",bdayNote:'Only month and day are saved on this device. No birth year, nothing is sent anywhere.',bdaySave:'Save',bdayClear:'Clear',bdayPrev:'Preview birthday screen',bdaySaved:'Saved',
+ gate:'Parents only',gateTx:'Tap these numbers in order',premT:'About premium toys',premP:['🎁 Premium is never required. Every game and problem in every stage is always free, and furniture and toy gifts for the room are earned free by solving problems.',"💎 Premium toys go in this character's special display case. We charge a small fee to help build and run the app. Pay once, and you can use all of this character's Premium toys with no extra payment."],
+ bdayT:"Child's birthday (optional)",bdayW:n=>`Child's birthday (current character: ${n})`,bdayNote:'Only month and day are saved on this device. No birth year, nothing is sent anywhere.',bdaySave:'Save',bdayClear:'Clear',bdayPrev:'Preview birthday screen',bdaySaved:'Saved',
  bday:'Happy birthday!',bdaySong:'Happy birthday to you~',bdayGift:'🎁 Birthday gift: 5 coupons + giant gem + cake!',eatCake:'🎂 Eat the cake',
  otherApps:'More HanaDuri apps',apps:['HanaDuri Hangul','HanaDuri English'],openAll:'Sample: open all games',reIntro:'Show first screen again',
  W:['zero','one','two','three','four','five','six','seven','eight','nine'],back:'Back',
@@ -1881,7 +1884,7 @@ try{const o=JSON.parse(localStorage.getItem('hanaduri7')||'null'); if(o) st=Obje
 if(!L[st.lang])st.lang='ko';
 /* v10.9ae 캐릭터 완전 분리: 캐릭터마다 따로 가는 값은 st.c.g / st.c.b 칸에. 앱 안에서는 지금처럼 st.cleared 등을 쓰고,
    저장할 때마다 지금 캐릭터 칸에 반영, 캐릭터를 바꿀 때만 칸에 넣고 뺌. props·rooms·shiny·up·pup·hold는 원래 g/b로 나뉘어 그대로 */
-const PER=['cleared','passN','pos','stars','spent','coupons','cday','cgot','gems','bigGem','toys','rv','certHang','certOrd','frameSeen','ms','since','snackAt','bday','bdayDone','prem','s3d','s3n','gemTrial','gemTrial2','gemTrial4'];
+const PER=['cleared','passN','pos','stars','spent','coupons','cday','cgot','gems','bigGem','toys','rv','certHang','certOrd','frameSeen','ms','since','snackAt','bday','bdayDone','s3d','s3n','gemTrial','gemTrial2','gemTrial4'];
 const PERDEF=()=>({cleared:{},passN:{},pos:0,stars:0,spent:0,coupons:3,cday:'',cgot:0,since:0,snackAt:Date.now(),toys:{},rv:{},bday:null,bdayDone:0});
 const PERK=['props','rooms','shiny','up','pup','hold'];
 function slotOut(){const w=st.who;if((w!=='g'&&w!=='b')||!st.c)return;const c=st.c[w]={};PER.forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});}
@@ -1898,12 +1901,18 @@ if(!st.c||typeof st.c!=='object'||!st.c.g||!st.c.b){splitNew=true;
 }
 if(st.who==='g'||st.who==='b')slotIn(st.who);else slotIn('_');
 if(!st.snackAt)st.snackAt=Date.now();
+/* v10.9ag 프리미엄 구매(캐릭터별, 기록 지우기에도 남음). 나중에 구글 결제 상품 2개(두리용·하나용)는 premOwn/premSet 여기 한 곳에만 연결 */
+let premMig=false;
+if(!st.premBuy||typeof st.premBuy!=='object'){premMig=true;st.premBuy={b:0,g:0};['b','g'].forEach(w=>{if(st.c&&st.c[w]&&st.c[w].prem)st.premBuy[w]=1;});if(st.prem&&(st.who==='b'||st.who==='g'))st.premBuy[st.who]=1;}
+if('prem' in st){premMig=true;delete st.prem;}if(st.c)['b','g'].forEach(w=>{if(st.c[w]&&'prem' in st.c[w]){premMig=true;delete st.c[w].prem;}});
+function premOwn(w){w=w||st.who;return !!(st.premBuy&&st.premBuy[w]);}
+function premSet(w,v){st.premBuy=st.premBuy||{b:0,g:0};st.premBuy[w]=v?1:0;}
 /* 캐릭터 바꾸기: 지금 캐릭터 값을 칸에 저장한 뒤 새 캐릭터 값을 불러옴 */
 function setWho(w){if(st.who===w){save();return;}slotOut();st.who=w;slotIn(w);save();}
 function docLang(){const en=st.lang==='en';document.documentElement.lang=en?'en':'ko';document.title=en?'HanaDuri Numbers':'하나두리 숫자놀이';}
 docLang();
 const save=()=>{try{docLang();}catch(e){}try{slotOut();}catch(e){}try{localStorage.setItem('hanaduri7',JSON.stringify(st))}catch(e){}try{gemSync()}catch(e){}};
-if(splitNew)save();
+if(splitNew||premMig)save();
 const T=()=>L[st.lang]||L.ko;
 const EN=()=>st.lang==='en';
 const LG=()=>EN()?'en':'ko';
@@ -1940,7 +1949,7 @@ const isP=k=>typeof k==='string'&&k[0]==='p';
 const upLv=(w,k)=>Math.min(((isP(k)?st.pup:st.up)||{})[w]?.[k]||0,isP(k)?2:4);
 const toyMax=k=>isP(k)?PMAX:UPMAX;
 const toyName=(w,k)=>isP(k)?PREMN[w][LG()][+k.slice(1)]:propName(w,k);
-const toyOwn=(w,k)=>isP(k)?!!st.prem:!!(st.props[w]&&st.props[w][k]);
+const toyOwn=(w,k)=>isP(k)?premOwn(w):!!(st.props[w]&&st.props[w][k]);
 const upKey=(w,k,lv)=>{if(isP(k))return `upp_${w}${k.slice(1)}_${lv}`;const p=(w==='b'?'pd':'ph')+k;const a=`up_${p}_${lv}`;return IMG3[a]?a:p;};
 const upTier=(k,lv)=>isP(k)?[0,3,4][lv]:lv;
 const SPK=[[92,68],[46,103],[5,61],[23,4],[80,14],[73,97],[9,82],[2,40],[44,-1],[97,38],[28,98],[62,1]];
@@ -2476,8 +2485,8 @@ function upPanel(who,i,ov,close,refresh){
 }
 /* ---------- premium shelf ---------- */
 const PSX=[16,33.6,51.2,68.8,86.4];
-function premShelf(who,unlocking){const on=!!st.prem&&!unlocking;
-  return `<button class="pshelf ${st.prem?'on':'locked'} ${unlocking?'unlocking':''}" id="pshelf" aria-label="premium">${img('pcab_'+who,'psimg')}${PSX.map((x,i)=>`<span class="psl" style="left:${x}%;--i:${i}">${on?upWrap(who,'p'+i,'psw'):img(`upp_${who}${i}_0`,'psg')}</span>`).join('')}${st.prem&&!unlocking?'':`<span class="plock"><span class="plk">🔒</span><i>❤️</i></span>`}
+function premShelf(who,unlocking){const on=premOwn(who)&&!unlocking;
+  return `<button class="pshelf ${premOwn(who)?'on':'locked'} ${unlocking?'unlocking':''}" id="pshelf" aria-label="premium">${img('pcab_'+who,'psimg')}${PSX.map((x,i)=>`<span class="psl" style="left:${x}%;--i:${i}">${on?upWrap(who,'p'+i,'psw'):img(`upp_${who}${i}_0`,'psg')}</span>`).join('')}${premOwn(who)&&!unlocking?'':`<span class="plock"><span class="plk">🔒</span><i>❤️</i></span>`}
   ${on?`<div class="phint">${sub(EN()?'👑 5 premium toys inside!':'👑 프리미엄 장난감 5개가 들어 있어요!','👑 프리미엄 장난감 5개가 들어 있어요!')}</div>`:''}</button>`;}
 function premTap(who){tone([523,659,784],0.07);premZoom(who);}
 function premLocked(who,sw){
@@ -2491,7 +2500,7 @@ function premLocked(who,sw){
   ov.querySelector('#pzx').onclick=()=>{tone([440]);close();};
   ov.querySelector('#pzgate').onclick=()=>{tone([440]);close();gate(premMsg);};}
 function premZoom(who,sw){
-  if(!st.prem)return premLocked(who,sw);
+  if(!premOwn(who))return premLocked(who,sw);
   const ov=document.createElement('div');ov.className='mov pmov'+(sw?' czsw':'');
   const draw=()=>`<div class="pmz"><button class="cpx" id="pzx" aria-label="close">✕</button>${czTabs('p')}<div class="pzt">👑 ${EN()?'Premium display':'특별 진열장'}</div>
     <div class="pzg">${[0,1,2,3,4].map(i=>{const k='p'+i,lv=upLv(who,k);return `<button class="pzi ${st.hold[who]===k?'held':''}" data-k="${k}"><span class="pzs">${upWrap(who,k,'pzw')}</span><span class="ped"></span><b>${toyName(who,k)}</b><small>${lv?`+${lv}`:''}${st.hold[who]===k?(EN()?' 🤲 holding':' 🤲 들고 있어요'):''}</small></button>`;}).join('')}</div>
@@ -2502,7 +2511,7 @@ function premZoom(who,sw){
     ov.querySelectorAll('.pzi').forEach(b=>b.onclick=()=>{tone([523,659]);premWow(who,b.dataset.k);upPanel(who,b.dataset.k,ov,close,()=>{const p=ov.querySelector('.czpick');ov.querySelector('.pmz').outerHTML=draw();if(p)ov.appendChild(p);wire();});});};
   wire();ov.onclick=e=>{if(e.target===ov)close();};}
 function premWow(w,k){const i=+String(k).slice(1),n=PREMN[w][LG()][i];say((EN()?'Wow, ':'우와, ')+n+'!',null,w,`audio/${LG()}/${w==='b'?'duri':'hana'}/line/prem_wow${i+1}.mp3`);}
-function premUnlock(){st.prem=1;save();const ms=$('.modal');if(ms)ms.remove();premJust=1;room(st.who||'b');}
+function premUnlock(){premSet(st.who||'b',1);save();const ms=$('.modal');if(ms)ms.remove();premJust=1;room(st.who||'b');}
 let premJust=0;
 function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
   hush();enter(room,[who]);music('room');if(pvS){clearTimeout(pvS.t);pvS=null;}
@@ -2521,7 +2530,7 @@ function room(who){const fromOut=!(cur&&cur[0]===room&&cur[1]&&cur[1][0]===who);
     <div class="r-kid" id="kid">${avatar(who,'basic',kw)}</div>
     <div class="r-say" id="rsay">${T().room(NAME(who))} · ${placedN}/${RC.length}</div>
   </div>
-  ${st.prem?`<p class="note pnote">✨ 🧸 ${EN()?'Pick from the cabinet or the 👑 premium display to carry it':'장식장 · 👑 특별 진열장에서 고르면 들고 다녀요'} ✨</p>`:`<p class="note">🧸 ${T().cabTip}</p>`}
+  ${premOwn(who)?`<p class="note pnote">✨ 🧸 ${EN()?'Pick from the cabinet or the 👑 premium display to carry it':'장식장 · 👑 특별 진열장에서 고르면 들고 다녀요'} ✨</p>`:`<p class="note">🧸 ${T().cabTip}</p>`}
   <div class="row rbtns"><button class="btn" id="gft">🎁 ${T().gift}</button><button class="btn" id="rpk">🎡 ${T().park}</button></div></div><div class="rr">
   ${tray}</div></div>`;
   wireTop();
@@ -2647,8 +2656,8 @@ function gifts(tab){tab=tab||'p';const same=!!(cur&&cur[0]===gifts&&cur[1]&&cur[
   let body='';
   if(tab==='f')body=`<p class="note">${T().furnNote}</p><div class="tgrid">${[...FORD,CF,TRO].map((i,n)=>`<div class="tcell ${st.toys[i]?'':'locked'}" data-fi="${i}"><span class="tprev ${RC[i].id==='wall'?'w':''}">${furn(i,me==='b'?0:1)}</span><small>${n<14?(n+1)+'. ':i===CF?'🏅 ':'🎓 '}${cname(i)}</small></div>`).join('')}</div>`;
   else if(tab==='p')body=`<p class="note">${T().propNote}<br><b class="upnote">💎 ${EN()?'Toys can be powered up with gems in the cabinet in your room.':'강화는 방에 있는 장식장에서 할 수 있어요.'}</b></p><div class="tgrid">${Array.from({length:15},(_,k)=>`<div class="tcell ${st.props[me][k]?'own':'locked'} ${st.shiny[me][k]?'shiny':''} ${st.hold[me]===k?'held':''}" data-k="${k}">${img(st.props[me][k]?upKey(me,k,upLv(me,k)):pfx+k,'tpimg')}<small>${k+1}. ${propName(me,k)}</small></div>`).join('')}</div>
-   <div class="gpbox ${st.prem?'on':'locked'}"><div class="gph">👑 ${EN()?'Premium toys':'프리미엄 장난감'}</div><p class="gpn">${st.prem?(EN()?'Special toys for the premium display. Tap one to hold it!':'특별 진열장에 들어가는 특별한 장난감이에요. 눌러서 손에 들어 보세요!'):(EN()?'Special toys for the premium display. Parents only.':'특별 진열장에 들어가는 특별한 장난감이에요. 부모님 확인이 필요해요.')}</p>
-   <div class="gpg">${[0,1,2,3,4].map(k=>`<div class="gpi tcell ${st.prem?'own':'locked'} prem ${st.hold[me]==='p'+k?'held':''}" data-k="p${k}"><span class="gps">${img(upKey(me,'p'+k,st.prem?upLv(me,'p'+k):0),'tpimg')}</span><span class="ped"></span><small>${PREMN[me][LG()][k]}</small>${st.prem?'':'<i class="glk">🔒</i>'}</div>`).join('')}</div></div>`;
+   <div class="gpbox ${premOwn(me)?'on':'locked'}"><div class="gph">👑 ${EN()?'Premium toys':'프리미엄 장난감'}</div><p class="gpn">${premOwn(me)?(EN()?'Special toys for the premium display. Tap one to hold it!':'특별 진열장에 들어가는 특별한 장난감이에요. 눌러서 손에 들어 보세요!'):(EN()?'Special toys for the premium display. Parents only.':'특별 진열장에 들어가는 특별한 장난감이에요. 부모님 확인이 필요해요.')}</p>
+   <div class="gpg">${[0,1,2,3,4].map(k=>`<div class="gpi tcell ${premOwn(me)?'own':'locked'} prem ${st.hold[me]==='p'+k?'held':''}" data-k="p${k}"><span class="gps">${img(upKey(me,'p'+k,premOwn(me)?upLv(me,'p'+k):0),'tpimg')}</span><span class="ped"></span><small>${PREMN[me][LG()][k]}</small>${premOwn(me)?'':'<i class="glk">🔒</i>'}</div>`).join('')}</div></div>`;
   else body=`<div class="clist">${[0,1,2,3,4].map(i=>`<div class="crow ${certOn(i)?'':'locked'}"><span class="cic2">${i<4?'🏅':'🎓'}</span><span class="ctx"><b>${T().certN[i]}</b><small>${T().certC(i)}</small></span>${certOn(i)?`<button class="btn main sm" data-c="${i}">${T().view}</button>`:'<span class="lock">🔒</span>'}</div>`).join('')}</div>`;
   app.innerHTML=`${topbar(true)}
   <div class="tabs" role="group">${[['p','🧸 '+T().tabP],['f','🛏️ '+T().tabF],['c','🏅 '+T().tabC]].map(([k,l])=>`<button class="tab" data-t="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>
@@ -2664,7 +2673,7 @@ function gifts(tab){tab=tab||'p';const same=!!(cur&&cur[0]===gifts&&cur[1]&&cur[
     tone([523,659,784],0.07);pickCat=(i===CF||i===TRO)?null:i;room(me);});
   if(!same&&(tab==='p'||tab==='f'))setTimeout(()=>{if(cur&&cur[0]===gifts&&cur[1][0]===tab)say(gdT(tab==='p'?'gift_p':'gift_f'),null,me);},300);
   app.querySelectorAll('.tcell[data-k]').forEach(c=>c.onclick=()=>{const kk=c.dataset.k,k=kk[0]==='p'?kk:+kk;
-    if(isP(k)&&!st.prem){tone([440]);toast('👑 '+T().gate);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');return gate(premMsg);}
+    if(isP(k)&&!premOwn(me)){tone([440]);toast('👑 '+T().gate);say(EN()?'Mom or Dad needs to open it!':'엄마 아빠가 열어 주셔야 해!');return gate(premMsg);}
     if(!toyOwn(me,k)){tone([330,262],0.12);c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');say(T().propLock(k));toast(sub(T().propLock(k),L.ko.propLock(k)));return;}
     c.classList.remove('jig');void c.offsetWidth;c.classList.add('jig');tone([523,659,784],0.07);if(isP(k))premWow(me,k);else say(toyName(me,k));holdPop(me,k);});
 }
@@ -2718,9 +2727,9 @@ function gate(ok){
 }
 const PNB=[/방 꾸미기 가구와/g,/한 번 결제하면/g,/풀 때마다/g,/solving problems\./g,/no extra payment\./g,/the app\./g];
 function premInfo(){return `<div class="pinfo"><h3>👑 ${T().premT}</h3>${T().premP.map(x=>{x=PNB.reduce((a,r)=>a.replace(r,m=>m.replace(/ /g,'\u00a0')),x);const m=x.match(/^(\S+)\s+([\s\S]*)$/);return m&&!/[가-힣A-Za-z0-9]/.test(m[1])?`<p class="pli"><span class="pe">${m[1]}</span><span>${m[2]}</span></p>`:`<p>${x}</p>`;}).join('')}
-  ${st.prem?`<p class="pdone">✅ ${EN()?'Premium is unlocked.':'프리미엄이 열려 있습니다.'}</p>`:`<p class="ptest psoon">${EN()?'👑 Premium opens soon! For now, enjoy all games and practice problems for free.':'👑 프리미엄은 곧 열려요! 지금은 모든 게임과 문제 풀이를 무료로 즐겨 주세요.'}</p>`}
+  ${premOwn()?`<p class="pdone">✅ ${EN()?"This character's Premium is unlocked.":'이 캐릭터의 프리미엄이 열려 있습니다.'}</p>`:`<p class="ptest psoon">${EN()?'👑 Premium opens soon! For now, enjoy all games and practice problems for free.':'👑 프리미엄은 곧 열려요! 지금은 모든 게임과 문제 풀이를 무료로 즐겨 주세요.'}</p>`}
 </div>`;}
-function wirePrem(host,after){const t=host.querySelector('#ptry');if(t)t.onclick=()=>{tone([523,659,784]);premUnlock();};const r=host.querySelector('#pre');if(r)r.onclick=()=>{st.prem=0;if(st.hold.b&&isP(st.hold.b))st.hold.b=null;if(st.hold.g&&isP(st.hold.g))st.hold.g=null;save();tone([440]);after&&after();};}
+function wirePrem(host,after){const t=host.querySelector('#ptry');if(t)t.onclick=()=>{tone([523,659,784]);premUnlock();};const r=host.querySelector('#pre');if(r)r.onclick=()=>{const w=st.who||'b';premSet(w,0);if(st.hold[w]&&isP(st.hold[w]))st.hold[w]=null;save();tone([440]);after&&after();};}
 function premMsg(){const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<div class="gate pgate">${premInfo()}<button class="btn" id="gx" style="color:var(--ink2)">${T().close}</button></div>`;
   document.body.appendChild(m);m.querySelector('#gx').onclick=()=>m.remove();wirePrem(m,()=>m.remove());}
@@ -2739,7 +2748,7 @@ function parentPage(){
   <p class="pcur">${EN()?'Current character: ':'지금 캐릭터: '}<b>${NAME(st.who||'g')}</b></p>
   <div class="card intro"><h1>${T().introT}</h1><p class="ip">${T().introP}</p><ul>${T().introL.map((x,k)=>`<li><span class="ili ili${k}">${['🚫','🔒','🎁','💗'][k]}</span><span>${x}</span></li>`).join('')}</ul></div>
   ${EN()?`<div class="card kohcard"><h2><span class="kgo">가</span> 한글 해석 / Korean translation</h2><p class="note">켜면 영어 문장 아래에 한글 해석이 함께 나와요.<br>Shows the Korean meaning under each English line.</p><div class="bdrow"><button class="btn sm${KOH()?' main':''}" id="kon">ON</button><button class="btn sm${KOH()?'':' main'}" id="koff">OFF</button></div></div>`:''}
-  <div class="card bdcard"><h2>🎂 ${T().bdayT}</h2>
+  <div class="card bdcard"><h2>🎂 ${T().bdayW(NAME(st.who||'g'))}</h2>
     <div class="bdrow"><select id="bdm" aria-label="month"><option value="">-</option>${Array.from({length:12},(_,k)=>`<option ${bm===k+1?'selected':''}>${k+1}</option>`).join('')}</select><label for="bdm">${EN()?'Month':'월'}</label>
     <select id="bdd" aria-label="day"><option value="">-</option>${Array.from({length:31},(_,k)=>`<option ${bd===k+1?'selected':''}>${k+1}</option>`).join('')}</select><label for="bdd">${EN()?'Day':'일'}</label>
     <button class="btn main sm" id="bds">${T().bdaySave}</button><button class="btn sm" id="bdc">${T().bdayClear}</button></div>
@@ -2748,10 +2757,13 @@ function parentPage(){
   <div class="card pcard">${premInfo()}</div>
   <div class="sec">${T().otherApps}</div>
   <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
+  <div class="card rscard"><h2>🔄 ${EN()?'Start over':'처음부터 다시 시작'}</h2>
+    <p class="note">${rsTx(0)}</p><button class="btn sm rsb" id="rs1">${EN()?'Reset this character only':'지금 캐릭터만 지우기'}</button>
+    <p class="note">${rsTx(1)}</p><button class="btn sm rsb" id="rsa">${EN()?'Reset everything':'전부 지우기'}</button></div>
   <div class="row"><button class="btn" id="opn" style="display:none">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9af</p>`;
+  <p class="verx">v10.9ag</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
@@ -2760,8 +2772,22 @@ function parentPage(){
   {const k=v=>{st.koHelp=v;save();tone([600]);const a=$('#kon'),b=$('#koff');if(a)a.classList.toggle('main',v);if(b)b.classList.toggle('main',!v);};on('kon',()=>k(true));on('koff',()=>k(false));}
   wirePrem(app,parentPage);
   on('opn',()=>{st.allOpen=!st.allOpen;save();tone([600]);parentPage();});
+  on('rs1',()=>rsAsk(0));on('rsa',()=>rsAsk(1));
   on('rintro',()=>{st.intro=false;save();tone([523,659]);cur=null;H.length=0;intro();});
 }
+
+/* v10.9ag 처음부터 다시 시작: 지금 캐릭터만 / 전부. 프리미엄 구매(st.premBuy)·소리·음악·언어·한글 해석·처음 안내는 그대로, 음성 캐시와 상관없음 */
+function rsTx(all){const me=st.who||'g',n=NAME(me),o=NAME(other(me));
+  if(all)return EN()?"Both Hana's and Duri's progress start over from the beginning.<br>Your Premium purchase stays as it is.":'하나와 두리의 모든 기록이 처음부터 다시 시작돼요.<br>프리미엄 구매는 그대로 유지돼요.';
+  return EN()?`Only ${n}'s progress starts over from the beginning.<br>Stages, stars, coupons, gems, gem upgrades, furniture, toys, room and display case all go back to the start.<br>Your Premium purchase and ${o}'s progress stay as they are.`
+    :`${n}의 기록만 처음부터 다시 시작돼요.<br>단계, 별, 쿠폰, 보석, 보석 강화, 가구, 장난감, 방 꾸미기, 장식장이 모두 처음으로 돌아가요.<br>프리미엄 구매와 ${o}의 기록은 그대로 유지돼요.`;}
+function rsChar(w){slotClear(w);st.c=st.c||{};st.c[w]=PERDEF();if(w===st.who)slotIn(w);}
+function rsDo(all){const me=st.who||'g';if(all){rsChar('b');rsChar('g');delete st.preSplit;}else rsChar(me);
+  save();hush();mapSaid=false;mapAfterPass=false;pendingNext=null;cur=null;H.length=0;G=null;tone([523,392]);home({noBday:1});}
+function rsAsk(all){if(document.querySelector('.rsov'))return;const ov=document.createElement('div');ov.className='mov rsov';
+  ov.innerHTML=`<div class="mbox rsbox"><h3>${EN()?'Are you sure?':'정말 지울까요?'}</h3><p>${EN()?'This cannot be undone.':'지운 기록은 다시 돌아오지 않아요.'}</p><div class="row"><button class="btn rsy" id="rsy">${EN()?'Reset':'지우기'}</button><button class="btn main" id="rsn">${EN()?'Cancel':'그만두기'}</button></div></div>`;
+  document.body.appendChild(ov);const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close();};
+  ov.querySelector('#rsn').onclick=()=>{tone([440]);close();};ov.querySelector('#rsy').onclick=()=>{close();rsDo(all);};}
 
 /* ---------- birthday ---------- */
 function birthday(preview){
