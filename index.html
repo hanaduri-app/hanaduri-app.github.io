@@ -1387,7 +1387,7 @@ body{-webkit-text-stroke:.25px currentColor}
 <style id="v10">
 /* v10.9ag 처음부터 다시 시작 칸·확인 창 */
 .rscard h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px}.rscard .note{text-align:left;margin:6px 0 6px}
-.rscard .rsb{background:#FFE9E2}.rsbox{text-align:center}.rsbox p{margin:4px 0 12px;font-size:17px}.rsbox .row{justify-content:center;gap:12px}.rsbox .rsy{background:var(--tomato);color:#fff}
+.rscard .rsb{background:#FFE9E2}.rscard .rsit{margin-top:10px}.rscard .rsit .note{margin:10px 0 0}.rscard .rsit2{margin-top:16px;padding-top:16px;border-top:2px dashed rgba(90,58,34,.25)}.rsbox{text-align:center}.rsbox p{margin:4px 0 12px;font-size:17px}.rsbox .row{justify-content:center;gap:12px}.rsbox .rsy{background:var(--tomato);color:#fff}
 /* v10.9af 🔄 캐릭터: 고르기 화면 지금 캐릭터 ✓·진행 줄·닫기, 부모님 화면 지금 캐릭터 줄·한글 해석 칸 */
 .pick .chk{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--grass);color:#fff;display:grid;place-items:center;font-size:18px;border:2px solid var(--ink);z-index:6}
 .pick.cur{outline:4px solid var(--grass);outline-offset:2px}
@@ -1747,7 +1747,19 @@ html.sq .rsplit .tray-tip{white-space:normal!important;overflow:visible!importan
 .pfing.side b{animation-name:pfingx!important}
 .target:not(.hilite){animation:blink 1.2s ease-in-out infinite!important}
 .badge:not(.hilite){animation:pulse 1s ease-in-out infinite!important}
+/* v10.9ah 놀이 피드백: 숫자 자동차·징검다리·틀렸을 때 흔들림 */
+.road3d.arrive .arch2{animation:archin .5s cubic-bezier(.3,1.5,.5,1) backwards!important}
+.arch2.shake{animation:archno .4s!important}
+.road3d.drive .sign2{animation:passby2 1.2s ease-in forwards!important}
+.road3d.arrive .sign2{animation:dropin .5s cubic-bezier(.3,1.5,.5,1) backwards!important}
+.trip{animation:tripr 1.5s ease-in forwards!important}
+.car2.cruise{animation:rumble .15s linear infinite!important}
+.hopper.jump{animation:hopj .45s ease!important}
+.shake{animation:shake .4s!important}
+.tray-tip.wig2{animation:shake .4s!important}
+.wig:not(.fx){animation:wig .4s!important}
 }
+@keyframes tripr{0%{opacity:0;transform:scale(1)}20%{opacity:1}100%{opacity:1;transform:scale(1.2)}}
 @keyframes fallr{to{transform:translateY(calc(110*var(--vh,1vh))) rotate(180deg)}}
 @keyframes sparkr{70%{opacity:1}to{transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55 + 20px));opacity:0}}
 </style>
@@ -2755,15 +2767,15 @@ function parentPage(){
     <p class="note" id="bdmsg" style="text-align:left">${T().bdayNote}</p>
     <button class="btn sm" id="bdp">🎉 ${T().bdayPrev}</button></div>
   <div class="card pcard">${premInfo()}</div>
-  <div class="sec">${T().otherApps}</div>
-  <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <div class="card rscard"><h2>🔄 ${EN()?'Start over':'처음부터 다시 시작'}</h2>
-    <p class="note">${rsTx(0)}</p><button class="btn sm rsb" id="rs1">${EN()?'Reset this character only':'지금 캐릭터만 지우기'}</button>
-    <p class="note">${rsTx(1)}</p><button class="btn sm rsb" id="rsa">${EN()?'Reset everything':'전부 지우기'}</button></div>
+    <div class="rsit"><button class="btn sm rsb" id="rs1">${EN()?'Reset this character only':'지금 캐릭터만 지우기'}</button><p class="note">${rsTx(0)}</p></div>
+    <div class="rsit rsit2"><button class="btn sm rsb" id="rsa">${EN()?'Reset everything':'전부 지우기'}</button><p class="note">${rsTx(1)}</p></div></div>
   <div class="row"><button class="btn" id="opn" style="display:none">🎡 ${T().openAll}${st.allOpen?' ✓':''}</button><button class="btn" id="rintro">🌐 ${T().reIntro}</button></div>
   <div class="card audcard"><h2>🔊 ${EN()?'Character voices':'캐릭터 목소리'}</h2><div class="bdrow"><button class="btn main sm" id="audb">⬇️ ${EN()?'Download voices (Wi-Fi recommended)':'음성 미리 받기 (와이파이 권장)'}</button></div><p class="note" id="audm" style="text-align:left"></p></div>
+  <div class="sec">${T().otherApps}</div>
+  <div class="tiles">${T().apps.map((a,i)=>`<div class="tile dim"><span class="pv"><b class="pv-eq">${i?'ABC':'가나다'}</b></span><span class="tn">${a}</span><span class="ts tk">${T().soon}</span></div>`).join('')}</div>
   <p class="legal"><a href="privacy.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Privacy Policy':'개인정보처리방침'}</a><span aria-hidden="true"> · </span><a href="terms.html?lang=${EN()?'en':'ko'}" target="_blank" rel="noopener">${EN()?'Terms of Use':'이용약관'}</a></p>
-  <p class="verx">v10.9ag</p>`;
+  <p class="verx">v10.9ah</p>`;
   auPanel();
   wireTop();
   on('bds',()=>{const m=+$('#bdm').value,d=+$('#bdd').value;if(!m||!d){$('#bdmsg').textContent=EN()?'Pick a month and a day.':'월과 일을 골라 주세요.';return;}st.bday={m,d};st.bdayDone=0;save();tone([523,784]);$('#bdmsg').textContent='✅ '+T().bdaySaved;});
