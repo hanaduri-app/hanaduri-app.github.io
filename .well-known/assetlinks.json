@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hanaduri.numbers",
+      "sha256_cert_fingerprints": [
+        "9D:D1:1A:88:8E:A4:0F:14:5C:6A:F8:AA:3B:27:C7:37:FA:6A:EE:CB:2A:74:FD:3C:22:3B:55:C9:A9:51:4D:D8"
+      ]
+    }
+  }
+]
